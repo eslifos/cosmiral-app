@@ -258,14 +258,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * The search key of the remote opens the search of the web (not while the native player is on screen). Taken
-     * before the views: the WebView with the focus would keep it.
+     * The search key of the remote opens the search of the web, and its menu key the menu of what has the focus
+     * (not while the native player is on screen). Taken before the views: the WebView with the focus would keep it.
      */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val onWeb = supportFragmentManager.findFragmentById(R.id.fragment_container) is WebViewFragment
         if (event.keyCode == KeyEvent.KEYCODE_SEARCH && onWeb) {
             if (event.action == KeyEvent.ACTION_UP) {
                 webappFunctionChannel.call("window.dispatchEvent(new CustomEvent('cosmicopensearch'));")
+            }
+            return true
+        }
+        // The menu key opens the menu of what has the focus on the web (a song: play next, add to the queue…); the
+        // activity would take it for its own options menu
+        if (event.keyCode == KeyEvent.KEYCODE_MENU && onWeb) {
+            if (event.action == KeyEvent.ACTION_UP) {
+                webappFunctionChannel.call("window.dispatchEvent(new CustomEvent('cosmicmenu'));")
             }
             return true
         }
