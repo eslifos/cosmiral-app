@@ -17,4 +17,9 @@ sealed interface LibraryMediaId {
     @Serializable
     @SerialName("route")
     data class Route(val route: LibraryRoute) : LibraryMediaId
+
+    /** Plays all the items of a page (LibraryItemAction.PlayAll). */
+    @Serializable
+    @SerialName("all")
+    data class PlayAll(val route: LibraryRoute) : LibraryMediaId
 }

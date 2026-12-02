@@ -20,19 +20,31 @@ class LibraryService : MediaLibraryService() {
         .build()
 
     private val exoPlayer: ExoPlayer by lazy {
-        ExoPlayer.Builder(this).build().apply {
-            setAudioAttributes(playerAudioAttributes, true)
-            setHandleAudioBecomingNoisy(true)
-        }
+        ExoPlayer.Builder(this)
+            // The buttons of the audiobooks in the car: back 15 s, forward 30 s
+            .setSeekBackIncrementMs(SEEK_BACK_MS)
+            .setSeekForwardIncrementMs(SEEK_FORWARD_MS)
+            .build()
+            .apply {
+                setAudioAttributes(playerAudioAttributes, true)
+                setHandleAudioBecomingNoisy(true)
+            }
     }
+
+    private val carControls by lazy { CarControls(this, apiClient) }
+    private val reporter by lazy { PlaybackReporter(apiClient, exoPlayer) }
 
     private val mediaLibrarySession: MediaLibrarySession by lazy {
         MediaLibrarySession.Builder(this, exoPlayer, callback)
             .build()
+            .also { session ->
+                carControls.attach(session)
+                reporter.attach()
+            }
     }
 
     private val callback: MediaLibrarySession.Callback by lazy {
-        SessionBrowserCallback(this, apiClient)
+        SessionBrowserCallback(this, apiClient, carControls)
     }
 
     override fun onGetSession(
@@ -46,9 +58,16 @@ class LibraryService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        reporter.release()
+        carControls.release()
         exoPlayer.release()
         mediaLibrarySession.release()
 
         super.onDestroy()
+    }
+
+    companion object {
+        private const val SEEK_BACK_MS = 15_000L
+        private const val SEEK_FORWARD_MS = 30_000L
     }
 }

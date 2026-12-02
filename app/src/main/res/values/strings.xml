@@ -54,6 +54,20 @@
     <string name="media_service_car_section_artists">Artists</string>
     <string name="media_service_car_section_songs">Songs</string>
     <string name="media_service_car_section_genres">Genres</string>
+    <string name="media_service_car_tab_home">Home</string>
+    <string name="media_service_car_tab_music">Music</string>
+    <string name="media_service_car_section_continue">Continue listening</string>
+    <string name="media_service_car_section_mixes">Mixes for you</string>
+    <string name="media_service_car_mix">%1$s mix</string>
+    <string name="media_service_car_shuffle">Shuffle my music</string>
+    <string name="media_service_car_section_new_albums">New albums</string>
+    <string name="media_service_car_section_new_books">Recently added</string>
+    <string name="media_service_car_section_all_books">All audiobooks</string>
+    <string name="media_service_car_back">Back 15 seconds</string>
+    <string name="media_service_car_forward">Forward 30 seconds</string>
+    <string name="media_service_car_speed">Speed %1$s</string>
+    <string name="media_service_car_like">Like</string>
+    <string name="media_service_car_unlike">Remove from favorites</string>
     <string name="media_service_car_section_playlists">Playlists</string>
     <string name="media_service_car_item_no_title">No title</string>
 

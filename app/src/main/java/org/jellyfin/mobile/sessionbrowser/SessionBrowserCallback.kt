@@ -13,7 +13,12 @@ import androidx.media3.session.MediaConstants
 import androidx.media3.session.MediaLibraryService.LibraryParams
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
+import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
+import androidx.media3.session.SessionResult
+import com.google.common.util.concurrent.Futures
+import org.jellyfin.sdk.model.api.BaseItemDto
+import org.jellyfin.sdk.model.api.BaseItemKind
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
@@ -33,6 +38,13 @@ import org.jellyfin.mobile.sessionbrowser.page.AudioBooksLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.FavoritesLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.GenreLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.GenresLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.HomeLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.LatestAlbumsLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.LatestBooksLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.MixLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.ResumeLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.ShuffleLibraryPage
+import org.jellyfin.mobile.sessionbrowser.page.SingleLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.PlaylistLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.PlaylistsLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.RecentLibraryPage
@@ -51,14 +63,32 @@ import timber.log.Timber
 class SessionBrowserCallback(
     private val context: Context,
     private val api: ApiClient,
+    private val carControls: CarControls,
 ) : MediaLibrarySession.Callback {
     companion object {
         const val MAX_PAGE_SIZE = 250
         const val MEDIA_ITEM_EXTRA_START_POSITION = "start_position"
+
+        // The progress of an item in the car (androidx.media.utils.MediaConstants)
+        private const val EXTRA_COMPLETION_STATUS = "android.media.extra.PLAYBACK_STATUS"
+        private const val EXTRA_COMPLETION_PERCENTAGE = "androidx.media.MediaItem.Extras.COMPLETION_PERCENTAGE"
+        private const val COMPLETION_NOT_PLAYED = 0
+        private const val COMPLETION_PARTIALLY_PLAYED = 1
+        private const val COMPLETION_FULLY_PLAYED = 2
+
+        /** 20 minutes: a track this long (a chapter, a mix) shows how far it was heard. */
+        private const val LONG_ITEM_TICKS = 20L * 60 * 10_000_000
     }
 
     val pages = listOf(
-        RootLibraryPage(api),
+        RootLibraryPage(context, api),
+        HomeLibraryPage(context, api),
+        ResumeLibraryPage(api),
+        SingleLibraryPage(api),
+        MixLibraryPage(api),
+        ShuffleLibraryPage(api),
+        LatestAlbumsLibraryPage(api),
+        LatestBooksLibraryPage(api),
         UserViewLibraryPage(context),
         AlbumsLibraryPage(api),
         AlbumsAlphaLibraryPage,
@@ -100,10 +130,13 @@ class SessionBrowserCallback(
             extras.putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, contentStyle)
             setMediaId(Json.encodeToString<LibraryMediaId>(LibraryMediaId.Route(action.route)))
         } else if (action is LibraryItemAction.Play) {
-            setMediaId(Json.encodeToString<LibraryMediaId>(LibraryMediaId.Item(action.item.id, route)))
+            setMediaId(Json.encodeToString<LibraryMediaId>(LibraryMediaId.Item(action.item.id, playRoute ?: route)))
             action.item.userData?.playbackPositionTicks?.ticks?.inWholeMilliseconds?.let {
                 extras.putLong(MEDIA_ITEM_EXTRA_START_POSITION, it)
             }
+            putProgress(extras, action.item)
+        } else if (action is LibraryItemAction.PlayAll) {
+            setMediaId(Json.encodeToString<LibraryMediaId>(LibraryMediaId.PlayAll(action.route)))
         }
 
         setMediaMetadata(
@@ -112,7 +145,15 @@ class SessionBrowserCallback(
                 setArtist(artist)
                 setAlbumTitle(album)
                 setIsBrowsable(action is LibraryItemAction.Navigate)
-                setIsPlayable(action is LibraryItemAction.Play)
+                setIsPlayable(action is LibraryItemAction.Play || action is LibraryItemAction.PlayAll)
+                (action as? LibraryItemAction.Play)?.item?.type?.let { type ->
+                    setMediaType(
+                        when (type) {
+                            BaseItemKind.AUDIO_BOOK -> MediaMetadata.MEDIA_TYPE_AUDIO_BOOK
+                            else -> MediaMetadata.MEDIA_TYPE_MUSIC
+                        },
+                    )
+                }
 
                 if (image != null) {
                     setArtworkUri(image)
@@ -124,6 +165,26 @@ class SessionBrowserCallback(
             }.build(),
         )
     }.build()
+
+    /**
+     * How far an audiobook (or a long track) was heard, for the bar under its picture in the car: not started, halfway
+     * (with how much) or finished.
+     */
+    private fun putProgress(extras: Bundle, item: BaseItemDto) {
+        val runTime = item.runTimeTicks ?: 0L
+        val isLong = item.type == BaseItemKind.AUDIO_BOOK || runTime > LONG_ITEM_TICKS
+        if (!isLong) return
+        val userData = item.userData ?: return
+        val position = userData.playbackPositionTicks
+        when {
+            userData.played -> extras.putInt(EXTRA_COMPLETION_STATUS, COMPLETION_FULLY_PLAYED)
+            position > 0 && runTime > 0 -> {
+                extras.putInt(EXTRA_COMPLETION_STATUS, COMPLETION_PARTIALLY_PLAYED)
+                extras.putDouble(EXTRA_COMPLETION_PERCENTAGE, (position.toDouble() / runTime).coerceIn(0.0, 1.0))
+            }
+            else -> extras.putInt(EXTRA_COMPLETION_STATUS, COMPLETION_NOT_PLAYED)
+        }
+    }
 
     private fun Int.asResourceUri() = Uri.Builder()
         .scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
@@ -187,11 +248,14 @@ class SessionBrowserCallback(
         }
 
         @Suppress("UNCHECKED_CAST")
-        val items = (page as? LibraryPage<LibraryRoute>)?.getContent(
-            route,
-            pageIndex * pageSize,
-            minOf(pageSize, MAX_PAGE_SIZE),
-        )?.toMediaItems(route)
+        val size = minOf(pageSize, MAX_PAGE_SIZE)
+        val typedPage = page as? LibraryPage<LibraryRoute>
+        // Never more items than the car asked for: Media3 stops the whole app on a larger page
+        val items = when {
+            typedPage == null -> null
+            typedPage.paged -> typedPage.getContent(route, pageIndex * size, size).toMediaItems(route).take(size)
+            else -> typedPage.getContent(route, 0, MAX_PAGE_SIZE).toMediaItems(route).drop(pageIndex * size).take(size)
+        }
 
         return if (items == null) {
             LibraryResult.ofError(
@@ -201,6 +265,25 @@ class SessionBrowserCallback(
             LibraryResult.ofItemList(items, params)
         }
     }
+
+    override fun onConnect(
+        session: MediaSession,
+        controller: MediaSession.ControllerInfo,
+    ): MediaSession.ConnectionResult {
+        val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
+            carControls.commands.forEach { add(it) }
+        }.build()
+        return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
+            .setAvailableSessionCommands(commands)
+            .build()
+    }
+
+    override fun onCustomCommand(
+        session: MediaSession,
+        controller: MediaSession.ControllerInfo,
+        customCommand: SessionCommand,
+        args: Bundle,
+    ): ListenableFuture<SessionResult> = Futures.immediateFuture(carControls.onCommand(session.player, customCommand))
 
     override fun onGetLibraryRoot(
         session: MediaLibrarySession,
@@ -303,6 +386,14 @@ class SessionBrowserCallback(
                 }
             }
 
+            is LibraryMediaId.PlayAll -> LibraryResult.ofItem(
+                MediaItem.Builder()
+                    .setMediaId(mediaId)
+                    .setMediaMetadata(MediaMetadata.Builder().setIsBrowsable(false).setIsPlayable(true).build())
+                    .build(),
+                null,
+            )
+
             null -> LibraryResult.ofError(
                 SessionError(SessionError.ERROR_BAD_VALUE, context.getString(R.string.media_service_invalid_id)),
             )
@@ -355,7 +446,7 @@ class SessionBrowserCallback(
         startIndex: Int,
         startPositionMs: Long,
     ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = CoroutineScope(Dispatchers.IO).future {
-        Timber.d("onSetMediaItems $mediaSession $controller $mediaItems $startIndex $startPositionMs")
+        Timber.i("onSetMediaItems $mediaSession $controller $mediaItems $startIndex $startPositionMs")
 
         var expandedItems = mediaItems
         var newStartIndex = startIndex
@@ -397,9 +488,21 @@ class SessionBrowserCallback(
                     newStartIndex = 0
                 }
 
+                // A mix, the shuffle: all the songs of the page, from the first
+                libraryMediaId is LibraryMediaId.PlayAll -> {
+                    Timber.i("Playing all of ${libraryMediaId.route}")
+                    @Suppress("UNCHECKED_CAST")
+                    expandedItems = (libraryMediaId.route.page as? LibraryPage<LibraryRoute>)
+                        ?.getContent(libraryMediaId.route, 0, MAX_PAGE_SIZE)
+                        ?.toMediaItems(libraryMediaId.route)
+                        ?.filter { it.mediaMetadata.isPlayable == true }
+                        .orEmpty()
+                    newStartIndex = 0
+                }
+
                 // Expand media item to full playlist
                 libraryMediaId is LibraryMediaId.Item -> {
-                    Timber.d("Expanding item $libraryMediaId")
+                    Timber.i("Expanding item $libraryMediaId")
                     val page = libraryMediaId.route.page
 
                     @Suppress("UNCHECKED_CAST")
@@ -419,7 +522,8 @@ class SessionBrowserCallback(
 
         // Use the server-side stored position if there is no requested start position
         val newStartPositionMs = when (startPositionMs) {
-            0L, C.TIME_UNSET -> expandedItems.firstOrNull()?.mediaMetadata?.extras?.getLong(
+            // The one that starts (not the first of the list): an audiobook goes on where it was left
+            0L, C.TIME_UNSET -> expandedItems.getOrNull(newStartIndex)?.mediaMetadata?.extras?.getLong(
                 MEDIA_ITEM_EXTRA_START_POSITION,
                 startPositionMs
             ) ?: startPositionMs
@@ -429,7 +533,7 @@ class SessionBrowserCallback(
 
         expandedItems = onAddMediaItems(mediaSession, controller, expandedItems).await()
 
-        Timber.d("onSetMediaItems resulted in ${expandedItems.size} items")
+        Timber.i("onSetMediaItems resulted in ${expandedItems.size} items")
         if (expandedItems.isEmpty()) {
             mediaSession.sendError(
                 controller,

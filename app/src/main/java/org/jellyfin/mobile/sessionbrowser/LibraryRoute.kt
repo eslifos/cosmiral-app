@@ -63,4 +63,32 @@ sealed interface LibraryRoute {
 
     @Serializable
     data class Playlist(val playlistId: UUID) : LibraryRoute
+
+    /** The first tab: what to go on with, mixes, what was heard lately and new albums. */
+    @Serializable
+    data object Home : LibraryRoute
+
+    /** The songs and audiobooks left halfway, of a library or of all. */
+    @Serializable
+    data class Resume(val libraryId: UUID? = null) : LibraryRoute
+
+    /** One item alone: an audiobook plays by itself, without going on to the next book. */
+    @Serializable
+    data class Single(val itemId: UUID) : LibraryRoute
+
+    /** The instant mix of an artist (or of a song or album). */
+    @Serializable
+    data class Mix(val itemId: UUID) : LibraryRoute
+
+    /** Songs of the library in random order. */
+    @Serializable
+    data class Shuffle(val libraryId: UUID) : LibraryRoute
+
+    /** The albums added last. */
+    @Serializable
+    data class LatestAlbums(val libraryId: UUID) : LibraryRoute
+
+    /** The audiobooks added last. */
+    @Serializable
+    data class LatestBooks(val libraryId: UUID) : LibraryRoute
 }

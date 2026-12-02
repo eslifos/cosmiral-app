@@ -1,6 +1,8 @@
 package org.jellyfin.mobile.sessionbrowser.page
 
 import android.content.Context
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import org.jellyfin.mobile.R
 import org.jellyfin.mobile.sessionbrowser.LibraryItemAction
 import org.jellyfin.mobile.sessionbrowser.LibraryPageElement
@@ -8,62 +10,39 @@ import org.jellyfin.mobile.sessionbrowser.LibraryRoute
 import org.jellyfin.mobile.sessionbrowser.libraryPage
 import org.jellyfin.sdk.model.api.CollectionType
 
+/**
+ * The tab of a library. Music: shuffle first (one touch), then the favorites, the new albums and the ways to look for
+ * something. Audiobooks: going on with the book first, then the new ones and all of them.
+ */
 val UserViewLibraryPage = { context: Context ->
     libraryPage<LibraryRoute.Library> { route, offset, limit ->
-        buildList {
-            val isMusic = route.collectionType == CollectionType.MUSIC
-            val isBooks = route.collectionType == CollectionType.BOOKS
+        fun entry(@StringRes title: Int, @DrawableRes icon: Int, action: LibraryItemAction) =
+            LibraryPageElement.Item(title = context.getString(title), iconRes = icon, action = action)
 
-            if (isMusic) {
-                add(
-                    LibraryPageElement.Item(
-                        title = context.getString(R.string.media_service_car_section_albums),
-                        iconRes = R.drawable.ic_album,
-                        action = LibraryItemAction.Navigate(LibraryRoute.AlbumsAlpha(route.libraryId)),
-                    ),
-                )
+        fun nav(@StringRes title: Int, @DrawableRes icon: Int, to: LibraryRoute) = entry(title, icon, LibraryItemAction.Navigate(to))
 
-                add(
-                    LibraryPageElement.Item(
-                        title = context.getString(R.string.media_service_car_section_artists),
-                        iconRes = R.drawable.ic_artist,
-                        action = LibraryItemAction.Navigate(LibraryRoute.ArtistsAlpha(route.libraryId)),
-                    ),
-                )
-            }
-
-            if (isBooks) {
-                add(
-                    LibraryPageElement.Item(
-                        title = context.getString(R.string.media_service_car_section_audiobooks),
-                        iconRes = R.drawable.ic_audiobooks,
-                        action = LibraryItemAction.Navigate(LibraryRoute.AudioBooksAlpha(route.libraryId)),
-                    ),
-                )
-            }
-
-            add(
-                LibraryPageElement.Item(
-                    title = context.getString(R.string.media_service_car_section_favorites),
-                    iconRes = R.drawable.ic_favorite,
-                    action = LibraryItemAction.Navigate(LibraryRoute.Favorites(route.libraryId)),
-                ),
+        val id = route.libraryId
+        when (route.collectionType) {
+            CollectionType.MUSIC -> listOf(
+                entry(R.string.media_service_car_shuffle, R.drawable.ic_car_shuffle, LibraryItemAction.PlayAll(LibraryRoute.Shuffle(id))),
+                nav(R.string.media_service_car_section_favorites, R.drawable.ic_favorite, LibraryRoute.Favorites(id)),
+                nav(R.string.media_service_car_section_new_albums, R.drawable.ic_album, LibraryRoute.LatestAlbums(id)),
+                nav(R.string.media_service_car_section_albums, R.drawable.ic_album, LibraryRoute.AlbumsAlpha(id)),
+                nav(R.string.media_service_car_section_artists, R.drawable.ic_artist, LibraryRoute.ArtistsAlpha(id)),
+                nav(R.string.media_service_car_section_genres, R.drawable.ic_genres, LibraryRoute.Genres(id)),
+                nav(R.string.media_service_car_section_recents, R.drawable.ic_recently_played, LibraryRoute.Recent(id)),
             )
 
-            add(
-                LibraryPageElement.Item(
-                    title = context.getString(R.string.media_service_car_section_genres),
-                    iconRes = R.drawable.ic_genres,
-                    action = LibraryItemAction.Navigate(LibraryRoute.Genres(route.libraryId)),
-                ),
+            CollectionType.BOOKS -> listOf(
+                nav(R.string.media_service_car_section_continue, R.drawable.ic_recently_played, LibraryRoute.Resume(id)),
+                nav(R.string.media_service_car_section_new_books, R.drawable.ic_audiobooks, LibraryRoute.LatestBooks(id)),
+                nav(R.string.media_service_car_section_all_books, R.drawable.ic_audiobooks, LibraryRoute.AudioBooksAlpha(id)),
+                nav(R.string.media_service_car_section_favorites, R.drawable.ic_favorite, LibraryRoute.Favorites(id)),
             )
 
-            add(
-                LibraryPageElement.Item(
-                    title = context.getString(R.string.media_service_car_section_recents),
-                    iconRes = R.drawable.ic_recently_played,
-                    action = LibraryItemAction.Navigate(LibraryRoute.Recent(route.libraryId)),
-                ),
+            else -> listOf(
+                nav(R.string.media_service_car_section_favorites, R.drawable.ic_favorite, LibraryRoute.Favorites(id)),
+                nav(R.string.media_service_car_section_recents, R.drawable.ic_recently_played, LibraryRoute.Recent(id)),
             )
         }.drop(offset).take(limit)
     }
