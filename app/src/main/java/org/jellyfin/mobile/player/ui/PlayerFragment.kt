@@ -231,6 +231,17 @@ class PlayerFragment : Fragment(), BackPressInterceptor {
         playerView.subtitleView?.apply {
             val systemScale = requireContext().getSystemService<CaptioningManager>()?.fontScale ?: 1f
             setFractionalTextSize(SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * systemScale * SubtitleSize.scale(appPreferences.subtitleSize))
+            // White letters with a black outline, without the black box of the system's style over the picture
+            setStyle(
+                androidx.media3.ui.CaptionStyleCompat(
+                    android.graphics.Color.WHITE,
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT,
+                    androidx.media3.ui.CaptionStyleCompat.EDGE_TYPE_OUTLINE,
+                    android.graphics.Color.BLACK,
+                    null,
+                ),
+            )
         }
 
         if (appPreferences.exoPlayerDirectPlayAss) {

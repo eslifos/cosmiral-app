@@ -37,6 +37,17 @@
             app:layout_constraintTop_toBottomOf="@id/progress_indicator" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- The video of the web player, decoded by the TV, under the page (player/overlay/OverlayVideo) -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/overlay_video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:descendantFocusability="blocksDescendants"
+        android:focusable="false"
+        android:visibility="gone"
+        app:surface_type="surface_view"
+        app:use_controller="false" />
+
     <WebView
         android:id="@+id/web_view"
         android:layout_width="match_parent"

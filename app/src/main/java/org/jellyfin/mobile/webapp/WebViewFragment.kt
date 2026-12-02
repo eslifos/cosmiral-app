@@ -40,6 +40,7 @@ import org.jellyfin.mobile.data.entity.ServerEntity
 import org.jellyfin.mobile.databinding.FragmentWebviewBinding
 import org.jellyfin.mobile.setup.ConnectFragment
 import org.jellyfin.mobile.utils.AndroidVersion
+import org.jellyfin.mobile.player.overlay.OverlayVideo
 import org.jellyfin.mobile.utils.BackPressInterceptor
 import org.jellyfin.mobile.utils.Constants
 import org.jellyfin.mobile.utils.isTelevision
@@ -53,6 +54,7 @@ import org.jellyfin.mobile.utils.fadeIn
 import org.jellyfin.mobile.utils.isOutdated
 import org.jellyfin.mobile.utils.requestNoBatteryOptimizations
 import org.jellyfin.mobile.utils.runOnUiThread
+import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
@@ -85,6 +87,9 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
 
     // UI
     private var webViewBinding: FragmentWebviewBinding? = null
+
+    /** The video of the web player, decoded by the TV under the page. */
+    private var overlayVideo: OverlayVideo? = null
 
     // External file access
     private var fileChooserActivityLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
@@ -200,8 +205,15 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         return connected && webappFunctionChannel.goBack()
     }
 
+    override fun onPause() {
+        super.onPause()
+        overlayVideo?.onPause()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
+        overlayVideo?.onDestroy()
+        overlayVideo = null
         bootPulse?.cancel()
         bootPulse = null
         webViewBinding = null
@@ -303,6 +315,9 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         addJavascriptInterface(nativePlayer, "NativePlayer")
         addJavascriptInterface(externalPlayer, "ExternalPlayer")
         addJavascriptInterface(mediaSegments, "MediaSegments")
+        overlayVideo = OverlayVideo(requireContext(), webViewBinding!!.overlayVideo, this, appPreferences, get(), get()).also { video ->
+            addJavascriptInterface(video, "NativeVideo")
+        }
 
         loadUrl("${server.hostname.trimEnd('/')}/")
         if (tvBoot) {

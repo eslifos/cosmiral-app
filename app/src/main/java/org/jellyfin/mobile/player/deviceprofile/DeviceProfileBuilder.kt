@@ -250,6 +250,18 @@ class DeviceProfileBuilder(
         }
     }
 
+    /**
+     * The video of the web player decoded by the TV (player/overlay/OverlayVideo): the formats of the integrated
+     * player, and every subtitle the player reads by itself (also SSA/ASS, DVD and WebVTT), so that choosing one never
+     * makes the server burn it into the picture.
+     */
+    fun getOverlayDeviceProfile(): DeviceProfile = getDeviceProfile().copy(
+        subtitleProfiles = getSubtitleProfiles(
+            EXO_EMBEDDED_SUBTITLES + SUBTITLES_SSA + OVERLAY_EMBEDDED_SUBTITLES,
+            EXO_EXTERNAL_SUBTITLES + SUBTITLES_SSA,
+        ),
+    )
+
     fun getExternalPlayerProfile(): DeviceProfile = DeviceProfile(
         name = EXTERNAL_PLAYER_PROFILE_NAME,
         directPlayProfiles = listOf(
@@ -377,6 +389,7 @@ class DeviceProfileBuilder(
         private val EXO_EMBEDDED_SUBTITLES = arrayOf("dvbsub", "pgssub", "srt", "subrip", "ttml")
         private val EXO_EXTERNAL_SUBTITLES = arrayOf("srt", "subrip", "ttml", "vtt", "webvtt")
         private val SUBTITLES_SSA = arrayOf("ssa", "ass")
+        private val OVERLAY_EMBEDDED_SUBTITLES = arrayOf("dvdsub", "vtt", "webvtt")
         private val EXTERNAL_PLAYER_SUBTITLES = arrayOf(
             "ass", "dvbsub", "pgssub", "srt", "srt", "ssa", "subrip", "subrip", "ttml", "ttml", "vtt", "webvtt",
         )
