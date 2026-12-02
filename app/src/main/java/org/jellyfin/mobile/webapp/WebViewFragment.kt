@@ -315,7 +315,7 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         addJavascriptInterface(nativePlayer, "NativePlayer")
         addJavascriptInterface(externalPlayer, "ExternalPlayer")
         addJavascriptInterface(mediaSegments, "MediaSegments")
-        overlayVideo = OverlayVideo(requireContext(), webViewBinding!!.overlayVideo, this, appPreferences, get(), get()).also { video ->
+        overlayVideo = OverlayVideo(requireContext(), webViewBinding!!.overlayVideo, this, appPreferences, get(), get(), get()).also { video ->
             addJavascriptInterface(video, "NativeVideo")
         }
 

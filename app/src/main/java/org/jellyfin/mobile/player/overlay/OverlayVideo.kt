@@ -23,6 +23,12 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.extractor.DefaultExtractorsFactory
+import io.github.peerless2012.ass.media.AssHandler
+import io.github.peerless2012.ass.media.factory.AssRenderersFactory
+import io.github.peerless2012.ass.media.kt.withAssMkvSupport
+import io.github.peerless2012.ass.media.parser.AssSubtitleParserFactory
+import io.github.peerless2012.ass.media.widget.AssSubtitleView
 import android.view.accessibility.CaptioningManager
 import androidx.core.content.getSystemService
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -56,6 +62,7 @@ class OverlayVideo(
     private val appPreferences: AppPreferences,
     private val profileBuilder: DeviceProfileBuilder,
     private val dataSourceFactory: DataSource.Factory,
+    private val assHandler: AssHandler,
 ) : Player.Listener {
     private val main = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
@@ -78,6 +85,7 @@ class OverlayVideo(
         playerView.isFocusableInTouchMode = false
         playerView.setShutterBackgroundColor(Color.BLACK)
         playerView.setKeepContentOnPlayerReset(false)
+        playerView.subtitleView?.addView(AssSubtitleView(context, assHandler))
     }
 
     /** A track of the file: an embedded one by its place among the streams, or an external subtitle by its id. */
@@ -250,8 +258,12 @@ class OverlayVideo(
             // The FFmpeg audio decoders (DTS, TrueHD...) when the TV has none of its own
             setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         }
-        return ExoPlayer.Builder(context, renderers)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
+        // SSA/ASS subtitles (anime, signs) drawn by libass as they were made: their place, size, colors and angle
+        val assParsers = AssSubtitleParserFactory(assHandler)
+        val extractors = DefaultExtractorsFactory().withAssMkvSupport(assParsers, assHandler)
+        val sources = DefaultMediaSourceFactory(dataSourceFactory, extractors).setSubtitleParserFactory(assParsers)
+        return ExoPlayer.Builder(context, AssRenderersFactory(assHandler, renderers))
+            .setMediaSourceFactory(sources)
             .setUsePlatformDiagnostics(false)
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_NETWORK)
@@ -265,6 +277,7 @@ class OverlayVideo(
                     true,
                 )
                 addListener(this@OverlayVideo)
+                assHandler.init(this)
                 playerView.player = this
             }
     }
