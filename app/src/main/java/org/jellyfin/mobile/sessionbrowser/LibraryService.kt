@@ -31,8 +31,12 @@ class LibraryService : MediaLibraryService() {
             }
     }
 
+    /** The player is a device of its own on the server: what it plays, and the orders it gets (see PlayerRemote). */
+    private val playerApi: ApiClient by lazy { apiClientController.createPlayerApiClient() }
+
     private val carControls by lazy { CarControls(this, apiClient) }
-    private val reporter by lazy { PlaybackReporter(apiClient, exoPlayer) }
+    private val reporter by lazy { PlaybackReporter(playerApi, exoPlayer) }
+    private val remote by lazy { PlayerRemote(this, playerApi, exoPlayer) }
 
     private val mediaLibrarySession: MediaLibrarySession by lazy {
         MediaLibrarySession.Builder(this, exoPlayer, callback)
@@ -40,11 +44,12 @@ class LibraryService : MediaLibraryService() {
             .also { session ->
                 carControls.attach(session)
                 reporter.attach()
+                remote.attach()
             }
     }
 
     private val callback: MediaLibrarySession.Callback by lazy {
-        SessionBrowserCallback(this, apiClient, carControls)
+        SessionBrowserCallback(this, playerApi, carControls)
     }
 
     override fun onGetSession(
@@ -59,6 +64,7 @@ class LibraryService : MediaLibraryService() {
 
     override fun onDestroy() {
         reporter.release()
+        remote.release()
         carControls.release()
         exoPlayer.release()
         mediaLibrarySession.release()

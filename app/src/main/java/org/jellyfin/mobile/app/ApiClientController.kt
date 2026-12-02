@@ -96,6 +96,17 @@ class ApiClientController(
         )
     }
 
+    /**
+     * A client of its own for the player of the phone (the car, the controls of the notification): the same user and
+     * app, with the device id of the app plus [PLAYER_DEVICE_SUFFIX]. The server sees it as a device of its own and
+     * sends its orders (stop, pause…) to it, not to the web inside the app, which had the same id before.
+     */
+    fun createPlayerApiClient(): ApiClient = jellyfin.createApi(
+        baseUrl = apiClient.baseUrl,
+        accessToken = apiClient.accessToken,
+        deviceInfo = apiClient.deviceInfo.copy(id = apiClient.deviceInfo.id + PLAYER_DEVICE_SUFFIX),
+    )
+
     fun getApiClient(server: Long, user: Long): ApiClient {
         val serverUser = userDao.getServerUser(server, user) ?: error("Invalid server user combination (server=$server, user=$user)")
 
@@ -104,5 +115,9 @@ class ApiClientController(
             accessToken = serverUser.user.accessToken,
             deviceInfo = baseDeviceInfo.copy(id = baseDeviceInfo.id + serverUser.user.userId),
         )
+    }
+
+    companion object {
+        const val PLAYER_DEVICE_SUFFIX = "-player"
     }
 }
