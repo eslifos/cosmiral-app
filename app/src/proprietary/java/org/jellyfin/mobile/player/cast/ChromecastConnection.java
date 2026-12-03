@@ -360,6 +360,9 @@ public class ChromecastConnection {
             if (session == null || !session.isConnected()) {
                 // show the "choose a connection" dialog
 
+                // A device left "connecting" by an attempt that failed keeps spinning and is never tried again
+                releaseStuckRoute();
+
                 // Add the connection listener callback
                 listenForConnection(callback);
 
@@ -410,6 +413,7 @@ public class ChromecastConnection {
             public void onSessionStartFailed(@NonNull CastSession castSession, int errCode) {
                 if (callback.onSessionStartFailed(errCode)) {
                     getSessionManager().removeSessionManagerListener(this, CastSession.class);
+                    releaseStuckRoute();
                 }
             }
 
@@ -417,10 +421,24 @@ public class ChromecastConnection {
             public void onSessionEnded(@NonNull CastSession castSession, int errCode) {
                 if (callback.onSessionEndedBeforeStart(errCode)) {
                     getSessionManager().removeSessionManagerListener(this, CastSession.class);
+                    releaseStuckRoute();
                 }
             }
         };
         getSessionManager().addSessionManagerListener(newConnectionListener, CastSession.class);
+    }
+
+    /**
+     * Lets go of the device chosen when no session got connected to it, so choosing it again starts a new attempt.
+     * Must be called from the main thread.
+     */
+    private void releaseStuckRoute() {
+        MediaRouter mediaRouter = getMediaRouter();
+        if (mediaRouter == null) return;
+        CastSession session = getSession();
+        if (!mediaRouter.getSelectedRoute().isDefault() && (session == null || !session.isConnected())) {
+            mediaRouter.unselect(MediaRouter.UNSELECT_REASON_STOPPED);
+        }
     }
 
     /**
