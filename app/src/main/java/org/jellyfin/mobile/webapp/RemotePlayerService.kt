@@ -25,6 +25,7 @@ import android.os.PowerManager
 import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ServiceCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.getSystemService
 import androidx.core.text.HtmlCompat
@@ -35,6 +36,8 @@ import coil3.toBitmap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import org.jellyfin.mobile.MainActivity
 import org.jellyfin.mobile.R
@@ -89,6 +92,9 @@ class RemotePlayerService : Service(), CoroutineScope {
     private var mediaController: MediaController? = null
     private var largeItemIcon: Bitmap? = null
     private var currentItemId: String? = null
+
+    /** The updates of the notification still on their way (its picture loading): a stop drops them. */
+    private val updates by lazy { SupervisorJob(job) }
 
     val playbackState: PlaybackState? get() = mediaSession?.controller?.playbackState
 
@@ -208,7 +214,7 @@ class RemotePlayerService : Service(), CoroutineScope {
             return
         }
 
-        launch {
+        launch(updates) {
             val mediaSession = mediaSession!!
 
             val itemId = handledIntent.getStringExtra(EXTRA_ITEM_ID) ?: return@launch
@@ -490,6 +496,11 @@ class RemotePlayerService : Service(), CoroutineScope {
     }
 
     private fun onStopped() {
+        // An update still loading its picture would post the notification again after the stop
+        updates.cancelChildren()
+        // The app stays bound to this service: stopSelf does not end it, so it leaves the foreground itself. A
+        // notification of the foreground cannot be cancelled: it stayed, "playing", after a stop from the server
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         notificationManager.cancel(MEDIA_PLAYER_NOTIFICATION_ID)
         mediaSession?.isActive = false
         stopWakelock()
