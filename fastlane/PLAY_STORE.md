@@ -51,11 +51,16 @@ Puedes subir la ficha a mano (copiar y pegar) o con `fastlane supply --metadata_
 
 ### Acceso a la app: servidor para revisión
 
-Sin un servidor, quien revisa la app no pasa de la pantalla de conexión y la rechaza. Hace falta:
+Sin un servidor, quien revisa la app no pasa de la pantalla de conexión y la rechaza. Para eso está **https://demo.cosmiral.com**:
 
-1. Un servidor Cosmiral **público y siempre encendido**, con contenido libre: por ejemplo `demo.cosmiral.com` en el servidor de la nube, con las películas de la Blender Foundation.
-2. Una cuenta sin permisos de administrador (por ejemplo `revision`) y su contraseña.
-3. Instrucciones en el formulario: *"Abre la app, escribe https://demo.cosmiral.com, toca Conectar, e inicia sesión con el usuario y la contraseña indicados."*
+- Contenedor `cosmiral-demo` en el servidor de la nube (`~/docker/demo`), con 4 películas libres de la Blender Foundation en 720p: Big Buck Bunny, Elephants Dream, Sintel y Tears of Steel.
+- Interfaz y metadatos en inglés, para quien revisa. Cuenta `review`, sin permisos de administrador, con los perfiles Emma (infantil), Sam y Max, y dos películas en *Continue watching*.
+- Las contraseñas de `review` y del administrador (`admin-demo`) están en `Documentos\Cosmiral\demo-credenciales.txt` y en `~/docker/demo/credenciales.txt` del servidor.
+- Necesita el registro DNS **A `demo` → 51.79.80.142** en Squarespace. Caddy saca el certificado HTTPS solo, en cuanto el registro existe.
+
+En el formulario, agrega una instrucción con el usuario `review` y su contraseña:
+
+> Open the app, enter `https://demo.cosmiral.com` as the server address, tap Connect and sign in with the username and password below. The demo server only contains open movies from the Blender Foundation (CC BY). Casting requires a Chromecast on the same network.
 
 ### Clasificación de contenido (cuestionario IARC)
 
