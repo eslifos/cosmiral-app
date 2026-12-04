@@ -1,0 +1,4 @@
+• New name and logo: Cosmiral.
+• Notifications when new content arrives on your server.
+• Animated logo and welcome sound on launch (you can turn it off in Settings).
+• Stability improvements.

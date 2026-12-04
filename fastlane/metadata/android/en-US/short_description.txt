@@ -1,1 +1,1 @@
-Mobile client for Jellyfin, the free software media system
+Your movies, shows and music on your phone and TV, from your own server

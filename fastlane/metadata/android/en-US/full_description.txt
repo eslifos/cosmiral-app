@@ -1,14 +1,37 @@
-Your media, on your terms.
+Your own streaming service, with your movies, shows and music.
 
-The Jellyfin project is an open source, free software media server. No fees, no tracking, no hidden agenda. Get our free server to collect all your audio, video, photos, and more in one place.
+Cosmiral connects to your Cosmiral server, the one you run on your computer, a NAS or in the cloud, and brings all your media to your phone, tablet and TV, with an interface made to enjoy it.
 
-To use the app, you must have a Jellyfin server set up and running. Find out more at <a href="https://jellyfin.org/" target="_blank">jellyfin.org</a>.
+<b>For the whole family</b>
+• "Who's watching?" profiles, each with its own progress and recommendations.
+• Kids profiles that only show what fits their age.
+• Continue Watching and Next Episode, always at hand.
 
-With a Jellyfin server, you can:
+<b>On the big screen</b>
+• Built for the Android TV and Google TV remote.
+• Your recommendations on the TV home screen.
+• Voice search with Google Assistant.
+• Cast what you watch to a Chromecast or a TV with Chromecast built-in.
 
-* Watch Live TV and recorded shows from your Jellyfin server (additional hardware/services required)
-* Stream to a Chromecast device on your network
-* Stream your media to your Android device
-* View your collection in an easy to use interface
+<b>Wherever you go</b>
+• Download movies and episodes to watch offline.
+• Listen to your music in the car with Android Auto.
+• Control what plays on your other devices from your phone.
+• Get notified when new content arrives on your server.
 
-This is the official Jellyfin companion app for Android. Thank you for using Jellyfin!
+<b>A complete player</b>
+• Subtitles, audio languages and quality the way you like them.
+• Direct play for most formats, no conversion needed.
+• Music with lyrics, playlists and lock screen controls.
+
+<b>Your media stays yours</b>
+Cosmiral has no ads and no tracking. The app only talks to your server: your libraries, history and accounts stay there, not with us.
+
+<b>What you need</b>
+A Cosmiral server, free and open source. You can install it on Windows, Linux or with Docker; see how at github.com/eslifos/cosmiral. When you open the app, enter your server address and sign in with your account.
+
+Questions or ideas? Write to soportecosmiral@cosmiral.com.
+
+Cosmiral is free software (GPL) based on the Jellyfin project and is not affiliated with it.
+
+Screenshots show open movies by the Blender Foundation (studio.blender.org), licensed under CC BY.

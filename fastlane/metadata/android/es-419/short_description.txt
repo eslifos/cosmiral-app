@@ -1,1 +1,1 @@
-Cliente móvil para Jellyfin, el sistema multimedia de software libre
+Tus películas, series y música en tu celular y tu TV, desde tu propio servidor
