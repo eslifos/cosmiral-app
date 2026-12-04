@@ -6,7 +6,7 @@
     android:height="108dp"
     android:viewportWidth="128"
     android:viewportHeight="128">
-    <group android:pivotX="64" android:pivotY="64" android:scaleX="0.72" android:scaleY="0.72">
+    <group android:pivotX="64" android:pivotY="64" android:scaleX="0.56" android:scaleY="0.56">
         <group android:pivotX="64" android:pivotY="68" android:rotation="-18">
             <path android:pathData="M10,68a54,16 0 1,0 108,0a54,16 0 1,0 -108,0" android:strokeWidth="6.5" android:strokeAlpha="0.5">
             <aapt:attr name="android:strokeColor">

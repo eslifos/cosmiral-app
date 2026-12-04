@@ -13,6 +13,9 @@ import timber.log.Timber
  * a TV always does. It can be turned off in the settings.
  */
 object StartupSound {
+    /** Held until it ends: a MediaPlayer nobody references is collected (and silenced) mid-sound. */
+    private var current: MediaPlayer? = null
+
     fun play(context: Context) {
         val audioManager = context.getSystemService<AudioManager>() ?: return
         if (!context.isTelevision() && audioManager.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
@@ -26,11 +29,18 @@ object StartupSound {
             Timber.w(e, "Startup sound unavailable")
             null
         } ?: return
-        player.setOnCompletionListener { it.release() }
+        current?.release()
+        current = player
+        player.setOnCompletionListener { finish(it) }
         player.setOnErrorListener { mp, _, _ ->
-            mp.release()
+            finish(mp)
             true
         }
         player.start()
+    }
+
+    private fun finish(player: MediaPlayer) {
+        player.release()
+        if (current === player) current = null
     }
 }

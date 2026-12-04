@@ -66,12 +66,12 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-        <ImageView
+        <!-- The mark, animated and drawn as vectors at the size of the screen -->
+        <org.jellyfin.mobile.ui.CosmiralLogoView
             android:id="@+id/boot_logo"
             android:layout_width="@dimen/tv_boot_logo"
             android:layout_height="@dimen/tv_boot_logo"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_splash" />
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/boot_title"

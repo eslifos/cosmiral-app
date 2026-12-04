@@ -1,10 +1,5 @@
 package org.jellyfin.mobile.webapp
 
-import android.animation.Animator
-import android.animation.AnimatorSet
-import android.animation.ObjectAnimator
-import android.animation.PropertyValuesHolder
-import android.animation.ValueAnimator
 import android.content.Intent
 import android.graphics.Rect
 import android.net.Uri
@@ -13,7 +8,6 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient.FileChooserParams
 import android.webkit.WebView
@@ -80,7 +74,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
 
     /** TV: the loading screen stays until the web shows its first screen (see [onWebReady]). */
     private var tvBoot = false
-    private var bootPulse: Animator? = null
 
     /** TV: the web never said it was ready (an older web): it is shown anyway. */
     private val revealRunnable = Runnable { onWebReady() }
@@ -174,7 +167,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         tvBoot = requireContext().isTelevision()
         if (tvBoot) {
             webViewBinding!!.bootContainer.isVisible = true
-            startBootPulse()
             webViewBinding!!.bootRetry.setOnClickListener { retryBoot() }
             webViewBinding!!.bootChangeServer.setOnClickListener {
                 webView.removeCallbacks(timeoutRunnable)
@@ -214,8 +206,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         super.onDestroyView()
         overlayVideo?.onDestroy()
         overlayVideo = null
-        bootPulse?.cancel()
-        bootPulse = null
         webViewBinding = null
     }
 
@@ -224,7 +214,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         val binding = webViewBinding ?: return
         binding.webView.removeCallbacks(revealRunnable)
         if (!tvBoot || !binding.bootContainer.isVisible || binding.bootActions.isVisible) return
-        bootPulse?.cancel()
         binding.bootContainer.animate()
             .alpha(0f)
             .setDuration(BOOT_FADE_MS)
@@ -235,34 +224,10 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         binding.webView.requestFocus()
     }
 
-    /** The mark breathing while the server answers. */
-    private fun startBootPulse() {
-        val logo = webViewBinding?.bootLogo ?: return
-        bootPulse?.cancel()
-        bootPulse = AnimatorSet().apply {
-            val scale = PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, BOOT_PULSE_SCALE)
-            val scaleY = PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, BOOT_PULSE_SCALE)
-            val alpha = PropertyValuesHolder.ofFloat(View.ALPHA, 1f, BOOT_PULSE_ALPHA)
-            play(
-                ObjectAnimator.ofPropertyValuesHolder(logo, scale, scaleY, alpha).apply {
-                    duration = BOOT_PULSE_MS
-                    repeatCount = ValueAnimator.INFINITE
-                    repeatMode = ValueAnimator.REVERSE
-                    interpolator = AccelerateDecelerateInterpolator()
-                },
-            )
-            start()
-        }
-    }
-
     /** TV: the server did not answer: its name, Retry and Change server, the focus on Retry. */
     private fun showBootError() {
         val binding = webViewBinding ?: return
-        bootPulse?.cancel()
         binding.bootLogo.apply {
-            scaleX = 1f
-            scaleY = 1f
-            alpha = 1f
             // Smaller, to leave the message and the buttons the middle of the screen
             layoutParams = layoutParams.apply {
                 width = resources.getDimensionPixelSize(R.dimen.tv_boot_logo_small)
@@ -287,7 +252,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
             width = resources.getDimensionPixelSize(R.dimen.tv_boot_logo)
             height = width
         }
-        startBootPulse()
         connected = false
         binding.webView.apply {
             stopLoading()
@@ -404,9 +368,6 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
 
     private companion object {
         const val BOOT_FADE_MS = 300L
-        const val BOOT_PULSE_MS = 1200L
-        const val BOOT_PULSE_SCALE = 1.04f
-        const val BOOT_PULSE_ALPHA = 0.85f
     }
 
     override fun onShowFileChooser(intent: Intent, filePathCallback: ValueCallback<Array<Uri>>) {
