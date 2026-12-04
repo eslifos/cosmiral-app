@@ -35,7 +35,7 @@ import java.util.Locale
 import kotlin.random.Random
 
 /**
- * The screensaver of the TV (Settings > Screensaver > Jellyfin Cosmic): backdrops of the films and series of the
+ * The screensaver of the TV (Settings > Screensaver > Cosmiral): backdrops of the films and series of the
  * library, one every few seconds with a slow zoom, their logo (or title) and year, the time and date, over the animated
  * Cosmic background, which stays alone when there is no server or no network. Any key of the remote wakes the TV.
  * The text moves a little with each backdrop (and each minute without them), so nothing marks the screen.

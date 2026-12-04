@@ -24,7 +24,7 @@
     <string name="button_use_different_server">Use a different server</string>
 
     <string name="bluetooth_permission_title">Allow Bluetooth access?</string>
-    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Jellyfin app will never use this permission to detect your location.</string>
+    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Cosmiral app will never use this permission to detect your location.</string>
     <string name="bluetooth_permission_continue">Continue</string>
     <string name="bluetooth_permission_granted">Bluetooth permission was granted</string>
     <string name="battery_optimizations_message">Please disable battery optimizations for media playback while the screen is off.</string>
@@ -43,7 +43,7 @@
     <string name="media_service_item_not_found">Media item could not be found</string>
     <string name="media_service_unknown_page">Unknown page</string>
     <string name="media_service_no_items">No items found</string>
-    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your Jellyfin server.</string>
+    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your Cosmiral server.</string>
     <string name="media_service_invalid_id">Invalid item ID</string>
 
     <!-- MediaService / Car-related strings -->
@@ -71,7 +71,7 @@
     <string name="media_service_car_section_playlists">Playlists</string>
     <string name="media_service_car_item_no_title">No title</string>
 
-    <string name="music_notification_channel">Jellyfin Music Player</string>
+    <string name="music_notification_channel">Cosmiral Music Player</string>
     <string name="music_notification_channel_description">Used for music playback controls</string>
     <string name="notification_action_previous">Previous</string>
     <string name="notification_action_rewind">Rewind</string>
@@ -102,7 +102,7 @@
     <string name="external_player_invalid_player">No valid external player selected. Playback tracking disabled.</string>
     <string name="external_player_unknown_error">Unknown error in external player. Playback tracking disabled.</string>
 
-    <string name="activity_name_settings">Jellyfin Cosmic settings</string>
+    <string name="activity_name_settings">Cosmiral settings</string>
     <string name="pref_category_music_player">Music player</string>
     <string name="pref_music_notification_always_dismissible_title">Dismissible player notification</string>
     <string name="pref_music_notification_always_dismissible_summary_off">The notification can only be dismissed when playback is paused</string>
@@ -197,7 +197,7 @@
     <string name="download_location_inaccessible">Download location inaccessible</string>
     <string name="download_location_inaccessible_description">The selected download location is no longer accessible. Please select a different folder to resume downloads.</string>
     <string name="voice_search_unavailable">Voice search is not available on this device</string>
-    <string name="tv_home_channel_name" translatable="false">Jellyfin Cosmic</string>
+    <string name="tv_home_channel_name" translatable="false">Cosmiral</string>
     <string name="pref_match_frame_rate">Match the screen to the video frame rate</string>
     <string name="pref_match_frame_rate_description">While a video plays, the screen switches to its frame rate (a 24 fps film at 24 Hz) when the TV offers that mode. The screen may go black for a moment.</string>
     <string name="pref_audio_output">Audio output</string>
@@ -215,7 +215,7 @@
     <string name="tv_connect_phone_title">Send it from your phone</string>
     <string name="tv_connect_phone_hint">Scan the code with your phone\'s camera and type the address there.</string>
     <string name="tv_connect_connecting">Connecting to %1$s…</string>
-    <string name="connect_phone_page_title">Connect Jellyfin Cosmic</string>
+    <string name="connect_phone_page_title">Connect Cosmiral</string>
     <string name="connect_phone_page_label">Server address</string>
     <string name="connect_phone_page_send">Send to the TV</string>
     <string name="connect_phone_page_sent">Done. Look at your TV: it is connecting.</string>

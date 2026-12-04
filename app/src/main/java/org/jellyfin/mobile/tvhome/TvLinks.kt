@@ -6,12 +6,12 @@ import java.net.URLEncoder
 import java.util.UUID
 
 /**
- * The links of the programs on the TV home screen: jellyfincosmic://play/{id}, jellyfincosmic://details/{id} and
- * jellyfincosmic://home (the channel). MainActivity keeps the last one opened until the web takes it
+ * The links of the programs on the TV home screen: cosmiral://play/{id}, cosmiral://details/{id} and
+ * cosmiral://home (the channel). MainActivity keeps the last one opened until the web takes it
  * (NativeInterface.takePendingLink), since at a cold start the web is not loaded yet.
  */
 object TvLinks {
-    const val SCHEME = "jellyfincosmic"
+    const val SCHEME = "cosmiral"
     private const val PLAY = "play"
     private const val DETAILS = "details"
     private const val HOME = "home"
@@ -27,7 +27,7 @@ object TvLinks {
 
     /**
      * An intent with one of these links: kept for the web as "play/<id>" or "details/<id>". A voice request of the
-     * Assistant ("play ... on Jellyfin Cosmic", MEDIA_PLAY_FROM_SEARCH) is kept as "search/<kind>/<words>". Returns
+     * Assistant ("play ... on Cosmiral", MEDIA_PLAY_FROM_SEARCH) is kept as "search/<kind>/<words>". Returns
      * whether it was one of them.
      */
     fun receive(intent: Intent?): Boolean {
@@ -52,7 +52,7 @@ object TvLinks {
     /**
      * A voice request as a link for the web: "search/<kind>/<words>", the words URL encoded, the kind from what the
      * Assistant understood was asked for (an artist, an album, a song, a genre, a playlist) or "any". Without words
-     * ("play something on Jellyfin Cosmic"): "search/<kind>/".
+     * ("play something on Cosmiral"): "search/<kind>/".
      */
     fun voiceLink(query: String?, focus: String?): String {
         val kind = FOCUS_KINDS[focus] ?: "any"

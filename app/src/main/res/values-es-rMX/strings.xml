@@ -24,7 +24,7 @@
     <string name="pref_category_video_player">Reproductor de video</string>
     <string name="pref_music_notification_always_dismissible_title">Permitir descartar la notificación del reproductor de música</string>
     <string name="pref_category_music_player">Reproductor de música</string>
-    <string name="activity_name_settings">Configuración de Jellyfin Cosmic</string>
+    <string name="activity_name_settings">Configuración de Cosmiral</string>
     <string name="external_player_unknown_error">Error desconocido en el reproductor externo. Se deshabilitará el seguimiento de la reproducción.</string>
     <string name="external_player_invalid_player">No se ha seleccionado un reproductor externo válido. Se deshabilitará el seguimiento de la reproducción.</string>
     <string name="external_player_not_supported_yet">El seguimiento de la reproducción aún no está soportada en el reproductor externo. Favor de contactar a los desarrolladores para que intenten darle soporte.</string>
@@ -58,7 +58,7 @@
     <string name="external_player_mpv">Reproductor MPV</string>
     <string name="external_player_app">Reproductor de video externo</string>
     <string name="music_notification_channel_description">Utilizado para controlar la reproducción de música</string>
-    <string name="music_notification_channel">Reproductor de música de Jellyfin</string>
+    <string name="music_notification_channel">Reproductor de música de Cosmiral</string>
     <string name="media_service_car_item_no_title">Sin título</string>
     <string name="media_service_car_section_genres">Géneros</string>
     <string name="media_service_car_section_songs">Canciones</string>
@@ -128,7 +128,7 @@
     <string name="store_videos_in_internal_storage">Guardar videos en el almacenamiento interno</string>
     <string name="media_service_no_items">Elementos no encontrados</string>
     <string name="media_service_unknown_page">Página desconocida</string>
-    <string name="media_service_auth_expired">Porfavor abra la aplicación en su celular para iniciar sesión en su servidor Jellyfin.</string>
+    <string name="media_service_auth_expired">Porfavor abra la aplicación en su celular para iniciar sesión en su servidor Cosmiral.</string>
     <string name="media_service_invalid_id">ID de artículo inválido</string>
     <string name="media_service_car_section_favorites">Favoritos</string>
     <string name="media_service_car_section_audiobooks">Audiolibros</string>
@@ -178,7 +178,7 @@
     <string name="tv_connect_phone_title">Envíala desde tu celular</string>
     <string name="tv_connect_phone_hint">Escanea el código con la cámara de tu celular y escribe ahí la dirección.</string>
     <string name="tv_connect_connecting">Conectando con %1$s…</string>
-    <string name="connect_phone_page_title">Conectar Jellyfin Cosmic</string>
+    <string name="connect_phone_page_title">Conectar Cosmiral</string>
     <string name="connect_phone_page_label">Dirección del servidor</string>
     <string name="connect_phone_page_send">Enviar a la TV</string>
     <string name="connect_phone_page_sent">Listo. Mira tu TV: ya se está conectando.</string>

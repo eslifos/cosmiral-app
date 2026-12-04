@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cosmiral: the night sky behind the app icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="35" android:centerY="27" android:gradientRadius="100">
+                <item android:offset="0" android:color="#FF2B1C63" />
+                <item android:offset="0.55" android:color="#FF0C1236" />
+                <item android:offset="1" android:color="#FF050816" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M30,34m-0.7,0a0.7,0.7 0 1,0 1.4,0a0.7,0.7 0 1,0 -1.4,0" android:fillColor="#B3FFFFFF" />
+    <path android:pathData="M27,74m-0.6,0a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0" android:fillColor="#B3FFFFFF" />
+    <path android:pathData="M82,80m-0.7,0a0.7,0.7 0 1,0 1.4,0a0.7,0.7 0 1,0 -1.4,0" android:fillColor="#B3FFFFFF" />
+    <path android:pathData="M64,26m-0.5,0a0.5,0.5 0 1,0 1,0a0.5,0.5 0 1,0 -1,0" android:fillColor="#B3FFFFFF" />
+</vector>

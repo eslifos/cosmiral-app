@@ -74,7 +74,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="jellyfincosmic" />
+                <data android:scheme="cosmiral" />
             </intent-filter>
             <!-- declare legacy support for voice actions -->
             <intent-filter>

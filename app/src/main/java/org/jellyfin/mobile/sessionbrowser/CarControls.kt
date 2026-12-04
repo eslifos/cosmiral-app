@@ -137,9 +137,9 @@ class CarControls(private val context: Context, private val api: ApiClient) {
 
     companion object {
         private val SPEEDS = listOf(1f, 1.25f, 1.5f, 1.75f, 2f, 0.75f)
-        val BACK = SessionCommand("org.jellyfin.cosmic.car.BACK", Bundle.EMPTY)
-        val FORWARD = SessionCommand("org.jellyfin.cosmic.car.FORWARD", Bundle.EMPTY)
-        val SPEED = SessionCommand("org.jellyfin.cosmic.car.SPEED", Bundle.EMPTY)
-        val LIKE = SessionCommand("org.jellyfin.cosmic.car.LIKE", Bundle.EMPTY)
+        val BACK = SessionCommand("com.cosmiral.app.car.BACK", Bundle.EMPTY)
+        val FORWARD = SessionCommand("com.cosmiral.app.car.FORWARD", Bundle.EMPTY)
+        val SPEED = SessionCommand("com.cosmiral.app.car.SPEED", Bundle.EMPTY)
+        val LIKE = SessionCommand("com.cosmiral.app.car.LIKE", Bundle.EMPTY)
     }
 }

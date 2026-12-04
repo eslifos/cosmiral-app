@@ -11,7 +11,7 @@
     <string name="host_input_hint">Servidor</string>
     <string name="connect_to_server_title">Conectar al servidor</string>
     <string name="pref_category_music_player">Reproductor de música</string>
-    <string name="activity_name_settings">Configuración de Jellyfin Cosmic</string>
+    <string name="activity_name_settings">Configuración de Cosmiral</string>
     <string name="playback_info_and_x_more">...y %d más</string>
     <string name="playback_info_audio_streams">Flujos de audio</string>
     <string name="playback_info_video_streams">Transmisiones de vídeo</string>
@@ -56,7 +56,7 @@
     <string name="external_player_mpv">Reproductor MPV</string>
     <string name="external_player_app">Reproductor de video externo</string>
     <string name="music_notification_channel_description">Se utiliza para controlar la reproducción de música</string>
-    <string name="music_notification_channel">Reproductor de música de Jellyfin</string>
+    <string name="music_notification_channel">Reproductor de música de Cosmiral</string>
     <string name="media_service_car_item_no_title">Sin título</string>
     <string name="media_service_car_section_genres">Géneros</string>
     <string name="media_service_car_section_songs">Canciones</string>
@@ -132,7 +132,7 @@
     <string name="special_episode">Especial</string>
     <string name="media_service_unknown_page">Paágina desconocida</string>
     <string name="media_service_no_items">No se encontraron ítems</string>
-    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para ingresar a tu servidor Jellyfin.</string>
+    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para ingresar a tu servidor Cosmiral.</string>
     <string name="media_service_invalid_id">ID de item inválido</string>
     <string name="media_service_car_section_favorites">Favoritos</string>
     <string name="media_service_car_section_audiobooks">Audiolibros</string>
@@ -193,7 +193,7 @@
     <string name="tv_connect_phone_title">Envíala desde tu celular</string>
     <string name="tv_connect_phone_hint">Escanea el código con la cámara de tu celular y escribe ahí la dirección.</string>
     <string name="tv_connect_connecting">Conectando con %1$s…</string>
-    <string name="connect_phone_page_title">Conectar Jellyfin Cosmic</string>
+    <string name="connect_phone_page_title">Conectar Cosmiral</string>
     <string name="connect_phone_page_label">Dirección del servidor</string>
     <string name="connect_phone_page_send">Enviar a la TV</string>
     <string name="connect_phone_page_sent">Listo. Mira tu TV: ya se está conectando.</string>

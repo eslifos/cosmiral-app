@@ -28,8 +28,8 @@ import java.util.UUID
 /**
  * The home screen of Android TV and Google TV (TvContract, Android 8+):
  *  - "Watch next" / "Play next": what the current profile left half watched and its next episodes;
- *  - the "Jellyfin Cosmic" channel with what is new in the library.
- * Each program opens the app with a link (TvLinks): jellyfincosmic://play/{id} or jellyfincosmic://details/{id}.
+ *  - the "Cosmiral" channel with what is new in the library.
+ * Each program opens the app with a link (TvLinks): cosmiral://play/{id} or cosmiral://details/{id}.
  * Everything is published again each time (what was finished goes), and removed on signing out.
  */
 class TvHomePublisher(
