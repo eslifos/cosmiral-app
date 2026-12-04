@@ -147,6 +147,14 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
     @Suppress("LongMethod")
     private fun buildSettingsScreen() = screen(requireContext()) {
         collapseIcon = true
+        categoryHeader(PREF_CATEGORY_GENERAL) {
+            titleRes = R.string.pref_category_general
+        }
+        checkBox(Constants.PREF_STARTUP_SOUND) {
+            titleRes = R.string.pref_startup_sound
+            summaryRes = R.string.pref_startup_sound_summary
+            defaultValue = true
+        }
         // The notification of the music player: a TV has no notification shade
         if (!isTv) {
             categoryHeader(PREF_CATEGORY_MUSIC_PLAYER) {
@@ -411,6 +419,7 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
 
     companion object {
         const val PREF_CATEGORY_TV = "pref_category_tv"
+        const val PREF_CATEGORY_GENERAL = "pref_category_general"
 
         /** TV: each side of the list leaves this fraction of the screen. */
         private const val TV_SIDE_FRACTION = 7

@@ -57,6 +57,7 @@ object Constants {
     const val AUDIO_OUTPUT_PASSTHROUGH = "passthrough"
     const val PREF_SUBTITLE_SIZE = "pref_subtitle_size"
     const val PREF_TV_TRAILERS = "pref_tv_trailers"
+    const val PREF_STARTUP_SOUND = "pref_startup_sound"
     const val PREF_EXTERNAL_PLAYER_APP = "pref_external_player_app"
     const val PREF_SUBTITLE_STYLE = "pref_subtitle_style"
     const val PREF_STORAGE_LOCATION = "pref_storage_location"

@@ -1,5 +1,6 @@
 package org.jellyfin.mobile
 
+import android.Manifest
 import android.app.Service
 import android.content.ComponentName
 import android.content.Intent
@@ -31,11 +32,14 @@ import org.jellyfin.mobile.player.cast.IChromecast
 import org.jellyfin.mobile.player.ui.PlayerFragment
 import org.jellyfin.mobile.setup.ConnectFragment
 import org.jellyfin.mobile.utils.AndroidVersion
+import org.jellyfin.mobile.utils.isTelevision
+import org.jellyfin.mobile.utils.requestPermission
 import org.jellyfin.mobile.utils.BackPressInterceptor
 import org.jellyfin.mobile.utils.BluetoothPermissionHelper
 import org.jellyfin.mobile.utils.Constants
 import org.jellyfin.mobile.utils.PermissionRequestHelper
 import org.jellyfin.mobile.utils.SmartOrientationListener
+import org.jellyfin.mobile.utils.StartupSound
 import org.jellyfin.mobile.utils.extensions.replaceFragment
 import org.jellyfin.mobile.utils.isWebViewSupported
 import org.jellyfin.mobile.webapp.RemotePlayerService
@@ -51,6 +55,9 @@ import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 import org.koin.androidx.fragment.android.setupKoinFragmentFactory
 import org.koin.androidx.viewmodel.ext.android.viewModel
+
+private const val NOTIFICATION_PERMISSION_PREFS = "cosmiral_notifications"
+private const val NOTIFICATION_PERMISSION_ASKED = "permission_asked"
 
 class MainActivity : AppCompatActivity() {
     private val activityEventHandler: ActivityEventHandler = get()
@@ -125,6 +132,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // The Cosmiral sound, only when the app really opens (not when it is recreated, e.g. on rotation)
+        if (savedInstanceState == null && get<AppPreferences>().startupSound) StartupSound.play(this)
+
         // Check WebView support
         if (!isWebViewSupported()) {
             AlertDialog.Builder(this).apply {
@@ -173,6 +183,18 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         receiveTvLink(intent)
+    }
+
+    /**
+     * The notifications of the server need permission on Android 13+ phones: asked once, after the first sign-in,
+     * so that a no is not asked again at every start.
+     */
+    fun askNotificationPermission() {
+        if (!AndroidVersion.isAtLeastT || isTelevision()) return
+        val prefs = getSharedPreferences(NOTIFICATION_PERMISSION_PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(NOTIFICATION_PERMISSION_ASKED, false)) return
+        prefs.edit().putBoolean(NOTIFICATION_PERMISSION_ASKED, true).apply()
+        requestPermission(Manifest.permission.POST_NOTIFICATIONS) { }
     }
 
     /** A link of the TV home screen: kept for the web, which is told (or takes it once loaded). */

@@ -28,6 +28,8 @@ import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
+import org.jellyfin.mobile.MainActivity
+import org.jellyfin.mobile.notifications.NotificationsWorker
 import org.jellyfin.mobile.tvhome.TvHomeWorker
 
 private const val PLAYBACK_STOPPED_PATH = "/sessions/playing/stopped"
@@ -63,6 +65,7 @@ abstract class JellyfinWebViewClient(
             }
             path.endsWith(LOGOUT_PATH) -> {
                 TvHomeWorker.clear(webView.context)
+                NotificationsWorker.cancel(webView.context)
                 null
             }
             path.endsWith(Constants.SESSION_CAPABILITIES_PATH) -> {
@@ -96,6 +99,9 @@ abstract class JellyfinWebViewClient(
                     // Signed in (or another profile): the TV home screen with its programs
                     TvHomeWorker.schedule(webView.context)
                     TvHomeWorker.refresh(webView.context)
+                    // On the phone: the notifications of the server, also with the app closed
+                    NotificationsWorker.schedule(webView.context)
+                    (webView.context as? MainActivity)?.askNotificationPermission()
                 }
                 null
             }

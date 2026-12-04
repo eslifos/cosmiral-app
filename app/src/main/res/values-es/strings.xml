@@ -225,6 +225,16 @@
     <string name="subtitle_size_large">Grande</string>
     <string name="subtitle_size_larger">Más grande</string>
     <string name="subtitle_size_extra_large">Extra grande</string>
+    <string name="pref_category_general">General</string>
+    <string name="pref_startup_sound">Sonido al abrir</string>
+    <string name="pref_startup_sound_summary">Suena Cosmiral al iniciar la app. En el celular, solo si el timbre está activado.</string>
     <string name="pref_tv_trailers">Tráileres automáticos</string>
     <string name="pref_tv_trailers_summary">El inicio reproduce el tráiler del título enfocado</string>
+    <string name="notifications_channel">Notificaciones de Cosmiral</string>
+    <string name="notifications_channel_description">Contenido nuevo en tu servidor y, para administradores, nuevos inicios de sesión</string>
+    <string name="notification_first_login">%1$s entró por primera vez</string>
+    <string name="notification_new_device">%1$s entró desde un dispositivo nuevo</string>
+    <string name="notification_new_one">Nuevo: %1$s</string>
+    <string name="notification_new_many">%1$d títulos nuevos</string>
+    <string name="notification_and_more">y %1$d más</string>
 </resources>

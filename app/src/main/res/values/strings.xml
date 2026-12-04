@@ -232,6 +232,16 @@
     <string name="subtitle_size_large">Large</string>
     <string name="subtitle_size_larger">Larger</string>
     <string name="subtitle_size_extra_large">Extra large</string>
+    <string name="pref_category_general">General</string>
+    <string name="pref_startup_sound">Sound when opening</string>
+    <string name="pref_startup_sound_summary">Plays the Cosmiral sound when the app starts. On a phone, only with the ringer on.</string>
     <string name="pref_tv_trailers">Automatic trailers</string>
     <string name="pref_tv_trailers_summary">The home screen plays the trailer of the title in focus</string>
+    <string name="notifications_channel">Cosmiral notifications</string>
+    <string name="notifications_channel_description">New content on your server and, for administrators, new sign-ins</string>
+    <string name="notification_first_login">%1$s signed in for the first time</string>
+    <string name="notification_new_device">%1$s signed in on a new device</string>
+    <string name="notification_new_one">New: %1$s</string>
+    <string name="notification_new_many">%1$d new titles</string>
+    <string name="notification_and_more">and %1$d more</string>
 </resources>
