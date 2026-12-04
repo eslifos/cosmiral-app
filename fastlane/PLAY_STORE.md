@@ -56,7 +56,7 @@ Sin un servidor, quien revisa la app no pasa de la pantalla de conexión y la re
 - Contenedor `cosmiral-demo` en el servidor de la nube (`~/docker/demo`), con 4 películas libres de la Blender Foundation en 720p: Big Buck Bunny, Elephants Dream, Sintel y Tears of Steel.
 - Interfaz y metadatos en inglés, para quien revisa. Cuenta `review`, sin permisos de administrador, con los perfiles Emma (infantil), Sam y Max, y dos películas en *Continue watching*.
 - Las contraseñas de `review` y del administrador (`admin-demo`) están en `Documentos\Cosmiral\demo-credenciales.txt` y en `~/docker/demo/credenciales.txt` del servidor.
-- DNS: `demo.cosmiral.com` pasa por Cloudflare hacia 51.79.80.142, y Caddy tiene su propio certificado HTTPS. Probado el 2026-12-04: web, inicio de sesión, video y WebSocket.
+- DNS: registro A `demo` → 51.79.80.142 en Cloudflare, en *Solo DNS* (sin proxy, para no servir video por su red). El certificado HTTPS lo saca y renueva Caddy (Let's Encrypt). Probado el 2026-12-04: web, inicio de sesión, video y WebSocket.
 
 En el formulario, agrega una instrucción con el usuario `review` y su contraseña:
 
