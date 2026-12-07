@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_no_storage_permission">Kan inte ladda ner filer utan lagringsbehörigheter</string>
     <string name="video_player_external">Extern spelare</string>
     <string name="video_player_web">Webbspelare</string>
     <string name="pref_category_video_player">Videospelare</string>
@@ -18,11 +17,6 @@
     <string name="notification_action_play">Spela</string>
     <string name="notification_action_rewind">Spola tillbaka</string>
     <string name="notification_action_previous">Föregående</string>
-    <string name="downloading">Laddar ner</string>
-    <string name="mobile_data_and_roaming">Mobildata &amp; roaming</string>
-    <string name="mobile_data">Mobildata</string>
-    <string name="wifi_only">Endast WiFi</string>
-    <string name="network_title">Tillåtna nätverkstyper</string>
     <string name="available_servers_title">Tillgängliga servrar</string>
     <string name="choose_server_button_text">Välj server</string>
     <string name="connect_button_text">Anslut</string>
@@ -31,7 +25,6 @@
     <string name="external_player_unknown_error">Okänt fel i extern spelare. Uppspelningsspårning är inaktiverad.</string>
     <string name="external_player_invalid_player">Ingen giltig extern spelare har valts. Uppspelningsspårning är inaktiverad.</string>
     <string name="external_player_invalid_play_method">Felaktig uppspelningsmetod.</string>
-    <string name="network_message">Vill du tillåta nedladdningen att använda mobildata eller roaming? Avgifter från din leverantör kan tillkomma. Du kan ändra detta i inställningarna senare.</string>
     <string name="battery_optimizations_message">Var god och inaktivera batterioptimeringar för att kunna spela upp media medan skärmen är avslagen.</string>
     <string name="connection_error_cannot_connect">Anslutning kan inte upprättas. 
 \nVar god och kontrollera värdnamn och din nätverksanslutning.</string>
@@ -65,8 +58,6 @@
     <string name="media_service_generic_error">Ett fel uppstod</string>
     <string name="music_notification_channel_description">Används till uppspelningskontroller för musik</string>
     <string name="media_service_item_not_found">Mediaobjekt kunde inte hittas</string>
-    <string name="pref_download_location">Nedladdningsplats</string>
-    <string name="pref_category_downloads">Nedladdningar</string>
     <string name="dialog_button_close_app">Stäng app</string>
     <string name="dialog_button_check_for_updates">Sök efter uppdateringar</string>
     <string name="dialog_web_view_outdated_message">Din enhets WebView-implementering är utdaterad.
@@ -106,28 +97,20 @@
     <string name="bluetooth_permission_message">För att göra det möjligt att upptäcka om hörlurar eller högtalare är anslutna behövs tillgång till Bluetooth. På Android ingår det i platsåtkomst och varnar för att Bluetoothenheter kan användas för att ta reda på användarens plats. Cosmiral-appen kommer aldrig att använda det för att ta reda på din plats.</string>
     <string name="bluetooth_permission_continue">Fortsätt</string>
     <string name="bluetooth_permission_granted">Åtkomst till Bluetooth tillåten</string>
-    <string name="wifi_only_summary">Endast WiFi-anslutning kommer att användas vid nedladdning.</string>
-    <string name="mobile_data_summary">Både Wifi-anslutning och mobildata kommer att användas vid nedladdning.</string>
-    <string name="mobile_data_and_roaming_summary">WiFi-anslutning, mobildata och roaming-anslutning kommer att användas för nedladdning.</string>
     <string name="external_player_mpvkt">mpvKt Spelare</string>
-    <string name="download_notifications_description">Nerladdningsnotifieringar</string>
     <string name="failed_information">Misslyckades med att hämta mediainformation</string>
     <string name="yes">Ja</string>
     <string name="pref_exoplayer_allow_press_speed_up">Håll för att öka hastigheten</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Tryck och håll in på skärmen för att tillfälligt öka uppspelningshastigheten</string>
     <string name="external_player_mpvkt_description">En mediaspelare baserad på mpv-android som siktar på att ge ett bättre gränssnitt än originalet.</string>
-    <string name="view_downloads">Se nerladdningar</string>
-    <string name="downloads">Nerladdningar</string>
     <string name="failed_thumbnail">Misslyckades med att ladda ner miniatyrbild</string>
     <string name="no">Nej</string>
     <string name="store_videos_in_internal_storage">Lagra videor på intern lagring</string>
     <string name="stored_videos_in_internal_storage_desc">Videos så som filmer och tvansnitt kommer att lagras i appens interna lagring. Tillåt åtkomst från appen.</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Laddar ner %1$d titlar</string>
     <string name="skip_media_segment">Hoppa över</string>
     <string name="failed_network_method_check">Kontrollera dina tillåtna nedladdningsmetoder</string>
     <string name="thumbnail_desc">Miniatyrbild</string>
-    <string name="downloaded">%1$s Nedladdat</string>
     <string name="special_episode">Special</string>
     <string name="media_service_unknown_page">Okänd sida</string>
     <string name="media_service_no_items">Inget objekt hittat</string>
@@ -143,33 +126,7 @@
     <string name="network_buffer_auto_description">Standardbuffert, lämplig för de mesta uppspelningscenarion</string>
     <string name="network_buffer_large_description">Större buffert, kan hjälpa till vid medelmåttiga eller instabila uppkopplingar</string>
     <string name="network_buffer_extra_large_description">Max buffert, avsedd för långsamma eller satellituppkopplingar</string>
-    <string name="downloading_title">Laddar ned %1$s</string>
-    <string name="download_cancel">Avbryt</string>
-    <string name="download_completed">Nedladdning slutförd</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Behåll lokala fil(er)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Vill du ta bort %1\"%2$s\" från dina nedladdningar?</item>
-        <item quantity="other">Vill du ta bort dessa %1$s %1$d nedladdningar?</item>
-    </plurals>
-    <string name="download_incomplete">Nedladdning ej slutförd</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Horisontella gester</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Tillåt horisontella gester för att bläddra mellan videor</string>
-    <string name="downloads_empty">Inga nedladdningar ännu</string>
-    <string name="downloads_empty_description">Du kan ladda ner filmer och TV och se på dem offline. Titta efter nedladdningsikonen på detaljsidan.</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Ta bort nedladdning</item>
-        <item quantity="other">Ta bort nedladdningar</item>
-    </plurals>
-    <string name="download_settings_dialog_title">Välj nedladdningsplats</string>
-    <string name="download_settings_dialog_message">Välj vart nedladdad media ska sparas. Nedladdningar görs över enbart WiFi som standard.</string>
-    <string name="select_folder">Välj mapp</string>
-    <string name="select_all">Välj alla</string>
-    <string name="selected_count">%1$d vald</string>
-    <string name="download_location_not_set_description">För att ladda ner media, välj en mapp där filerna ska sparas.</string>
-    <string name="download_location_inaccessible">Nedladdningsplats ej åtkomlig</string>
-    <string name="deselect_all">Avmarkera alla</string>
-    <string name="download_location_not_set">Ingen nedladdningsplats</string>
-    <string name="download_location_inaccessible_description">Den valda nedladdningsplatsen är inte längre tillgänglig. Välj en annan mapp för att återuppta nedladdningarna.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Använd experimentell rendering av undertexter på klientsidan – fungerar inte alltid</string>
 </resources>

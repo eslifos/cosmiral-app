@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Descargando</string>
-    <string name="mobile_data_and_roaming">Datos móviles e itinerancia</string>
-    <string name="mobile_data">Datos móviles</string>
-    <string name="wifi_only">Solo WiFi</string>
-    <string name="network_message">¿Deseas permitir la descarga a través de datos móviles o itinerancia? Tu operador puede realizar cargos adicionales. Puedes cambiar esta opción después en la configuración.</string>
-    <string name="network_title">Tipo de redes permitidas</string>
     <string name="battery_optimizations_message">Desactiva el ahorro de energía para Cosmiral en los ajustes del sistema a fin de poder reproducir contenido mientras la pantalla está apagada.</string>
     <string name="connect_button_text">Conectar</string>
     <string name="connect_to_server_title">Conectarse al servidor</string>
@@ -30,7 +24,6 @@
     <string name="notification_action_pause">Pausa</string>
     <string name="notification_action_play">Reproducir</string>
     <string name="notification_action_previous">Anterior</string>
-    <string name="download_no_storage_permission">No se puede descargar si no se ha permitido el acceso al almacenamiento</string>
     <string name="external_player_invalid_play_method">Método de reproducción no válido.</string>
     <string name="external_player_unknown_error">Error desconocido en el reproductor externo. El seguimiento de la reproducción está desactivado.</string>
     <string name="external_player_invalid_player">No se ha seleccionado ningún reproductor externo válido. Se ha desactivado el seguimiento de la reproducción.</string>
@@ -81,8 +74,6 @@
     <string name="media_service_car_section_recents">Reproducido reciéntemente</string>
     <string name="media_service_item_not_found">No se pudo encontrar elemento de multimedia</string>
     <string name="media_service_generic_error">Ha habido un error</string>
-    <string name="pref_download_location">Ubicación de la descarga</string>
-    <string name="pref_category_downloads">Descargas</string>
     <string name="dialog_button_close_app">Cerrar aplicación</string>
     <string name="dialog_button_check_for_updates">Buscar actualizaciones</string>
     <string name="dialog_web_view_outdated_message">La implementación de WebView utilizada por su dispositivo está desactualizada.
@@ -122,19 +113,12 @@
     <string name="bluetooth_permission_message">La aplicación necesita acceso Bluetooth para detectar cuándo los auriculares o altavoces inalámbricos están desconectados. En Android, este permiso se describe como acceso a dispositivos cercanos, y advierte que los dispositivos Bluetooth podrían ser usados para inferir la localización actual. Sin embargo, la aplicación Cosmiral nunca usará este permiso para detectar su ubicación.</string>
     <string name="bluetooth_permission_continue">Continuar</string>
     <string name="bluetooth_permission_granted">Se concedió el permiso Bluetooth</string>
-    <string name="mobile_data_and_roaming_summary">Los medios se descargarán a través de redes WiFi, móviles y de roaming.</string>
-    <string name="wifi_only_summary">Los medios se descargarán únicamente a través de WiFi.</string>
-    <string name="mobile_data_summary">Los medios se descargarán a través de WiFi y redes móviles.</string>
     <string name="external_player_mpvkt_description">Un reproductor multimedia basado en mpv-android que tiene como objetivo proporcionar una interfaz de usuario más agradable.</string>
-    <string name="view_downloads">Ver descargas</string>
-    <string name="downloads">Descargas</string>
-    <string name="download_notifications_description">Notificaciones de descarga</string>
     <string name="failed_thumbnail">Error al descargar la miniatura</string>
     <string name="pref_exoplayer_allow_press_speed_up">Mantener pulsado para acelerar</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Mantén pulsada la pantalla para acelerar temporalmente la reproducción</string>
     <string name="failed_information">Error al recuperar la información del contenido</string>
     <string name="store_videos_in_internal_storage">Almacenar vídeos en la memoria interna</string>
-    <string name="downloading_desc">Descargando %1$d títulos</string>
     <string name="external_player_mpvkt">Reproductor mpvKt</string>
     <string name="yes">Si</string>
     <string name="failed_network_method_check">Compruebe los métodos de descarga permitidos</string>
@@ -142,7 +126,6 @@
     <string name="thumbnail_desc">Miniaturas</string>
     <string name="stored_videos_in_internal_storage_desc">Los vídeos, como películas y programas de televisión, se guardarán en el almacenamiento interno de la aplicación. Esto permite acceder a ellos desde la aplicación.</string>
     <string name="tv_show_desc">%1$s - T%2$dE%3$d</string>
-    <string name="downloaded">Descargado %1$s</string>
     <string name="skip_media_segment">Saltar</string>
     <string name="special_episode">Especial</string>
     <string name="media_service_unknown_page">Página desconocida</string>
@@ -158,37 +141,9 @@
     <string name="network_buffer_large_description">Búfer más grande, puede ayudar en conexiones moderadas o inestables</string>
     <string name="network_buffer_extra_large">Extragrande</string>
     <string name="network_buffer_extra_large_description">Búfer de tamaño máximo, para conexiones lentas o de satélite</string>
-    <string name="download_incomplete">Descarga incompleta</string>
     <string name="media_service_car_section_playlists">Playlists</string>
-    <string name="downloading_title">Descargando %1$s</string>
-    <string name="download_cancel">Cancelar</string>
-    <string name="download_completed">Descarga completada</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Conservar archivo(s) local(es)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">¿Deseas eliminar \"%2$s\" de las descargas?</item>
-        <item quantity="many">¿Deseas eliminar estas %1$d descargas?</item>
-        <item quantity="other">¿Deseas eliminar estas %1$d descargas?</item>
-    </plurals>
     <string name="pref_exoplayer_allow_horizontal_gesture">Gestos horizontales</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Permitir hacer gestos horizontales para navegar por el vídeo</string>
-    <string name="downloads_empty">Aún no hay descargas</string>
-    <string name="downloads_empty_description">Puedes descargar películas y series para verlas sin conexión. Busca el ícono de descarga en la página de detalles del ítem.</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Eliminar descarga</item>
-        <item quantity="many">Eliminar descargas</item>
-        <item quantity="other">Eliminar descargas</item>
-    </plurals>
-    <string name="download_settings_dialog_title">Elegir un lugar de guardado</string>
-    <string name="download_settings_dialog_message">Por favor, elija dónde deberían ser guardados los medios. Se descargarán únicamente con WiFi por defecto.</string>
-    <string name="select_folder">Elegir carpeta</string>
-    <string name="select_all">Seleccionar todo</string>
-    <string name="deselect_all">Deseleccionar todo</string>
-    <string name="selected_count">%1$d seleccionado</string>
-    <string name="download_location_not_set">Sin destino de descarga</string>
-    <string name="download_location_not_set_description">Para poder descargar medios, por favor, seleccioné la carpeta donde se deben guardar los archivos.</string>
-    <string name="download_location_inaccessible">Ubicación de descarga inaccesible</string>
-    <string name="download_location_inaccessible_description">La ubicación de descarga seleccionada ya no es accesible. Por favor, seleccione una carpeta diferente para resumir las descargas.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Usa renderizado experimental de subtítulos del lado del cliente, puede que no siempre funcione</string>
     <string name="voice_search_unavailable">La búsqueda por voz no está disponible en este dispositivo</string>
     <string name="pref_match_frame_rate">Ajustar la frecuencia de la pantalla al video</string>

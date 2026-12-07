@@ -10,7 +10,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
@@ -38,13 +37,11 @@ import org.jellyfin.mobile.webapp.RemotePlayerService
 import org.jellyfin.mobile.webapp.RemoteVolumeProvider
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.util.AuthorizationHeaderBuilder
-import org.jellyfin.sdk.model.serializer.toUUID
 import org.json.JSONArray
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 import timber.log.Timber
-import java.util.UUID
 
 @Suppress("unused")
 class NativeInterface(private val context: Context) : KoinComponent {
@@ -176,35 +173,6 @@ class NativeInterface(private val context: Context) : KoinComponent {
     @JavascriptInterface
     fun updateVolumeLevel(value: Int) {
         remoteVolumeProvider.currentVolume = value
-    }
-
-    @JavascriptInterface
-    fun downloadFiles(args: String): Boolean {
-        try {
-            val files = Json.parseToJsonElement(args).jsonArray
-            val itemIds = mutableSetOf<UUID>()
-
-            files.forEach { element ->
-                val file = element.jsonObject
-                val itemId = file["itemId"]?.jsonPrimitive?.contentOrNull?.toUUID()
-
-                if (itemId != null) {
-                    itemIds.add(itemId)
-                }
-            }
-
-            emitEvent(ActivityEvent.DownloadItems(itemIds))
-        } catch (e: Exception) {
-            Timber.e("Download failed: %s", e.message)
-            return false
-        }
-
-        return true
-    }
-
-    @JavascriptInterface
-    fun openDownloadManager() {
-        emitEvent(ActivityEvent.OpenDownloads)
     }
 
     @JavascriptInterface

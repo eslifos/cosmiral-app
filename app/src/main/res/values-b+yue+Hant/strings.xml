@@ -26,16 +26,6 @@
     <string name="bluetooth_permission_continue">繼續</string>
     <string name="bluetooth_permission_granted">已取得藍牙權限</string>
     <string name="battery_optimizations_message">唔該停用電池最佳化，以確保螢幕關閉時依然正常播放媒體。</string>
-    <string name="network_title">允許使用嘅網路類型</string>
-    <string name="network_message">你係唔係要允許透過流動數據或漫遊網路進行下載？電信業者可能會向你收取費用。你稍後可以喺設定度更改呢個選項。</string>
-    <string name="wifi_only">只限 WiFi</string>
-    <string name="mobile_data">流動數據</string>
-    <string name="mobile_data_and_roaming">流動數據 &amp; 漫遊</string>
-    <string name="wifi_only_summary">媒體只會透過 WiFi 下載。</string>
-    <string name="mobile_data_summary">媒體會透過 WiFi 同流動網路下載。</string>
-    <string name="mobile_data_and_roaming_summary">媒體會透過 WiFi、流動網路同埋漫遊網路下載。</string>
-    <string name="downloading">下載緊</string>
-    <string name="download_no_storage_permission">冇儲存權限，下載唔到檔案</string>
     <string name="media_service_generic_error">出錯</string>
     <string name="media_service_item_not_found">搵唔到媒體項目</string>
     <string name="media_service_car_section_recents">近排有睇</string>
@@ -108,11 +98,6 @@
     <string name="external_player_system_default_description">由系統決定播放器，部分播放器可能無法完全兼容。</string>
     <string name="pref_subtitle_style">自訂字幕樣式</string>
     <string name="pref_subtitle_style_summary">你可以在 Android 設定入面更改字幕樣式</string>
-    <string name="pref_category_downloads">下載項目</string>
-    <string name="pref_download_location">下載位置</string>
-    <string name="view_downloads">檢視下載項目</string>
-    <string name="downloads">下載項目</string>
-    <string name="download_notifications_description">下載通知</string>
     <string name="failed_thumbnail">下載預覽圖失敗</string>
     <string name="failed_information">攞唔到媒體資訊</string>
     <string name="failed_network_method_check">唔該check吓你允許嘅下載方式</string>
@@ -123,8 +108,6 @@
     <string name="store_videos_in_internal_storage">將影片儲存喺內部儲存空間</string>
     <string name="stored_videos_in_internal_storage_desc">電影同電視節目等影片將會儲存喺應用程式嘅內部儲存空間，並可直接透過程式存取。</string>
     <string name="tv_show_desc">%1$s - 第 %2$d 季第 %3$d 集</string>
-    <string name="downloading_desc">正在下載 %1$d 個項目</string>
-    <string name="downloaded">已下載 %1$s</string>
     <string name="pref_exoplayer_network_buffer">播放緩衝大細</string>
     <string name="network_buffer_auto">自動</string>
     <string name="network_buffer_auto_description">預設緩衝，適合大部分嘅播放狀況</string>
@@ -139,31 +122,7 @@
     <string name="media_service_car_section_favorites">經常心水</string>
     <string name="media_service_car_section_audiobooks">有聲書</string>
     <string name="media_service_car_section_playlists">播放清單</string>
-    <string name="downloading_title">正喺度下載緊 %1$s</string>
-    <string name="download_cancel">取消</string>
-    <string name="download_completed">下載搞掂</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">保留本機檔案</string>
-    <plurals name="download_remove_description">
-        <item quantity="other">你係咪想從你嘅下載項目入面刪走 %1$d？</item>
-    </plurals>
-    <string name="download_incomplete">下載未完成</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">水平手勢</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">容許撳住左右拉動手勢嚟跳轉影片進度</string>
-    <string name="downloads_empty">暫時冇下載項目</string>
-    <string name="downloads_empty_description">你可以下載電影同電視節目嚟離線觀看。請喺項目嘅詳細資訊頁面搵返下載圖示。</string>
-    <string name="download_settings_dialog_title">揀下載位置</string>
-    <string name="download_settings_dialog_message">請揀你要將下載嘅媒體儲存喺邊度。預設情況下，下載只會用 WiFi。</string>
-    <string name="select_folder">揀資料夾</string>
-    <plurals name="download_remove_title">
-        <item quantity="other">移除下載項目</item>
-    </plurals>
-    <string name="select_all">揀嗮全部</string>
-    <string name="deselect_all">取消全揀</string>
-    <string name="selected_count">已揀 %1$d</string>
-    <string name="download_location_not_set">冇下載目標點</string>
-    <string name="download_location_not_set_description">要下載媒體檔案，唔該揀返用嚟儲存檔案嘅資料夾。</string>
-    <string name="download_location_inaccessible">下載位置無法存取</string>
-    <string name="download_location_inaccessible_description">你所揀嘅資料夾無法存取，唔該揀返第個同級或上級資料夾嚟繼續下載。</string>
     <string name="pref_exoplayer_direct_play_ass_description">使用實驗性客戶端字幕渲染，未必每次都運作正常</string>
 </resources>

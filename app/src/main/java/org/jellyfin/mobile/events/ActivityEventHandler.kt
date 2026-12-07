@@ -14,13 +14,11 @@ import kotlinx.coroutines.launch
 import org.jellyfin.mobile.MainActivity
 import org.jellyfin.mobile.R
 import org.jellyfin.mobile.bridge.JavascriptCallback
-import org.jellyfin.mobile.downloads.DownloadsFragment
 import org.jellyfin.mobile.player.ui.PlayerFragment
 import org.jellyfin.mobile.player.ui.PlayerFullscreenHelper
 import org.jellyfin.mobile.settings.SettingsFragment
 import org.jellyfin.mobile.utils.Constants
 import org.jellyfin.mobile.utils.extensions.addFragment
-import org.jellyfin.mobile.utils.requestDownload
 import org.jellyfin.mobile.webapp.WebViewFragment
 import org.jellyfin.mobile.webapp.WebappFunctionChannel
 import timber.log.Timber
@@ -75,14 +73,6 @@ class ActivityEventHandler(
                 } catch (e: ActivityNotFoundException) {
                     Timber.e("openIntent: %s", e.message)
                 }
-            }
-            is ActivityEvent.DownloadItems -> {
-                lifecycleScope.launch {
-                    with(event) { requestDownload(itemIds) }
-                }
-            }
-            ActivityEvent.OpenDownloads -> {
-                supportFragmentManager.addFragment<DownloadsFragment>()
             }
             is ActivityEvent.CastMessage -> {
                 val action = event.action

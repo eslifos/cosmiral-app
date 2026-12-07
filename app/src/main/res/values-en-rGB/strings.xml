@@ -27,16 +27,6 @@
     <string name="bluetooth_permission_continue">Continue</string>
     <string name="bluetooth_permission_granted">Bluetooth permission was granted</string>
     <string name="battery_optimizations_message">Please disable battery optimisations for media playback while the screen is off.</string>
-    <string name="network_title">Allowed Network Types</string>
-    <string name="network_message">Do you want to allow the download to run over mobile data or roaming networks? Charges from your provider may apply. You can change this option later from settings.</string>
-    <string name="wifi_only">WiFi Only</string>
-    <string name="mobile_data">Mobile Data</string>
-    <string name="mobile_data_and_roaming">Mobile Data &amp; Roaming</string>
-    <string name="wifi_only_summary">Media will be downloaded over WiFi only.</string>
-    <string name="mobile_data_summary">Media will be downloaded over WiFi and mobile networks.</string>
-    <string name="mobile_data_and_roaming_summary">Media will be downloaded over WiFi, mobile and roaming networks.</string>
-    <string name="downloading">Downloading</string>
-    <string name="download_no_storage_permission">Cannot download files without storage permissions</string>
     <string name="media_service_generic_error">An error occurred</string>
     <string name="media_service_item_not_found">Media item could not be found</string>
     <string name="media_service_car_section_recents">Recently played</string>
@@ -109,11 +99,6 @@
     <string name="external_player_system_default_description">Let the system handle the player choice, some players may not be fully compatible.</string>
     <string name="pref_subtitle_style">Customize subtitle style</string>
     <string name="pref_subtitle_style_summary">You can change the subtitle style in the Android settings</string>
-    <string name="pref_category_downloads">Downloads</string>
-    <string name="pref_download_location">Download location</string>
-    <string name="view_downloads">View downloads</string>
-    <string name="downloads">Downloads</string>
-    <string name="download_notifications_description">Download notifications</string>
     <string name="failed_thumbnail">Failed to download thumbnail</string>
     <string name="failed_information">Failed to retrieve media information</string>
     <string name="failed_network_method_check">Please check your allowed download methods</string>
@@ -123,8 +108,6 @@
     <string name="store_videos_in_internal_storage">Store videos in internal storage</string>
     <string name="stored_videos_in_internal_storage_desc">Videos such as movies and TV shows will be stored in the app\'s internal storage. Allowing access from within the app.</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Downloading %1$d titles</string>
-    <string name="downloaded">Downloaded %1$s</string>
     <string name="special_episode">Special</string>
     <string name="media_service_unknown_page">Unknown page</string>
     <string name="media_service_no_items">No items found</string>
@@ -140,33 +123,7 @@
     <string name="network_buffer_large_description">Larger buffer, may help on moderate or variable connections</string>
     <string name="network_buffer_extra_large">Extra large</string>
     <string name="network_buffer_extra_large_description">Maximum buffer, intended for slow or satellite connections</string>
-    <string name="downloading_title">Downloading %1$s</string>
-    <string name="download_cancel">Cancel</string>
-    <string name="download_completed">Download completed</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Keep local file(s)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Do you want to remove \"%2$s\" from your downloads?</item>
-        <item quantity="other">Do you want to remove these %1$d downloads?</item>
-    </plurals>
-    <string name="download_incomplete">Download incomplete</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Horizontal gestures</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Allow horizontal gesture control for video seeking</string>
-    <string name="downloads_empty">No downloads yet</string>
-    <string name="downloads_empty_description">You can download movies and TV shows to watch them offline. Look for the download icon on the item details page.</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Remove download</item>
-        <item quantity="other">Remove downloads</item>
-    </plurals>
-    <string name="download_settings_dialog_title">Choose download location</string>
-    <string name="download_settings_dialog_message">Please choose where downloaded media should be saved. Downloads use WiFi only by default.</string>
-    <string name="select_folder">Select folder</string>
-    <string name="select_all">Select all</string>
-    <string name="deselect_all">Unselect all</string>
-    <string name="download_location_not_set">No download location</string>
-    <string name="download_location_not_set_description">To download media, please select a folder where the files should be stored.</string>
-    <string name="download_location_inaccessible">Download location inaccessible</string>
-    <string name="download_location_inaccessible_description">The selected download location is no longer accessible. Please select a different folder to resume downloads.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Use experimental client-side subtitle rendering, may not always work</string>
-    <string name="selected_count">%1$d selected</string>
 </resources>

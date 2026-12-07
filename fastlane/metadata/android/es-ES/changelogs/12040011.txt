@@ -1,0 +1,3 @@
+• Las descargas se guardan cifradas y solo se abren dentro de la app, también los libros y las fotos.
+• Ya no se descargan archivos sueltos en una carpeta del teléfono.
+• Mejoras de estabilidad.

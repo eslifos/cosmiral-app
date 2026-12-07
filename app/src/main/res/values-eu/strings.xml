@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_download_location">Deskargaren kokapena</string>
-    <string name="pref_category_downloads">Deskargak</string>
     <string name="external_player_system_default_description">Sistemak kanpoko bideo-erreproduzitzailea hautatzeko aukera ematen du, baliteke batzuk erabat bateragarriak ez izatea.</string>
     <string name="external_player_system_default">Sistemaren lehenetsia</string>
     <string name="external_player_vlc_player_description">Plataforma anitzeko multimedia erreproduzitzailea, doakoa eta kode irekikoa, multimedia fitxategi gehienak erreproduzitzen dituena.</string>
@@ -61,13 +59,6 @@
     <string name="media_service_car_section_recents">Berriki erreprodukzio</string>
     <string name="media_service_item_not_found">Ezin da multimedia-itemik aurkitu</string>
     <string name="media_service_generic_error">Errore bat egon da</string>
-    <string name="download_no_storage_permission">Ezin da deskargatu biltegiratzeko baimenik eman ez bada</string>
-    <string name="downloading">Deskargatzen</string>
-    <string name="mobile_data_and_roaming">Datu mugikorrak eta ibiltaritza</string>
-    <string name="mobile_data">Datu mugikorrak</string>
-    <string name="wifi_only">WiFi bakarrik</string>
-    <string name="network_message">Datu mugikorren edo ibiltaritzaren bidez deskargatzeko aukera eman nahi duzu? Zure operadoreak kargu gehigarriak egin ditzake. Aukera hau geroago alda dezakezu ezarpenetatik.</string>
-    <string name="network_title">Baimendutako sare-motak</string>
     <string name="battery_optimizations_message">Desaktibatu Cosmiralentzat aurreztutako energia sistemaren ezarpenetan, pantaila itzalita dagoen bitartean edukia erreproduzitu ahal izateko.</string>
     <string name="available_servers_title">Zerbitzari erabilgarriak</string>
     <string name="choose_server_button_text">Hautatu zerbitzaria</string>
@@ -105,26 +96,18 @@
     <string name="skip_media_segment">Saltatu</string>
     <string name="failed_network_method_check">Mesedez, egiaztatu baimendutako deskargatzeko metodoak</string>
     <string name="no">Ez</string>
-    <string name="downloading_desc">%1$d titulu deskargatzen</string>
     <string name="bluetooth_permission_message">Haririk gabeko entzungailuak edo bozgorailuak deskonektatuta daudenean detektatzeko, aplikazioak Bluetooth sarbidea behar du. Android-en, baimen hau inguruko gailuetarako sarbidea bezala deskribatzen da, eta Bluetooth gailuak uneko kokapena ondorioztatzeko erabil daitezkeela ohartarazten du. Hala ere, Cosmiral aplikazioak ez du inoiz baimen hau erabiliko zure kokapena detektatzeko.</string>
     <string name="bluetooth_permission_granted">Bluetooth baimena eman da</string>
     <string name="external_player_mpvkt_description">mpv-android-en oinarritutako multimedia erreproduzitzailea, jatorrizkoa baino erabiltzaile-interfaze hobea eskaintzeko helburuarekin.</string>
-    <string name="mobile_data_and_roaming_summary">Multimedia WiFi, mugikorreko eta roaming sareen bidez deskargatuko da.</string>
     <string name="pref_exoplayer_start_landscape_video_in_landscape">Hasi paisaia moduko bideoak paisaia-orientazioan</string>
-    <string name="wifi_only_summary">Multimedia WiFi bidez soilik deskargatuko da.</string>
     <string name="menu_item_hardware_decoding">Hardwarearen deskodetzea</string>
-    <string name="downloaded">%1$s deskargatu da</string>
-    <string name="view_downloads">Ikusi deskargak</string>
     <string name="failed_information">Ezin izan da multimedia informazioa berreskuratu</string>
-    <string name="mobile_data_summary">Multimedia WiFi eta sare mugikorren bidez deskargatuko da.</string>
     <string name="menu_item_software_decoding">Softwarearen deskodetzea</string>
     <string name="pref_exoplayer_allow_press_speed_up">Mantendu abiadura handitzeko</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Ukitu eta mantendu pantailari erreprodukzioa aldi baterako bizkortzeko</string>
     <string name="pref_subtitle_style">Pertsonalizatu azpitituluen estiloa</string>
     <string name="pref_subtitle_style_summary">Azpitituluen estiloa alda dezakezu Android ezarpenetan</string>
-    <string name="downloads">Deskargak</string>
     <string name="failed_thumbnail">Ezin izan da miniatura deskargatu</string>
-    <string name="download_notifications_description">Deskargatu jakinarazpenak</string>
     <string name="thumbnail_desc">Miniatura</string>
     <string name="stored_videos_in_internal_storage_desc">Film eta telesail bezalako bideoak aplikazioaren barne-biltegian gordeko dira. Aplikazioaren barrutik sarbidea baimenduta.</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
@@ -143,14 +126,4 @@
     <string name="media_service_car_section_favorites">Gogokoak</string>
     <string name="media_service_car_section_audiobooks">Audio-liburuak</string>
     <string name="media_service_car_section_playlists">Erreprodukzio-zerrendak</string>
-    <string name="downloading_title">%1$s deskargatzen</string>
-    <string name="download_cancel">Utzi</string>
-    <string name="download_completed">Deskarga bukatuta</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Mantendu fitxategi lokala(k)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">%1$s zure deskargetatik kendu nahi duzu?</item>
-        <item quantity="other"/>
-    </plurals>
-    <string name="download_incomplete">Deskarga bukatu gabe</string>
 </resources>

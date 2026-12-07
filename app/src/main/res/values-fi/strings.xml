@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wifi_only">Vain Wi-Fi</string>
-    <string name="network_message">Sallitaanko lataus mobiiliverkossa tai verkkovierailun aikana? Palveluntarjoaja saattaa veloittaa tiedonsiirrosta.</string>
-    <string name="network_title">Sallitut verkkotyypit</string>
     <string name="battery_optimizations_message">Kytke akun käytön optimointi pois käytöstä toistettaessa mediaa näyttö suljettuna.</string>
-    <string name="downloading">Lataus</string>
-    <string name="mobile_data_and_roaming">Mobiilidata ja verkkovierailu</string>
-    <string name="mobile_data">Mobiilidata</string>
     <string name="pref_music_notification_always_dismissible_title">Hylättävä soittimen ilmoitus</string>
     <string name="pref_category_music_player">Musiikkisoitin</string>
     <string name="activity_name_settings">Cosmiralin asetukset</string>
@@ -24,7 +18,6 @@
     <string name="notification_action_fast_forward">Siirry eteenpäin</string>
     <string name="notification_action_rewind">Siirry takaisinpäin</string>
     <string name="notification_action_previous">Edellinen</string>
-    <string name="download_no_storage_permission">Tiedostojen lataus ei ole mahdollista ilman tallennustilan käyttöoikeutta</string>
     <string name="available_servers_title">Käytettävissä olevat palvelimet</string>
     <string name="connection_error_cannot_connect">Yhteyden muodostus ei onnistu. 
 \nTarkista isäntäpalvelimen osoite ja verkkoyhteytesi.</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Viimeksi toistetut</string>
     <string name="media_service_item_not_found">Mediatiedostoa ei löytynyt</string>
     <string name="media_service_generic_error">Tapahtui virhe</string>
-    <string name="pref_download_location">Lataussijainti</string>
-    <string name="pref_category_downloads">Lataukset</string>
     <string name="dialog_button_close_app">Sulje sovellus</string>
     <string name="dialog_button_check_for_updates">Tarkista päivitykset</string>
     <string name="pref_music_notification_always_dismissible_summary_off">Ilmoitus</string>
@@ -106,17 +97,11 @@
     <string name="bluetooth_permission_message">Sovellus tarvitsee Bluetooth-käyttöoikeuden havaitakseen langattomien kuulokkeiden tai kaiuttimien irtikytkennän. Androidissa tätä käyttöoikeutta kuvataan pääsyksi lähellä oleviin laitteisiin ja se varoittaa, että Bluetooth-laitteita voidaan käyttää nykyisen sijainnin päättelemiseen. Cosmiral-sovellus ei kuitenkaan koskaan käytä sitä sijaintisi tunnistukseen.</string>
     <string name="bluetooth_permission_continue">Jatka</string>
     <string name="bluetooth_permission_title">Myönnetääkö Bluetooth-käyttöoikeus\?</string>
-    <string name="wifi_only_summary">Ladataan vain käytettäessä Wi-Fi verkkoa.</string>
-    <string name="mobile_data_summary">Ladataan käytettäessä joko Wi-Fi tai mobiiliverkkoa.</string>
-    <string name="mobile_data_and_roaming_summary">Ladataan käytettäessä Wi-Fi:ä, mobiiliverkkoa, tai verkkovierailuyhteyttä.</string>
     <string name="store_videos_in_internal_storage">Säilytä videot sisäisessä tallennustilassa</string>
     <string name="skip_media_segment">Ohita</string>
     <string name="external_player_mpvkt_description">Mpv-android-pohjainen mediasoitin joka pyrkii tuottamaan alkuperäistä miellyttävämmän käyttöliittymän.</string>
     <string name="external_player_mpvkt">mpvKt soitin</string>
-    <string name="download_notifications_description">Latausilmoitukset</string>
     <string name="yes">Kyllä</string>
-    <string name="view_downloads">Näytä lataukset</string>
-    <string name="downloads">Lataukset</string>
     <string name="pref_exoplayer_allow_press_speed_up">Pidä pohjassa nopeuttaaksesi</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Nopeuta toistoa väliaikaisesti koskettamalla näyttöä pitkään</string>
     <string name="failed_thumbnail">Pikkukuvan lataus epäonnistui</string>
@@ -126,8 +111,6 @@
     <string name="thumbnail_desc">Pikkukuva</string>
     <string name="tv_show_desc">%1$s - K%2$dJ%3$d</string>
     <string name="stored_videos_in_internal_storage_desc">Videot kuten elokuvat ja TV-ohjelmat tallennetaan sovelluksen sisäiseen muistiin. Pääsy annetaan sovelluksen sisältä.</string>
-    <string name="downloading_desc">Ladataan %1$d ohjelmaa</string>
-    <string name="downloaded">%1$s ladattu</string>
     <string name="special_episode">Erikoisjakso</string>
     <string name="media_service_unknown_page">Tuntematon sivu</string>
     <string name="media_service_no_items">Kohteita ei löytynyt</string>
@@ -146,30 +129,4 @@
     <string name="network_buffer_large_description">Isompi puskuri, voi auttaa vaihtelevissa yhteyksissä</string>
     <string name="network_buffer_extra_large">Erittäin iso</string>
     <string name="network_buffer_extra_large_description">Suurin puskuri, tarkoitettu hitaille tai sateellittiyhteyksille</string>
-    <string name="downloads_empty">Ei latauksia vielä</string>
-    <string name="downloads_empty_description">Voit ladata elokuvia ja TV-ohjelmia katsoaksesi niitä paikallisesti. Etsi latauskuvake kohteen yksityiskohtasivulta.</string>
-    <string name="downloading_title">%1$s ladataan</string>
-    <string name="download_cancel">Peruuta</string>
-    <string name="download_completed">Lataus valmis</string>
-    <string name="download_progress">%1$d%%</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Poista lataus</item>
-        <item quantity="other">Poista lataukset</item>
-    </plurals>
-    <string name="download_remove_keep_local">Säilytä paikalliset tiedostot</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Haluatko poistaa kohteen \"%2$s\" latauksistasi?</item>
-        <item quantity="other">Haluatko poistaa nämä %1$d latauksistasi?</item>
-    </plurals>
-    <string name="download_incomplete">Lataus keskeneräinen</string>
-    <string name="download_settings_dialog_title">Valitse latausten sijainti</string>
-    <string name="download_settings_dialog_message">Valitse sijainti minne ladattu media pitäisi tallentaa. Lataukset käyttävät vain WiFi:ä oletuksena.</string>
-    <string name="select_folder">Valitse kansio</string>
-    <string name="select_all">Valitse kaikki</string>
-    <string name="deselect_all">Tyhjennä valinnat</string>
-    <string name="selected_count">%1$d valittuna</string>
-    <string name="download_location_not_set">Lataussijaintia ei ole asetettu</string>
-    <string name="download_location_not_set_description">Ladataksesi mediaa, valitse kansio minne tiedostot tallennetaan.</string>
-    <string name="download_location_inaccessible">Lataussijainti ei saatavilla</string>
-    <string name="download_location_inaccessible_description">Valittu lataussijainti ei ole enää saatavilla. Valitse eri kansio jatkaaksesi latauksia.</string>
 </resources>

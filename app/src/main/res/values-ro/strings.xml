@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Se descarcă</string>
-    <string name="mobile_data_and_roaming">Date Mobile &amp; Roaming</string>
-    <string name="mobile_data">Date mobile</string>
-    <string name="wifi_only">Doar WiFi</string>
-    <string name="network_message">Doriți să permiteți descărcarea prin rețele de date mobile sau roaming? Se pot aplica taxe de la furnizorul dumneavoastra. Puteți schimba această opțiune mai târziu din setări.</string>
-    <string name="network_title">Tipuri de rețea permise</string>
     <string name="battery_optimizations_message">Vă rugăm să dezactivați optimizările bateriei pentru redarea media cand ecranul e stins.</string>
     <string name="connect_button_text">Conectați</string>
     <string name="host_input_hint">Server</string>
@@ -28,7 +22,6 @@
     <string name="notification_action_play">Redă</string>
     <string name="notification_action_rewind">Derulează</string>
     <string name="notification_action_previous">Anteriorul</string>
-    <string name="download_no_storage_permission">Nu se pot descărca fișiere fără permisiuni de stocare</string>
     <string name="connection_error_cannot_connect">Conexiunea nu poate fi stabilită.
 \nVă rugăm să verificați numele de server și conexiunea ei la network.</string>
     <string name="external_player_unknown_error">Eroare necunoscută în playerul extern. Urmărirea redării este dezactivată.</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Rulate Recent</string>
     <string name="media_service_item_not_found">Articolul media nu a putut fi găsit</string>
     <string name="media_service_generic_error">A apărut o eroare</string>
-    <string name="pref_download_location">Locație descărcări</string>
-    <string name="pref_category_downloads">Descărcări</string>
     <string name="dialog_web_view_not_supported_message">WebViews nu sunt suportate de acest dispozitiv.
 \nInstalați o implementare WebView compatibilă sau treceți la un dispozitiv acceptat.</string>
     <string name="dialog_web_view_not_supported">WebView nu este suportat</string>
@@ -107,27 +98,19 @@
     <string name="bluetooth_permission_title">Permiteți accesul la Bluetooth\?</string>
     <string name="bluetooth_permission_continue">Continua</string>
     <string name="bluetooth_permission_granted">Permisiunea Bluetooth a fost acordată</string>
-    <string name="wifi_only_summary">Media va fi descărcată doar prin WiFi.</string>
-    <string name="mobile_data_summary">Media va fi descărcată prin WiFi si rețele mobile.</string>
-    <string name="mobile_data_and_roaming_summary">Media va fi descărcată prin WiFi, rețele mobile și rețele de roaming.</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Atingeți lung ecranul pentru a accelera temporar redarea</string>
-    <string name="downloads">Descărcări</string>
-    <string name="download_notifications_description">Notificări descărcări</string>
     <string name="failed_thumbnail">Nu s-a putut descărca miniatura</string>
     <string name="failed_information">Nu s-au putut prelua informațiile media</string>
     <string name="failed_network_method_check">Vă rugăm să verificați metodele de descărcare permise</string>
     <string name="stored_videos_in_internal_storage_desc">Videoclipurile precum filme și emisiuni TV vor fi stocate în memoria internă a aplicației. Permiterea accesului din interiorul aplicației.</string>
     <string name="external_player_mpvkt">mpvKt media player</string>
     <string name="external_player_mpvkt_description">Un player media bazat pe mpv-android care urmărește să ofere o interfață de utilizator mai plăcută față de originalul.</string>
-    <string name="view_downloads">Vedeți descărcări</string>
     <string name="yes">Da</string>
     <string name="store_videos_in_internal_storage">Stocați videoclipuri în stocarea internă</string>
     <string name="pref_exoplayer_allow_press_speed_up">Țineți apăsat pentru a accelera</string>
     <string name="no">Nu</string>
     <string name="thumbnail_desc">Miniatură</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Se descarcă %1$d titluri</string>
-    <string name="downloaded">S-a descărcat %1$s</string>
     <string name="skip_media_segment">Omite</string>
     <string name="special_episode">Special</string>
     <string name="media_service_unknown_page">Pagină necunoscută</string>
@@ -146,20 +129,4 @@
     <string name="network_buffer_large_description">Buffer mai mare, poate fi util pentru conexiuni moderate sau variabile</string>
     <string name="network_buffer_extra_large">Foarte mare</string>
     <string name="network_buffer_extra_large_description">Buffer maxim, destinat conexiunilor lente sau prin satelit</string>
-    <string name="downloads_empty">Nicio descărcare încă</string>
-    <string name="downloads_empty_description">Poți descărca filme și emisiuni TV pentru a le viziona offline. Caută pictograma de descărcare pe pagina cu detaliile articolului.</string>
-    <string name="downloading_title">Se descarcă %1$s</string>
-    <string name="download_cancel">Anulează</string>
-    <string name="download_completed">Descărcare finalizată</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Păstrați fișierele locale</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Doriți să eliminați %1$s din descărcări?</item>
-        <item quantity="few"/>
-        <item quantity="other"/>
-    </plurals>
-    <string name="download_incomplete">Descărcarea incompletă</string>
-    <string name="download_settings_dialog_title">Alegeți locația de descărcare</string>
-    <string name="download_settings_dialog_message">Vă rugăm să alegeți unde doriți să fie salvate fișierele media descărcate. Descărcările utilizează în mod implicit doar WiFi.</string>
-    <string name="select_folder">Selectați folderul</string>
 </resources>

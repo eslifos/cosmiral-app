@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
@@ -19,7 +18,6 @@ import de.Maxr1998.modernpreferences.helpers.checkBox
 import de.Maxr1998.modernpreferences.helpers.defaultOnCheckedChange
 import de.Maxr1998.modernpreferences.helpers.defaultOnClick
 import de.Maxr1998.modernpreferences.helpers.defaultOnSelectionChange
-import de.Maxr1998.modernpreferences.helpers.onClick
 import de.Maxr1998.modernpreferences.helpers.pref
 import de.Maxr1998.modernpreferences.helpers.screen
 import de.Maxr1998.modernpreferences.helpers.singleChoice
@@ -27,10 +25,8 @@ import de.Maxr1998.modernpreferences.preferences.CheckBoxPreference
 import de.Maxr1998.modernpreferences.preferences.choice.SelectionItem
 import org.jellyfin.mobile.R
 import org.jellyfin.mobile.app.AppPreferences
-import org.jellyfin.mobile.app.StorageManager
 import org.jellyfin.mobile.bridge.TvSettings
 import org.jellyfin.mobile.databinding.FragmentSettingsBinding
-import org.jellyfin.mobile.downloads.DownloadMethod
 import org.jellyfin.mobile.player.tv.SubtitleSize
 import org.jellyfin.mobile.utils.BackPressInterceptor
 import org.jellyfin.mobile.utils.Constants
@@ -45,19 +41,6 @@ import org.koin.android.ext.android.inject
 class SettingsFragment : Fragment(), BackPressInterceptor {
 
     private val appPreferences: AppPreferences by inject()
-    private val storageManager: StorageManager by inject()
-
-    private val storageLocationPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
-            val changed = storageManager.changeStorageLocation(uri)
-
-            // Update preference
-            if (changed && ::downloadLocationPreference.isInitialized) {
-                downloadLocationPreference.summary = storageManager.getStorageLocation()?.name
-                downloadLocationPreference.requestRebindAndHighlight()
-            }
-        }
-    }
 
     private val settingsAdapter: PreferencesAdapter by lazy { PreferencesAdapter(buildSettingsScreen()) }
     private val webappFunctionChannel: WebappFunctionChannel by inject()
@@ -79,7 +62,6 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
     private lateinit var directPlayAssPreference: Preference
     private lateinit var networkBufferPreference: Preference
     private lateinit var externalPlayerChoicePreference: Preference
-    private lateinit var downloadLocationPreference: Preference
 
     /** TV: the views behind (the web) and how they took the focus, given back when the settings close. */
     private val blockedViews = mutableListOf<Pair<ViewGroup, Int>>()
@@ -297,48 +279,6 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
                 }
             }
         }
-        // Downloads: not on a TV
-        if (!isTv) addDownloadSettings()
-    }
-
-    private fun PreferenceScreen.Builder.addDownloadSettings() {
-        categoryHeader(PREF_CATEGORY_DOWNLOADS) {
-            titleRes = R.string.pref_category_downloads
-        }
-
-        val downloadMethods = listOf(
-            SelectionItem(
-                DownloadMethod.WIFI_ONLY.intValue,
-                R.string.wifi_only,
-                R.string.wifi_only_summary,
-            ),
-            SelectionItem(
-                DownloadMethod.MOBILE_DATA.intValue,
-                R.string.mobile_data,
-                R.string.mobile_data_summary,
-            ),
-            SelectionItem(
-                DownloadMethod.MOBILE_AND_ROAMING.intValue,
-                R.string.mobile_data_and_roaming,
-                R.string.mobile_data_and_roaming_summary,
-            ),
-        )
-        singleChoice(Constants.PREF_DOWNLOAD_METHOD, downloadMethods) {
-            titleRes = R.string.network_title
-            initialSelection = DownloadMethod.DEFAULT.intValue
-        }
-
-        downloadLocationPreference = pref(Constants.PREF_STORAGE_LOCATION) {
-            val location = storageManager.getStorageLocation()
-
-            titleRes = R.string.pref_download_location
-            summary = location?.name ?: getString(R.string.menu_item_none)
-
-            onClick {
-                storageLocationPicker.launch(location?.uri ?: storageManager.defaultStorageLocation)
-                false
-            }
-        }
     }
 
     /** The settings of the integrated player for a touch screen. */
@@ -425,6 +365,5 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
         private const val TV_SIDE_FRACTION = 7
         const val PREF_CATEGORY_MUSIC_PLAYER = "pref_category_music"
         const val PREF_CATEGORY_VIDEO_PLAYER = "pref_category_video"
-        const val PREF_CATEGORY_DOWNLOADS = "pref_category_downloads"
     }
 }

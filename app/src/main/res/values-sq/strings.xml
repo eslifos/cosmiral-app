@@ -17,13 +17,6 @@
     <string name="notification_action_play">Luaj</string>
     <string name="notification_action_rewind">Kthe mbrapa</string>
     <string name="notification_action_previous">E mëparshme</string>
-    <string name="download_no_storage_permission">Nuk mund të shkarkohen të dhënat pa leje për të ruajtur në memorje</string>
-    <string name="downloading">Duke shkarkuar</string>
-    <string name="mobile_data_and_roaming">Interneti Celular &amp; Roaming</string>
-    <string name="mobile_data">Interneti Celular</string>
-    <string name="wifi_only">Vetëm Wi-Fi</string>
-    <string name="network_message">Dëshironi të lejoni të shkarkoni me të dhenat celulare (mobile data) ose kur keni rrjet roaming? Mund të aplikohen tarifa nga operatori juaj celular. Mund ta ndryshosh këtë opsion më vonë tek cilësimet.</string>
-    <string name="network_title">Llojet e lejuara të rrjetit</string>
     <string name="battery_optimizations_message">Ju lutemi çaktivizoni optimizimet e baterisë për luajtjen e medias ndërsa ekrani është i fikur.</string>
     <string name="connect_button_text">Lidhu</string>
     <string name="connection_error_cannot_connect">Lidhja nuk mund te realizohet. \nJu lutemi të kontrolloni hostname si dhe lidhjen tuaj të internetit.</string>
@@ -34,8 +27,6 @@
     <string name="video_player_external">Luajtës i jashtëm</string>
     <string name="available_servers_title">Server të disponueshëm</string>
     <string name="choose_server_button_text">Zgjidh serverin</string>
-    <string name="pref_download_location">Vendndodhja e shkarkimit</string>
-    <string name="pref_category_downloads">Shkarkimet</string>
     <string name="external_player_system_default_description">Lëreni sistemin të zgjedhë zgjedhjen e lojtarit, disa lojtarë mund të mos jenë plotësisht të pajtueshëm.</string>
     <string name="external_player_system_default">Parazgjedhja e sistemit</string>
     <string name="external_player_vlc_player_description">Luajtës multimedial ndër-platformë me burim të lirë dhe të lirë që luan shumicen e skedarëve multimedial.</string>
@@ -91,9 +82,6 @@
     <string name="menu_item_auto">Auto</string>
     <string name="menu_item_hardware_decoding">Dekodim në hardware</string>
     <string name="pref_exoplayer_direct_play_ass">Lejo titrat SSA/ASS ne direct play</string>
-    <string name="wifi_only_summary">Mediat do të shkarkohen vetëm përmes WiFi.</string>
-    <string name="mobile_data_summary">Mediat do të shkarkohen përmes WiFi dhe rrjeteve mobile.</string>
-    <string name="mobile_data_and_roaming_summary">Mediat do të shkarkohen përmes WiFi, rrjeteve mobile dhe rrjeteve roaming.</string>
     <string name="menu_item_software_decoding">Dekodim në software</string>
     <string name="video_player_integrated">Player i integruar</string>
     <string name="bluetooth_permission_title">Lejo akses në Bluetooth?</string>
@@ -128,11 +116,6 @@
     <string name="network_buffer_extra_large_description">Buffer maksimal, i menduar për lidhje të ngadalta ose satelitore</string>
     <string name="external_player_mpvkt">mpvKt Player</string>
     <string name="external_player_mpvkt_description">Një luajtës mediash i bazuar në mpv-android, që synon të ofrojë një ndërfaqe përdoruesi më të këndshme se ajo origjinale.</string>
-    <string name="view_downloads">Shiko sharkimet</string>
-    <string name="downloads">Shkarkimet</string>
-    <string name="downloads_empty">Asgjë e shkarkuar</string>
-    <string name="downloads_empty_description">Mund të shkarkoni filma dhe shfaqje televizive për t\'i parë ato pa internet. Kërkoni ikonën e shkarkimit në faqen e detajeve të përmbajtjes.</string>
-    <string name="download_notifications_description">Njoftimet e shkarkimeve</string>
     <string name="failed_thumbnail">Shkarkimi i imazhit të vogël dështoi</string>
     <string name="failed_information">Dështoi marrja e informacionit të medias</string>
     <string name="failed_network_method_check">Ju lutemi, kontrolloni metodat tuaja të lejuara të shkarkimit</string>
@@ -142,31 +125,5 @@
     <string name="store_videos_in_internal_storage">Ruaj videot në memorien e brendshme</string>
     <string name="stored_videos_in_internal_storage_desc">Videot, siç janë filmat dhe emisionet televizive, do të ruhen në hapësirën e brendshme të aplikacionit, duke mundësuar qasjen brenda vetë aplikacionit.</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Duke shkarkuar %1$d tituj</string>
-    <string name="downloaded">%1$s u shkarkua</string>
     <string name="special_episode">Speciale</string>
-    <string name="downloading_title">%1$s duke u shkarkuar</string>
-    <string name="download_cancel">Anullo</string>
-    <string name="download_completed">Shkarkimi u përfundua</string>
-    <string name="download_progress">%1$d%%</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Hiq shkarkimin</item>
-        <item quantity="other">Hiq shkarkimet</item>
-    </plurals>
-    <string name="download_remove_keep_local">Mbaj artikujt lokal</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Dëshiron të heqësh \"%2$s\" nga shkarkimet e tua?</item>
-        <item quantity="other">Dëshiron të heqësh \"%2$s\" nga shkarkimet e tua?</item>
-    </plurals>
-    <string name="download_incomplete">Shkarkim i papërfunduar</string>
-    <string name="download_settings_dialog_title">Zgjidh vendodhjen e shkarkimit</string>
-    <string name="download_settings_dialog_message">Ju lutemi, zgjidhni ku duhet të ruhen mediat e shkarkuara. Si parazgjedhje, shkarkimet përdorin vetëm WiFi.</string>
-    <string name="select_folder">Zgjidh direktorinë</string>
-    <string name="select_all">Zgjidh të gjitha</string>
-    <string name="deselect_all">Hiq zgjedhjen nga të gjitha</string>
-    <string name="selected_count">%1$d të zgjedhura</string>
-    <string name="download_location_not_set">Asnjë vendodhje shkarkimi</string>
-    <string name="download_location_not_set_description">Për të shkarkuar materiale multimediale, ju lutemi zgjidhni një dosje ku duhet të ruhen skedarët.</string>
-    <string name="download_location_inaccessible">Vendodhja e shkarkimit është e paarritshme</string>
-    <string name="download_location_inaccessible_description">Vendndodhja e zgjedhur e shkarkimit nuk është më e arritshme. Ju lutemi, zgjidhni një direktori tjetër për të rifilluar shkarkimet.</string>
 </resources>

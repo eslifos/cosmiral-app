@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Baixando</string>
-    <string name="mobile_data_and_roaming">Dados Móveis &amp; Roaming</string>
-    <string name="mobile_data">Dados Móveis</string>
-    <string name="wifi_only">Apenas WiFi</string>
-    <string name="network_message">Gostaria de habilitar o download através de dados móveis ou roaming? Você estará suscetível à cobranças de sua operadora. Você pode alterar essa opção depois em configurações.</string>
-    <string name="network_title">Tipos de Rede Permitidos</string>
     <string name="battery_optimizations_message">Por favor, desative as otimizações de bateria para possibilitar a reprodução de mídia com a tela desligada.</string>
     <string name="activity_name_settings">Configurações do Cosmiral</string>
     <string name="playback_info_and_x_more">…e %d mais</string>
@@ -24,7 +18,6 @@
     <string name="playback_info_video_streams">Transmissões de vídeo</string>
     <string name="notification_action_rewind">Retroceder</string>
     <string name="notification_action_previous">Anterior</string>
-    <string name="download_no_storage_permission">Não é possível baixar arquivos sem permissões de armazenamento</string>
     <string name="external_player_invalid_play_method">Método de reprodução inválido.</string>
     <string name="pref_exoplayer_allow_background_audio">Áudio em segundo plano</string>
     <string name="notification_action_stop">Parar</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_artists">Artistas</string>
     <string name="media_service_car_section_albums">Álbuns</string>
     <string name="media_service_car_section_songs">Músicas</string>
-    <string name="pref_download_location">Localização de arquivos</string>
-    <string name="pref_category_downloads">Arquivos</string>
     <string name="dialog_button_close_app">Fechar aplicativo</string>
     <string name="dialog_button_check_for_updates">Verifique se há atualizações</string>
     <string name="dialog_web_view_outdated_message">A implementação do visualização web usada pelo seu dispositivo está desatualizada.\nAtualize para uma versão compatível.</string>
@@ -105,20 +96,12 @@
     <string name="bluetooth_permission_title">Permitir acesso ao Bluetooth\?</string>
     <string name="bluetooth_permission_continue">Continuar</string>
     <string name="bluetooth_permission_granted">Permissão de acesso ao Bluetooth autorizada</string>
-    <string name="mobile_data_and_roaming_summary">Mídias serão baixadas em WiFi, redes móveis e roaming.</string>
-    <string name="wifi_only_summary">Mídias serão baixadas apenas em WiFi.</string>
-    <string name="mobile_data_summary">Mídias serão baixadas em WiFi e redes móveis.</string>
-    <string name="view_downloads">Ver arquivos</string>
-    <string name="download_notifications_description">Notificações de transferência</string>
     <string name="failed_thumbnail">Falha ao baixar miniatura</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Baixando %1$d títulos</string>
-    <string name="downloads">Arquivos</string>
     <string name="failed_network_method_check">Por favor verifique os métodos de transferência autorizados</string>
     <string name="thumbnail_desc">Miniatura</string>
-    <string name="downloaded">%1$s baixado</string>
     <string name="store_videos_in_internal_storage">Guardar vídeos no armazenamento interno</string>
     <string name="stored_videos_in_internal_storage_desc">Vídeos como filmes e shows de TV serão armazenados no armazenamento interno do aplicativo. Autorizando acesso de dentro do aplicativo.</string>
     <string name="pref_exoplayer_allow_press_speed_up">Segure para acelerar</string>
@@ -142,35 +125,7 @@
     <string name="network_buffer_extra_large">Extra grande</string>
     <string name="network_buffer_extra_large_description">Armazenamento máximo, indicado para conexões de satélite lentas</string>
     <string name="media_service_car_section_playlists">Lista de reprodução</string>
-    <string name="downloading_title">Baixando%1$s</string>
-    <string name="download_cancel">Cancelar</string>
-    <string name="download_completed">Baixado</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Manter arquivo(s) local(is)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Deseja remover \"%2$s\" do seu download?</item>
-        <item quantity="many">Deseja remover estes %1$d downloads?</item>
-        <item quantity="other">Deseja remover estes %1$d downloads?</item>
-    </plurals>
-    <string name="download_incomplete">Arquivo incompleto</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Gestos horizontais</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Permitir controle por gestos horizontais para avançar/retroceder o vídeo</string>
-    <string name="downloads_empty">Nenhum download ainda</string>
-    <string name="downloads_empty_description">Você pode baixar filmes e séries para assistir off-line. Procure pelo ícone de download na página de detalhes do item.</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Remover download</item>
-        <item quantity="many">Remover downloads</item>
-        <item quantity="other">Remover downloads</item>
-    </plurals>
-    <string name="download_settings_dialog_title">Escolha o local de download</string>
-    <string name="download_settings_dialog_message">Por favor, escolha onde as mídias baixadas devem ser salvas. Por padrão, os downloads usam apenas Wi-Fi.</string>
-    <string name="select_all">Marcar todos</string>
-    <string name="select_folder">Marcar pasta</string>
-    <string name="deselect_all">Desmarcar todos</string>
-    <string name="selected_count">%1$d Selecionado</string>
-    <string name="download_location_not_set">Nenhum local de download definido</string>
-    <string name="download_location_not_set_description">Para fazer o download, selecione uma pasta para salvar os arquivos.</string>
-    <string name="download_location_inaccessible">Não foi possível acessar o local de download</string>
-    <string name="download_location_inaccessible_description">O local de download está inacessível. Selecione outra pasta para retomar os downloads.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Usar renderização experimental de legendas do lado do cliente, pode nem sempre funcionar</string>
 </resources>

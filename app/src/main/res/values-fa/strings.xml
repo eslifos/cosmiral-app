@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_download_location">مکان بارگیری</string>
-    <string name="pref_category_downloads">بارگیری ها</string>
     <string name="external_player_system_default_description">اجازه دهید سیستم انتخاب پخش کننده را کنترل کند ، ممکن است بعضی از پخش کننده ها کاملاً سازگار نباشند.</string>
     <string name="external_player_system_default">پیش فرض سیستم</string>
     <string name="external_player_vlc_player_description">پخش کننده چندرسانه ای کراس پلت فرم رایگان و منبع باز که اکثر پرونده های چندرسانه ای را پخش می کند.</string>
@@ -58,13 +56,6 @@
     <string name="media_service_car_section_recents">آخرین پخش شده ها</string>
     <string name="media_service_item_not_found">مورد رسانه یافت نشد</string>
     <string name="media_service_generic_error">خطایی روی داد</string>
-    <string name="download_no_storage_permission">بارگیری فایلها بدون مجوزهای ذخیره سازی امکان پذیر نیست</string>
-    <string name="downloading">در حال بارگیری</string>
-    <string name="mobile_data_and_roaming">داده تلفن همراه و رومینگ</string>
-    <string name="mobile_data">داده های موبایل</string>
-    <string name="wifi_only">فقط وای فای</string>
-    <string name="network_message">آیا می خواهید به بارگیری با استفاده از داده تلفن همراه یا شبکه های رومینگ اجازه دهید؟ ممکن است هزینه های ارائه دهنده شما اعمال شود. شما می‌توانید بعداً این قابلیت را در تنظیمات تغییر دهید.</string>
-    <string name="network_title">انواع مجاز شبکه</string>
     <string name="battery_optimizations_message">لطفاً هنگام خاموش بودن صفحه ، بهینه سازی باتری را برای پخش رسانه غیرفعال کنید.</string>
     <string name="available_servers_title">سرورهای موجود</string>
     <string name="choose_server_button_text">سرور را انتخاب کنید</string>
@@ -97,15 +88,12 @@
     <string name="bluetooth_permission_granted">اجازه استفاده از بلوتوث داده شد</string>
     <string name="pref_subtitle_style">دلخواه سازی استایل زیرنویس</string>
     <string name="pref_exoplayer_direct_play_ass">اجازه زیرنویس‌های SSA/ASS در پخش مستقیم</string>
-    <string name="mobile_data_and_roaming_summary">رسانه‌ها با WiFi، داده تلفن بارگیری و شبکه رومینگ می‌شوند.</string>
     <string name="menu_item_auto">خودکار</string>
     <string name="menu_item_software_decoding">رمزگشایی نرم افزاری</string>
     <string name="button_use_different_server">اتصال به سرور دیگر</string>
     <string name="bluetooth_permission_title">آیا دسترسی به بلوتوث می‌دهید؟</string>
     <string name="bluetooth_permission_message">برای تشخیص قطع شدن هدفون یا اسپیکر بی‌سیم شما، برنامه نیاز به دسترسی به بلوتوث دارد. در اندروید، این دسترسی به نام دسترسی به دستگاه‌های مجاور توصیف شده، و هشدار می‌دهد که دستگاه‌های بلوتوث برای تشخیص موقعیت فعلی می‌توانند استفاده شوند. با این حال برنامه Cosmiral هیح‌گاه از این دسترسی برای تشخیص موقعیت شما استفاده نمی‌کند.</string>
-    <string name="wifi_only_summary">رسانه‌ها فقط با WiFi بارگیری می‌شوند.</string>
     <string name="pref_exoplayer_start_landscape_video_in_landscape">شروع نمایش‎‌های افقی در حالت افقی</string>
-    <string name="mobile_data_summary">رسانه‌ها با WiFi و داده تلفن بارگیری می‌شوند.</string>
     <string name="player_error_unspecific_exception">برای پخش کننده مشکلی پیش آمده</string>
     <string name="menu_item_hardware_decoding">رمزگشایی سخت افزاری</string>
     <string name="pref_subtitle_style_summary">می‌توانید استایل زیرنویس را در تنظیمات اندروید تغییر دهید</string>
@@ -113,9 +101,6 @@
     <string name="pref_exoplayer_allow_press_speed_up">برای افزایش سرعت نگه دارید</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">برای افزایش موقت سرعت پخش، صفحه را لمس کرده و نگه دارید</string>
     <string name="external_player_mpvkt_description">یک پخش‌کننده رسانه‌ای مبتنی بر mpv-android که هدف آن ارائه رابط کاربری زیباتر نسبت به نسخه اصلی است</string>
-    <string name="view_downloads">مشاهده دانلودها</string>
-    <string name="downloads">دانلود ها</string>
-    <string name="download_notifications_description">اعلان‌های دانلود</string>
     <string name="failed_thumbnail">دانلود تصویر بند انگشتی ناموفق بود</string>
     <string name="failed_information">دریافت اطلاعات رسانه‌ای ناموفق بود</string>
 </resources>

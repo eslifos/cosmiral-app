@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Prenašanje</string>
-    <string name="mobile_data_and_roaming">Mobilni podatki in gostovanje</string>
-    <string name="mobile_data">Mobilni podatki</string>
-    <string name="wifi_only">Samo WiFi</string>
-    <string name="network_message">Ali želite dovoliti izvajanje prenosa prek mobilnih podatkov ali gostujočih omrežij? Vaš ponudnik vam lahko zaračuna stroške. To možnost lahko pozneje spremenite v nastavitvah.</string>
-    <string name="network_title">Dovoljene vrste omrežja</string>
     <string name="battery_optimizations_message">Prosimo onemogočite optimizacijo baterije za predvajanje predstavnosti pri izklopljenem zaslonu.</string>
     <string name="connect_button_text">Poveži</string>
     <string name="host_input_hint">Naslov</string>
@@ -37,7 +31,6 @@
     <string name="notification_action_play">Predvajaj</string>
     <string name="notification_action_rewind">Previj nazaj</string>
     <string name="notification_action_previous">Prejšnja</string>
-    <string name="download_no_storage_permission">Prenos datotek ni mogoč brez dovoljenj za dostop do shrambe</string>
     <string name="available_servers_title">Razpoložljivi strežniki</string>
     <string name="choose_server_button_text">Izberi strežnik</string>
     <string name="playback_info_and_x_more">...in %d več</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Nedavno predvajano</string>
     <string name="media_service_item_not_found">Medijskega elementa ni bilo mogoče najti</string>
     <string name="media_service_generic_error">Prišlo je do napake</string>
-    <string name="pref_download_location">Lokacija prenosov</string>
-    <string name="pref_category_downloads">Prenosi</string>
     <string name="dialog_button_close_app">Zapri aplikacijo</string>
     <string name="dialog_button_check_for_updates">Preveri za posodobitve</string>
     <string name="dialog_web_view_outdated_message">WebView orodje, ki ga uporablja vaša naprava je zastarelo.
@@ -108,20 +99,12 @@
     <string name="pref_exoplayer_direct_play_ass">Dovoli SSA/ASS podnapise v neposrednem predvajanju</string>
     <string name="bluetooth_permission_message">Aplikacija potrebuje dostop do Bluetooth za zaznavanje prekinjene povezave z brezžičnimi slušalkami ali zvočniki. Na sistemih Android je to dovoljenje opisano kot dostop do naprav v bližini in opozarja, da lahko to omogoči zaznavanje trenutne lokacije. Aplikacija Cosmiral ne bo nikoli uporabila tega dovoljenja za zaznavanje vaše lokacije.</string>
     <string name="pref_exoplayer_start_landscape_video_in_landscape">Začni predvajanje ležečih videov v ležečem načinu</string>
-    <string name="wifi_only_summary">Mediji bodo preneseni samo prek WiFi.</string>
-    <string name="mobile_data_summary">Mediji bodo preneseni prek WiFi in mobilnih omrežij.</string>
-    <string name="mobile_data_and_roaming_summary">Mediji se bodo prenašali prek WiFi, mobilnih in gostujočih omrežij.</string>
     <string name="skip_media_segment">Preskoči</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">%1$d prenosov</string>
-    <string name="downloaded">%1$s prenesen</string>
     <string name="pref_exoplayer_allow_press_speed_up">Pridrži za hitrejše predvajanje</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Dotakni se zaslona in ga pridrži, za začasno pospešeno predvajanje</string>
     <string name="external_player_mpvkt_description">Predvajalnik, ki temelji na mpv-android, s ciljem zagotoviti lepši uporabniški vmesnik.</string>
     <string name="external_player_mpvkt">mpvKt Player</string>
-    <string name="downloads">Prenosi</string>
-    <string name="download_notifications_description">Obvestila o prenosih</string>
-    <string name="view_downloads">Ogled prenosov</string>
     <string name="failed_information">Prenos informacij o predstavnosti ni uspel</string>
     <string name="failed_network_method_check">Preverite dovoljene načine prenosa</string>
     <string name="failed_thumbnail">Prenos sličice ni uspel</string>

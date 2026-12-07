@@ -28,13 +28,6 @@
     <string name="notification_action_play">Pokreni</string>
     <string name="notification_action_rewind">Premotaj</string>
     <string name="notification_action_previous">Prethodni</string>
-    <string name="download_no_storage_permission">Nije moguće preuzeti datoteke bez dozvole za pohranu</string>
-    <string name="downloading">Preuzimanje</string>
-    <string name="mobile_data_and_roaming">Mobilni Podaci i Roaming</string>
-    <string name="mobile_data">Mobilni Podaci</string>
-    <string name="wifi_only">Samo WiFi</string>
-    <string name="network_message">Želite li dopustiti preuzimanje putem mobilne podatkovne veze ili roaming mreža? Vaš davatelj mobilnih usluga može naplatiti dodatne troškove.</string>
-    <string name="network_title">Dopuštene Vrste Mreža</string>
     <string name="battery_optimizations_message">Molimo onemogućite optimizaciju baterije za reprodukciju medija dok je zaslon isključen.</string>
     <string name="available_servers_title">Dostupni poslužitelji</string>
     <string name="choose_server_button_text">Odaberi poslužitelj</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_albums">Albumi</string>
     <string name="media_service_car_section_recents">Nedavno gledano</string>
     <string name="media_service_generic_error">Dogodila se greška</string>
-    <string name="pref_download_location">Lokacija preuzimanja</string>
-    <string name="pref_category_downloads">Preuzimanja</string>
     <string name="video_player_integrated">Ugrađeni player</string>
     <string name="dialog_web_view_outdated_message">Implementacija WebViewa koju koristi vaš uređaj je zastarjela.
 \nAžurirajte ga na odgovarajuću verziju.</string>
@@ -106,17 +97,11 @@
     <string name="bluetooth_permission_message">Da bi detektirali kada su bežične slušalice ili zvučnici odspojeni, aplikacija zahtjeva pristup Bluetoothu. U Androidu, ova dozvola je opisana kao pristup bliskim uređajima, i upozorava da Bluetooth uređaji mogu biti korišteni da bi zaključili trenutnu lokaciju. Međutim, Cosmiral aplikacija nikad neće koristiti ovu dozvolu za otkriti vašu lokaciju.</string>
     <string name="bluetooth_permission_granted">Bluetooth dozvola je odobrena</string>
     <string name="bluetooth_permission_continue">Nastavi</string>
-    <string name="wifi_only_summary">Dozvoli preuzimanje medija samo preko WiFi mreže.</string>
-    <string name="mobile_data_summary">Dozvoli preuzimanje medija preko WiFi i mobilne mreže.</string>
-    <string name="mobile_data_and_roaming_summary">Dozvoli preuzimanje medija preko WiFi i mobilne mreže čak i u roamingu.</string>
     <string name="skip_media_segment">Preskoči</string>
     <string name="pref_exoplayer_allow_press_speed_up">Zadrži za ubrzanje</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Pritisni i zadrži ekran za privremeno ubrzanje</string>
     <string name="external_player_mpvkt">mpvKt Reproduktor</string>
     <string name="external_player_mpvkt_description">Medijski reproduktor temeljen na mpv-androidu, čiji je cilj ponuditi ljepše i ugodnije korisničko sučelje od izvornog.</string>
-    <string name="view_downloads">Pregledaj preuzimanja</string>
-    <string name="downloads">Preuzimanja</string>
-    <string name="download_notifications_description">Preuzmi obavijesti</string>
     <string name="failed_thumbnail">Preuzimanje sličice nije uspjelo</string>
     <string name="failed_information">Preuzimanje informacija o mediju nije uspjelo</string>
     <string name="failed_network_method_check">Molimo provjerite vaše dozvoljene metode preuzimanja</string>
@@ -126,8 +111,6 @@
     <string name="store_videos_in_internal_storage">Spremi videozapise u internu pohranu</string>
     <string name="stored_videos_in_internal_storage_desc">Videozapisi poput filmova i TV serija bit će pohranjeni u internu pohranu aplikacije, čime će im se omogućiti pristup iz same aplikacije.</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Preuzimanje %1$d naslova</string>
-    <string name="downloaded">Preuzeto %1$s</string>
     <string name="media_service_unknown_page">Nepoznata stranica</string>
     <string name="media_service_no_items">Nema pronađenih stavki</string>
     <string name="media_service_auth_expired">Otvorite aplikaciju na svom telefonu za prijavu na svoj Cosmiral poslužitelj.</string>
@@ -145,33 +128,5 @@
     <string name="network_buffer_large_description">Veći međuspremnik, može pomoći kod umjereno brzih ili nestabilnih veza</string>
     <string name="network_buffer_extra_large">Vrlo veliki</string>
     <string name="network_buffer_extra_large_description">Maksimalni međuspremnik, namijenjen sporim ili satelitskim vezama</string>
-    <string name="downloads_empty">Još nema preuzimanja</string>
-    <string name="downloads_empty_description">Filmove i TV serije možete preuzeti i gledati bez internetske veze. Potražite ikonu za preuzimanje na stranici s pojedinostima o sadržaju.</string>
     <string name="special_episode">Specijal</string>
-    <string name="downloading_title">Preuzimanje: %1$s</string>
-    <string name="download_cancel">Otkaži</string>
-    <string name="download_completed">Preuzimanje dovršeno</string>
-    <string name="download_progress">%1$d%%</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Ukloni preuzimanje</item>
-        <item quantity="few">Ukloni preuzimanja</item>
-        <item quantity="other">Ukloni preuzimanja</item>
-    </plurals>
-    <string name="download_remove_keep_local">Zadrži lokalne datoteke</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Želite li ukloniti „%2$s” iz svojih preuzimanja?</item>
-        <item quantity="few">Želite li ukloniti ova %1$d preuzimanja?</item>
-        <item quantity="other">Želite li ukloniti ovih %1$d preuzimanja?</item>
-    </plurals>
-    <string name="download_incomplete">Preuzimanje nije dovršeno</string>
-    <string name="download_settings_dialog_title">Odaberite mjesto za preuzimanje</string>
-    <string name="download_settings_dialog_message">Odaberite gdje želite spremiti preuzete medijske sadržaje. Preuzimanja prema zadanim postavkama koriste samo Wi-Fi.</string>
-    <string name="select_folder">Odaberi mapu</string>
-    <string name="select_all">Odaberi sve</string>
-    <string name="deselect_all">Poništi odabir svega</string>
-    <string name="selected_count">%1$d odabrano</string>
-    <string name="download_location_not_set">Nije odabrano mjesto za preuzimanje</string>
-    <string name="download_location_not_set_description">Za preuzimanje medijskog sadržaja odaberite mapu u koju želite spremiti datoteke.</string>
-    <string name="download_location_inaccessible">Mjesto za preuzimanje nije dostupno</string>
-    <string name="download_location_inaccessible_description">Odabrano mjesto za preuzimanje više nije dostupno. Odaberite drugu mapu kako biste nastavili preuzimanja.</string>
 </resources>

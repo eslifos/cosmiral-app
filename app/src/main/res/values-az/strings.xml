@@ -27,16 +27,6 @@
     <string name="bluetooth_permission_continue">Davam edin</string>
     <string name="bluetooth_permission_granted">Bluetooth girişinə icazə verildi</string>
     <string name="battery_optimizations_message">Ekran söndürüldükdə media oxutmasının davam etməsi üçün batareya optimizasiyalarını deaktiv edin.</string>
-    <string name="network_title">İcazə verilən bağlantı növləri</string>
-    <string name="network_message">Yükləmə mobil internet və ya rouminq üzərindən həyata keçirilsin? Operatorunuz əlavə ödəniş tətbiq edə bilər. Bu ayarı sonradan dəyişə bilərsiniz.</string>
-    <string name="wifi_only">Yalnız WiFi</string>
-    <string name="mobile_data">Mobil internet</string>
-    <string name="mobile_data_and_roaming">Mobil internet və rouminq</string>
-    <string name="wifi_only_summary">Media yalnız Wi-Fi şəbəkəsində yüklənəcək.</string>
-    <string name="mobile_data_summary">Media Wi-Fi və mobil internet vasitəsilə yüklənəcək.</string>
-    <string name="mobile_data_and_roaming_summary">Media Wi-Fi və mobil internet vasitəsilə yüklənəcək</string>
-    <string name="downloading">Yüklənir</string>
-    <string name="download_no_storage_permission">Faylları yükləmək üçün yaddaşa giriş icazəsi tələb olunur</string>
     <string name="media_service_generic_error">Xəta baş verdi</string>
     <string name="media_service_item_not_found">Media elementi tapılmadı</string>
     <string name="media_service_unknown_page">Səhifə tapılmadı</string>
@@ -125,13 +115,6 @@
     <string name="external_player_system_default_description">Pleyer seçimini sistemin etməsinə icazə verin. Bəzi pleyerlər tam uyğun olmaya bilər.</string>
     <string name="pref_subtitle_style">Altyazı üslubunu fərdiləşdir</string>
     <string name="pref_subtitle_style_summary">Altyazı üslubunu Android parametrlərində dəyişə bilərsiniz</string>
-    <string name="pref_category_downloads">Yükləmələr</string>
-    <string name="pref_download_location">Yükləmə yeri</string>
-    <string name="view_downloads">Yükləmələrə bax</string>
-    <string name="downloads">Yükləmələr</string>
-    <string name="downloads_empty">Hələ heç bir yükləmə yoxdur</string>
-    <string name="downloads_empty_description">Filmləri və serialları oflayn izləmək üçün yükləyə bilərsiniz. Yükləmə işarəsini elementin məlumat səhifəsində axtarın.</string>
-    <string name="download_notifications_description">Yükləmə bildirişləri</string>
     <string name="failed_thumbnail">Miniatür şəkli yükləmək mümkün olmadı</string>
     <string name="failed_information">Media məlumatlarını əldə etmək mümkün olmadı</string>
     <string name="failed_network_method_check">Zəhmət olmasa, icazə verilən yükləmə üsullarını yoxlayın</string>
@@ -141,20 +124,5 @@
     <string name="store_videos_in_internal_storage">Videoları daxili yaddaşda saxla</string>
     <string name="stored_videos_in_internal_storage_desc">Filmlər və seriallar kimi videolar tətbiqin daxili yaddaşında saxlanılacaq. Bu, onlara tətbiq daxilindən giriş imkanı verəcək</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">%1$d media elementi yüklənir</string>
-    <string name="downloaded">%1$s yükləndi</string>
     <string name="special_episode">Xüsusi</string>
-    <string name="downloading_title">%1$s yüklənir</string>
-    <string name="download_cancel">Ləğv et</string>
-    <string name="download_completed">Yükləmə tamamlandı</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Lokal fayl(lar)ı saxla</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">%1$s elementini yükləmələrdən silmək istəyirsiniz?</item>
-        <item quantity="other"/>
-    </plurals>
-    <string name="download_incomplete">Yükləmə tamamlanmadı</string>
-    <string name="download_settings_dialog_title">Yükləmə yerini seç</string>
-    <string name="download_settings_dialog_message">Yüklənmiş medianın harada saxlanılacağını seçin. Yükləmələr standart olaraq yalnız Wi-Fi üzərindən həyata keçirilir.</string>
-    <string name="select_folder">Qovluq seçin</string>
 </resources>

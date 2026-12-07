@@ -1,0 +1,3 @@
+• Downloads are stored encrypted and only open inside the app, books and photos too.
+• Files are no longer downloaded loose into a folder on the phone.
+• Stability improvements.

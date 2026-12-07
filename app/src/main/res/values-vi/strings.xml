@@ -29,13 +29,6 @@
     <string name="notification_action_play">Phát</string>
     <string name="notification_action_rewind">Tua lại</string>
     <string name="notification_action_previous">Trước</string>
-    <string name="download_no_storage_permission">Không thể tải xuống tệp nếu không có quyền lưu trữ</string>
-    <string name="downloading">Đang tải xuống</string>
-    <string name="mobile_data_and_roaming">Dữ liệu di động &amp; Chuyển vùng</string>
-    <string name="mobile_data">Dữ liệu di động</string>
-    <string name="wifi_only">Chỉ wifi</string>
-    <string name="network_message">Bạn có muốn cho phép quá trình tải xuống chạy qua dữ liệu di động hoặc mạng chuyển vùng không? Phí từ nhà cung cấp của bạn có thể được áp dụng. Bạn có thể thay đổi tùy chọn này sau từ cài đặt.</string>
-    <string name="network_title">Các loại mạng được phép</string>
     <string name="battery_optimizations_message">Vui lòng tắt tính năng tiết kiệm pin để trình phát hoạt động khi màn hình tắt.</string>
     <string name="connect_button_text">Kết nối</string>
     <string name="connection_error_cannot_connect">Không thể thiết lập kết nối.
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Phát gần đây</string>
     <string name="media_service_item_not_found">Không tìm thấy mục phương tiện</string>
     <string name="media_service_generic_error">Đã xảy ra lỗi</string>
-    <string name="pref_download_location">Nơi tải xuống</string>
-    <string name="pref_category_downloads">Tải xuống</string>
     <string name="dialog_button_close_app">Đóng ứng dụng</string>
     <string name="dialog_button_check_for_updates">Kiểm tra cập nhật</string>
     <string name="dialog_web_view_outdated_message">Việc triển khai WebView mà thiết bị của bạn sử dụng đã lỗi thời.
@@ -105,15 +96,9 @@
     <string name="bluetooth_permission_title">Cho phép truy cập Bluetooth\?</string>
     <string name="bluetooth_permission_continue">Tiếp tục</string>
     <string name="bluetooth_permission_granted">Quyền Bluetooth đã được cấp</string>
-    <string name="mobile_data_and_roaming_summary">Phương tiện sẽ được tải xuống qua WiFi, mạng di động và chuyển vùng.</string>
-    <string name="wifi_only_summary">Phương tiện sẽ chỉ được tải xuống qua WiFi.</string>
-    <string name="mobile_data_summary">Phương tiện sẽ được tải xuống qua WiFi và mạng di động.</string>
     <string name="external_player_mpvkt">Trình phát mpvKt</string>
     <string name="external_player_mpvkt_description">Một trình phát phương tiện dựa trên mpv-android nhằm mục đích cung cấp giao diện người dùng đẹp hơn so với bản gốc.</string>
-    <string name="download_notifications_description">Thông báo tải xuống</string>
     <string name="failed_network_method_check">Vui lòng kiểm tra các phương thức tải xuống được phép của bạn</string>
-    <string name="view_downloads">Xem tải xuống</string>
-    <string name="downloads">Tải xuống</string>
     <string name="failed_thumbnail">Tải xuống hình thu nhỏ thất bại</string>
     <string name="failed_information">Truy xuất thông tin phương tiện thất bại</string>
     <string name="yes">Có</string>
@@ -124,8 +109,6 @@
     <string name="stored_videos_in_internal_storage_desc">Các video như phim và chương trình TV sẽ được lưu trong bộ lưu trữ nội bộ của ứng dụng. Cho phép truy cập từ bên trong ứng dụng.</string>
     <string name="thumbnail_desc">Hình thu nhỏ</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Đang tải xuống %1$d tiêu đề</string>
-    <string name="downloaded">Đã tải xuống %1$s</string>
     <string name="skip_media_segment">Bỏ qua</string>
     <string name="special_episode">Đặc biệt</string>
     <string name="media_service_unknown_page">Trang không xác định</string>
@@ -142,31 +125,7 @@
     <string name="network_buffer_extra_large_description">Bộ đệm tối đa, dành cho kết nối chậm hoặc vệ tinh</string>
     <string name="media_service_car_section_audiobooks">Sách nói</string>
     <string name="media_service_car_section_playlists">Danh sách phát</string>
-    <string name="downloading_title">Đang tải xuống %1$s</string>
-    <string name="download_cancel">Hủy bỏ</string>
-    <string name="download_completed">Đã Tải Xuống Hoàn Tất</string>
-    <string name="download_remove_keep_local">Giữ lại tập tin cục bộ</string>
-    <plurals name="download_remove_description">
-        <item quantity="other">Bạn có muốn xóa các tệp tải xuống %1$d này không?</item>
-    </plurals>
-    <string name="download_incomplete">Tải xuống chưa hoàn tất</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Cử chỉ chiều ngang</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Cho phép kiểm soát cử chỉ ngang để tìm kiếm video</string>
-    <string name="downloads_empty">Chưa có lượt tải xuống nào</string>
-    <string name="downloads_empty_description">Bạn có thể tải phim và chương trình truyền hình xuống để xem ngoại tuyến. Tìm biểu tượng tải xuống trên trang chi tiết mặt hàng.</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_settings_dialog_title">Chọn vị trí tải xuống</string>
-    <string name="download_settings_dialog_message">Vui lòng chọn nơi lưu phương tiện đã tải xuống. Tải xuống chỉ sử dụng WiFi theo mặc định.</string>
-    <string name="select_folder">Chọn thư mục</string>
-    <plurals name="download_remove_title">
-        <item quantity="other">Xóa tải xuống</item>
-    </plurals>
-    <string name="select_all">Chọn tất cả</string>
-    <string name="deselect_all">Bỏ chọn tất cả</string>
-    <string name="selected_count">%1$d đã chọn</string>
-    <string name="download_location_not_set">Không có vị trí tải xuống</string>
-    <string name="download_location_not_set_description">Để tải xuống các tệp đa phương tiện, vui lòng chọn thư mục nơi bạn muốn lưu trữ chúng.</string>
-    <string name="download_location_inaccessible">Vị trí tải xuống không thể truy cập</string>
-    <string name="download_location_inaccessible_description">Vị trí tải xuống đã chọn không còn truy cập được. Vui lòng chọn thư mục khác để tiếp tục tải xuống.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Sử dụng tính năng hiển thị phụ đề thử nghiệm phía máy khách, có thể không phải lúc nào cũng hoạt động</string>
 </resources>

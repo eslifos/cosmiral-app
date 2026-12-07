@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_download_location">下載位置</string>
-    <string name="pref_category_downloads">下載</string>
     <string name="external_player_system_default_description">讓系統自動選擇，某些播放器可能不完全相容。</string>
     <string name="external_player_system_default">系統預設</string>
     <string name="external_player_vlc_player_description">免費且開源的跨平臺多媒體播放器，可播放大多數的多媒體檔案。</string>
@@ -43,12 +41,6 @@
     <string name="media_service_car_section_recents">最近播放</string>
     <string name="media_service_item_not_found">找不到媒體項目</string>
     <string name="media_service_generic_error">發生錯誤</string>
-    <string name="download_no_storage_permission">因沒有儲存權限而無法下載檔案</string>
-    <string name="downloading">下載中</string>
-    <string name="mobile_data_and_roaming">行動數據或漫遊</string>
-    <string name="mobile_data">行動數據</string>
-    <string name="wifi_only">僅使用 Wifi</string>
-    <string name="network_message">您要允許使用行動數據或漫遊網路下載嗎？您的網路提供商可能會收取費用。您可以稍後在設定中更改此選項。</string>
     <string name="battery_optimizations_message">若要在螢幕關閉時繼續播放，請停用電池最佳化。</string>
     <string name="available_servers_title">可用的伺服器</string>
     <string name="choose_server_button_text">選擇伺服器</string>
@@ -76,7 +68,6 @@
     <string name="player_error_unsupported_content">媒體無法在此裝置上播放</string>
     <string name="player_error_network_failure">無法從伺服器載入媒體資訊</string>
     <string name="player_error_invalid_play_options">無法解析播放資訊</string>
-    <string name="network_title">允許的網路類型</string>
     <string name="connection_error_unsupported_version_or_product">不受支援的版本或產品</string>
     <string name="connection_error_unable_to_reach_sever">無法連線至伺服器</string>
     <string name="connection_error_cannot_connect">無法建立連線。
@@ -105,19 +96,11 @@
     <string name="pref_exoplayer_direct_play_ass">在使用direct play時允許使用 SSA/ASS字幕</string>
     <string name="pref_subtitle_style">自定義字幕樣式</string>
     <string name="pref_subtitle_style_summary">您可以在Android設定中更改字幕樣式</string>
-    <string name="wifi_only_summary">媒體將僅通過WiFi下載。</string>
-    <string name="mobile_data_summary">媒體將通過WiFi和移動網絡下載。</string>
-    <string name="mobile_data_and_roaming_summary">媒體將通過WiFi、移動網絡和漫遊服務下載。</string>
     <string name="external_player_mpvkt_description">一款基於 mpv-android 的媒體播放器，旨在提供比原始版本更好的使用者介面。</string>
-    <string name="view_downloads">查看下載</string>
-    <string name="downloads">下載</string>
-    <string name="download_notifications_description">下載通知</string>
     <string name="failed_information">無法取得媒體資訊</string>
     <string name="failed_network_method_check">請檢查您允許的下載方式</string>
     <string name="yes">是</string>
     <string name="thumbnail_desc">縮圖</string>
-    <string name="downloading_desc">正在下載%1$d個標題</string>
-    <string name="downloaded">%1$s已下載</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">長按螢幕可暫時加快播放速度</string>
     <string name="pref_exoplayer_allow_press_speed_up">按住即可加速</string>
     <string name="failed_thumbnail">下載縮圖失敗</string>

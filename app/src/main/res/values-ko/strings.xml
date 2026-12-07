@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wifi_only">WiFi 전용</string>
-    <string name="downloading">다운로드 중</string>
-    <string name="mobile_data_and_roaming">모바일 데이터 &amp; 로밍</string>
-    <string name="mobile_data">모바일 데이터</string>
-    <string name="network_message">모바일 데이터 혹은 로밍 네트워크를 사용하여 다운로드하는 것을 허용하겠습니까? 요금이 부과될 수 있습니다. 나중에 설정에서 변경 할 수 있습니다.</string>
-    <string name="network_title">허용된 네트워크 종류</string>
     <string name="connect_button_text">연결</string>
     <string name="host_input_hint">호스트</string>
     <string name="connect_to_server_title">서버 연결</string>
@@ -41,7 +35,6 @@
     <string name="video_player_web_description">웹 UI에서 제공하는 기본 HTML 비디오 플레이어</string>
     <string name="video_player_web">웹 플레이어</string>
     <string name="pref_video_player_type_title">비디오 재생기 종류</string>
-    <string name="download_no_storage_permission">저장소 권한 없이 파일을 다운로드할 수 없습니다</string>
     <string name="available_servers_title">접속 가능한 서버</string>
     <string name="choose_server_button_text">서버 선택</string>
     <string name="external_player_system_default_description">시스템이 플레이어 선택을 처리하도록합니다. 일부 플레이어는 완전히 호환되지 않을 수 있습니다.</string>
@@ -56,8 +49,6 @@
     <string name="external_player_mpv">MPV 플레이어</string>
     <string name="external_player_app">외부 플레이어 앱</string>
     <string name="media_service_generic_error">오류가 발생했습니다</string>
-    <string name="pref_download_location">다운로드 위치</string>
-    <string name="pref_category_downloads">다운로드</string>
     <string name="pref_music_notification_always_dismissible_summary_on">알림은 재생 중일 때를 포함하여, 항상 지울 수 있습니다</string>
     <string name="pref_music_notification_always_dismissible_summary_off">알림은 재생 중이지 않을 때만 지울 수 있습니다</string>
     <string name="media_service_car_item_no_title">제목 없음</string>
@@ -92,7 +83,6 @@
     <string name="dialog_web_view_outdated_message">이 기기의 WebView 버전이 오래되었습니다.
 \n호환되는 버전으로 업데이트 해 주십시오.</string>
     <string name="dialog_web_view_not_supported">WebView가 지원되지 않음</string>
-    <string name="mobile_data_and_roaming_summary">미디어 다운로드에 WiFi, 모바일 네트워크와 로밍 네트워크를 사용합니다.</string>
     <string name="menu_item_auto">자동</string>
     <string name="menu_item_software_decoding">소프트웨어 디코딩</string>
     <string name="pref_exoplayer_start_landscape_video_in_landscape">가로 모드 비디오를 가로 모드로 재생 시작</string>
@@ -106,6 +96,4 @@
     <string name="player_error_unspecific_exception">플레이어에 문제가 발생했습니다</string>
     <string name="menu_item_hardware_decoding">하드웨어 디코딩</string>
     <string name="button_use_different_server">다른 서버 사용</string>
-    <string name="wifi_only_summary">미디어 다운로드에 WiFi 만 사용합니다.</string>
-    <string name="mobile_data_summary">미디어 다운로드에 WiFi와 모바일 네트워크를 사용합니다.</string>
 </resources>

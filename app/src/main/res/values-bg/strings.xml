@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_title">Позволени мрежови типове</string>
     <string name="battery_optimizations_message">Моля изключете оптимизациите на батерията при възпроизвеждане на медия, когато екрана е изключен.</string>
-    <string name="network_message">Желаете ли да позволите изтеглянето през мобилните данни или в роуминг? Възможно е да се начислят такси от вашия доставчик.Можете да промените тази настройка по късно от настройките.</string>
-    <string name="downloading">Сваляне</string>
-    <string name="mobile_data_and_roaming">Мобилни Данни и Роуминг</string>
-    <string name="mobile_data">Мобилни Данни</string>
-    <string name="wifi_only">Само през WiFi</string>
     <string name="pref_category_video_player">Видео плеър</string>
     <string name="pref_music_notification_always_dismissible_title">Деактивирано известие за плейъра</string>
     <string name="pref_category_music_player">Музикален плеър</string>
@@ -26,8 +20,6 @@
         <item quantity="one">Опитах %d кандидат за въвеждане, без успех.</item>
         <item quantity="other">Опитах %d кандидати за въвеждане, без успех.</item>
     </plurals>
-    <string name="pref_download_location">Местоположение за изтегляне</string>
-    <string name="pref_category_downloads">Изтегляния</string>
     <string name="external_player_system_default_description">Оставете системата да се погрижи с избора на плейър, някои плейъри може да не са напълно съвместими.</string>
     <string name="external_player_system_default">По подразбиране от системата</string>
     <string name="external_player_vlc_player_description">Безплатен мултиплатформен мултимедиен плейър с отворен код, който възпроизвежда повечето мултимедийни файлове.</string>
@@ -76,7 +68,6 @@
     <string name="media_service_car_section_recents">Наскоро възпроизведено</string>
     <string name="media_service_item_not_found">Медийният елемент не може да бъде намерен</string>
     <string name="media_service_generic_error">Възникна грешка</string>
-    <string name="download_no_storage_permission">Не може да сваляте файлове без разрешения за съхранение</string>
     <string name="available_servers_title">Налични сървъри</string>
     <string name="choose_server_button_text">Изберете сървър</string>
     <string name="connection_error_unsupported_version_or_product">Неподдържана версия или продукт</string>
@@ -99,15 +90,10 @@
     <string name="pref_subtitle_style">Персонализиране на стила на субтитрите</string>
     <string name="store_videos_in_internal_storage">Съхранявайте видеоклипове във вътрешната памет</string>
     <string name="button_use_different_server">Използвай друг сървър</string>
-    <string name="mobile_data_summary">Медийните файлове ще бъдат изтеглени през WiFi и мобилни мрежи.</string>
     <string name="player_error_unspecific_exception">Нещо се обърка с плейъра</string>
-    <string name="view_downloads">Преглед на изтеглянията</string>
-    <string name="downloads">Изтегляния</string>
     <string name="yes">Да</string>
     <string name="no">Не</string>
     <string name="bluetooth_permission_message">За да открие кога безжичните слушалки или високоговорители са изключени, приложението изисква достъп до Bluetooth. На Андроид това разрешение е описано като достъп до устройства наблизо и предупреждава, че Bluetooth устройства могат да бъдат използвани за определяне на текущото местоположение. Приложението Джелифин обаче никога няма да използва това разрешение, за да открие вашето местоположение.</string>
-    <string name="wifi_only_summary">Медийните файлове ще бъдат изтеглени само през WiFi.</string>
-    <string name="mobile_data_and_roaming_summary">Медийните файлове ще бъдат изтеглени през WiFi, мобилни мрежи, дори и в роуминг.</string>
     <string name="menu_item_auto">Автоматично</string>
     <string name="menu_item_hardware_decoding">Хардуерно декодиране</string>
     <string name="menu_item_software_decoding">Софтуерно декодиране</string>
@@ -118,15 +104,12 @@
     <string name="external_player_mpvkt_description">Медиен плейър, базиран на mpv-android, чиято цел е да осигури по-приятен потребителски интерфейс в сравнение с оригинала.</string>
     <string name="thumbnail_desc">Миниатюра</string>
     <string name="pref_subtitle_style_summary">Можете да промените стила на субтитрите в настройките на Android</string>
-    <string name="download_notifications_description">Известия за изтегляне</string>
     <string name="failed_thumbnail">Изтеглянето на миниатюрата не бе успешно</string>
     <string name="failed_information">Неуспешно извличане на медийна информация</string>
     <string name="failed_network_method_check">Моля, проверете разрешените методи за изтегляне</string>
     <string name="stored_videos_in_internal_storage_desc">Видеоклипове като филми и телевизионни предавания ще се съхраняват във вътрешната памет на приложението. Достъпът ще бъде разрешен от самото приложение.</string>
     <string name="skip_media_segment">Пропусни</string>
-    <string name="downloading_desc">Сваляне на %1$d заглавия</string>
     <string name="tv_show_desc">%1$s - С%2$dЕ%3$d</string>
-    <string name="downloaded">Свалени %1$s</string>
     <string name="special_episode">Специален</string>
     <string name="media_service_unknown_page">Непозната страница</string>
     <string name="media_service_no_items">Няма намерени</string>

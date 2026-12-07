@@ -3,10 +3,6 @@
     <string name="activity_name_settings">Parametroj de Cosmiral</string>
     <string name="playback_info_stream_unknown_title">Nekonata titolo</string>
     <string name="media_service_car_item_no_title">Sen titolo</string>
-    <string name="mobile_data">Poŝfonaj Datenoj</string>
-    <string name="wifi_only">Nur WiFi</string>
-    <string name="pref_category_downloads">Elŝutaĵoj</string>
-    <string name="downloading">Elŝutiĝas</string>
     <string name="choose_server_button_text">Elektu servilon</string>
     <string name="dialog_button_ignore">Ignoru</string>
     <string name="dialog_button_open_settings">Malfermu parametrojn</string>
@@ -28,7 +24,6 @@
     <string name="media_service_car_section_albums">Albumoj</string>
     <string name="connect_button_text">Konektu</string>
     <string name="host_input_hint">Gastigo</string>
-    <string name="network_message">Ĉu vi volas permesi al la elŝuto lanĉi tra poŝfonaj datenoj aŭ retmigradaj retoj? Eble aplikas kostoj de via provizanto.</string>
     <string name="external_player_mpv_description">Simpla, malgranda kaj malpeza senpaga (kiel en libereco) videoludilo. Ĝi subtenas ampleksan varion de purmedidosieraj formatoj.</string>
     <string name="external_player_not_supported_yet">Ludada spurado ankoraŭ ne estas subtenata en elektita ekstera ludilo. Kontaktu programistojn por provi aldoni subtenon por ĝi.</string>
     <string name="dialog_web_view_not_supported_message">WebViews ne estas subtenataj de ĉi tiu aparato.
@@ -58,11 +53,9 @@
     <string name="player_error_unsupported_content">Plurmedio ne povas esti ludita per ĉi tiu aparato</string>
     <string name="player_error_network_failure">Ne eblas elŝuti plurmediajn informojn de servilo</string>
     <string name="media_service_item_not_found">Plurmedia aĵo ne troveblas</string>
-    <string name="download_no_storage_permission">Ne povas elŝuti dosierojn sen konservejaj permesoj</string>
     <string name="player_error_invalid_play_options">Ne eblas preni ludadajn informojn</string>
     <string name="music_notification_channel_description">Uzita por kontroli muzikan ludadon</string>
     <string name="pref_exoplayer_allow_brightness_volume_gesture">Helecaj kaj laŭtecaj gestoj</string>
-    <string name="mobile_data_and_roaming">Poŝfonaj Datenoj kaj Retmigrado</string>
     <string name="connection_error_unsupported_version_or_product">Nesubtenata versio aŭ produkto</string>
     <string name="connection_error_unable_to_reach_sever">Ne eblas atingi servilon</string>
     <string name="external_player_mx_player_pro">MX-ludilo Profa</string>
@@ -76,9 +69,7 @@
     <string name="playback_info_play_method">Ludmetodo: %s</string>
     <string name="music_notification_channel">Cosmiral Muzikludilo</string>
     <string name="media_service_generic_error">Eraro okazis</string>
-    <string name="network_title">Permesitaj Rettipoj</string>
     <string name="dialog_web_view_not_supported">WebView ne subtenata</string>
-    <string name="pref_download_location">Elŝuta loko</string>
     <string name="external_player_system_default">Sistema defaŭlto</string>
     <string name="external_player_vlc_player">VLC-ludilo</string>
     <string name="external_player_mpv">MPV-ludilo</string>

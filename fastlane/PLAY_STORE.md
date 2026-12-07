@@ -53,7 +53,8 @@ Puedes subir la ficha a mano (copiar y pegar) o con `fastlane supply --metadata_
 
 Sin un servidor, quien revisa la app no pasa de la pantalla de conexión y la rechaza. Para eso está **https://demo.cosmiral.com**:
 
-- Contenedor `cosmiral-demo` en el servidor de la nube (`~/docker/demo`), con 4 películas libres de la Blender Foundation en 720p: Big Buck Bunny, Elephants Dream, Sintel y Tears of Steel.
+- Contenedor `cosmiral-demo` en el servidor de la nube (`~/docker/demo`), con 4 películas libres de la Blender Foundation en 720p: Big Buck Bunny, Elephants Dream, Sintel y Tears of Steel. También tiene las bibliotecas *Music* (el audio de esas películas como un álbum, para la música en segundo plano), *Books* (*Alice's Adventures in Wonderland*, de Project Gutenberg) y *Photos* (un fotograma de cada película). Los scripts `hacer-musica.sh`, `hacer-libros.sh` y `hacer-fotos.sh` las vuelven a crear.
+- La cuenta `review` admite 6 sesiones a la vez. Las sesiones de pruebas que no cierran sesión se quedan en la memoria del servidor aunque se borre su dispositivo: si se llenan, quien revisa no puede entrar. Se limpian reiniciando el contenedor (`docker restart cosmiral-demo`), después de revisar que nadie esté viendo algo.
 - Interfaz y metadatos en inglés, para quien revisa. Cuenta `review`, sin permisos de administrador, con los perfiles Emma (infantil), Sam y Max, y dos películas en *Continue watching*.
 - Las contraseñas de `review` y del administrador (`admin-demo`) están en `Documentos\Cosmiral\demo-credenciales.txt` y en `~/docker/demo/credenciales.txt` del servidor.
 - DNS: registro A `demo` → 51.79.80.142 en Cloudflare, en *Solo DNS* (sin proxy, para no servir video por su red). El certificado HTTPS lo saca y renueva Caddy (Let's Encrypt). Probado el 2026-12-04: web, inicio de sesión, video y WebSocket.
@@ -91,8 +92,10 @@ Google explica lo de Cast aquí: https://developers.google.com/cast/docs/android
 
 La app apunta a Android 16 (targetSdk 36): Play pide justificar cada tipo y un video corto (YouTube o Drive) que muestre la función.
 
-- **mediaPlayback:** reproducción de video y música que sigue con la pantalla apagada o en segundo plano, con controles en la notificación. Video: reproducir algo, salir de la app y mostrar la notificación con los controles.
-- **dataSync:** descargas de películas y episodios para ver sin conexión, iniciadas por el usuario y con su avance en una notificación. Video: tocar *Descargar* y mostrar la notificación de progreso.
+La app solo declara **mediaPlayback**. Desde 12.4.0-11 ya no declara *dataSync*: las descargas son de la web, cifradas dentro de la app, y no usan un servicio en primer plano.
+
+- **mediaPlayback:** la música (y los audiolibros) siguen sonando con la pantalla apagada o con la app en segundo plano, con controles en la notificación. El video se pausa al salir de la app. Video para Play: `DocumentosCosmiralideos-playcosmiral-reproduccion.mp4` (30 s). Muestra cómo se abre el álbum del demo, se toca *Reproducir*, se sale al inicio y se usan los controles de la notificación. Hay que subirlo a YouTube como *no listado* y pegar el enlace.
+- Texto sugerido: *"Cosmiral plays music and audiobooks from the user's own media server. Playback keeps going when the user leaves the app or turns off the screen, with play/pause and skip controls in the media notification. The service starts only when the user taps Play and stops when playback stops."*
 
 ## 4. TV (Android TV y Google TV)
 

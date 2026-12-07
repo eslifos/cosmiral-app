@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_data_and_roaming">Datos móviles e itinerancia</string>
-    <string name="downloading">Descargando</string>
-    <string name="mobile_data">Datos móviles</string>
-    <string name="wifi_only">Solo WiFi</string>
-    <string name="network_message">¿Quieres permitir que la descarga se realice a través de redes de datos móviles o de itinerancia? Podrían generarse costos por parte del proveedor. Puede cambiar esto desde las configuraciones.</string>
-    <string name="network_title">Tipos de red permitidos</string>
     <string name="battery_optimizations_message">Por favor, desactiva las optimizaciones de batería para la reproducción de medios mientras la pantalla esté apagada.</string>
     <string name="connect_button_text">Conectar</string>
     <string name="host_input_hint">Servidor</string>
@@ -40,7 +34,6 @@
     <string name="notification_action_play">Reproducir</string>
     <string name="notification_action_rewind">Retroceder</string>
     <string name="notification_action_previous">Anterior</string>
-    <string name="download_no_storage_permission">No se puede descargar archivos sin permisos de almacenamiento</string>
     <string name="available_servers_title">Servidores disponibles</string>
     <string name="choose_server_button_text">Seleccionar servidor</string>
     <string name="pref_exoplayer_allow_brightness_volume_gesture">Gestos para control de brillo y volumen</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Reproducido recientemente</string>
     <string name="media_service_item_not_found">No se puede encontrar el elemento</string>
     <string name="media_service_generic_error">Ha ocurrido un error</string>
-    <string name="pref_download_location">Ubicación de las descargas</string>
-    <string name="pref_category_downloads">Descargas</string>
     <string name="dialog_button_close_app">Cerrar aplicación</string>
     <string name="dialog_button_check_for_updates">Buscar actualizaciones</string>
     <string name="dialog_web_view_outdated_message">La implementación de WebView utilizada por este dispositivo está desactualizada.
@@ -107,15 +98,9 @@
     <string name="bluetooth_permission_granted">El permiso Bluetooth fue concedido</string>
     <string name="bluetooth_permission_message">Para detectar la desconexión de audífonos y bocinas, la aplicación requiere acceso al Bluetooth. En Android, este permiso es descrito como acceso a dispositivos cercanos, y advierte que los dispositivos Bluetooth pueden ser usados para inferir la ubicación actual. Sin embargo, Jellifyn nunca usará el permiso para detectar su ubicación.</string>
     <string name="bluetooth_permission_continue">Continuar</string>
-    <string name="mobile_data_and_roaming_summary">El contenido se descargará sobre WIFI, redes móviles y en itinerancia.</string>
-    <string name="wifi_only_summary">El contenido se descargará solo sobre WIFI.</string>
-    <string name="mobile_data_summary">El contenido se descargará sobre WIFI o redes móviles.</string>
     <string name="external_player_mpvkt">Reproductor mpvKt</string>
     <string name="pref_exoplayer_allow_press_speed_up">Sostener para acelerar</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Tocar y sostener en la pantalla para acelerar temporalmente la reproducción</string>
-    <string name="view_downloads">Ver descargas</string>
-    <string name="downloads">Descargas</string>
-    <string name="download_notifications_description">Notificaciones de descargas</string>
     <string name="failed_thumbnail">Fallo la descarga de miniatura</string>
     <string name="external_player_mpvkt_description">Un reproductor basado en mpv-android para proveer una interfaz mas atractiva que la original.</string>
     <string name="failed_information">Fallo la obtención de información del contenido</string>
@@ -124,8 +109,6 @@
     <string name="no">No</string>
     <string name="thumbnail_desc">Miniatura</string>
     <string name="stored_videos_in_internal_storage_desc">Los contenidos, como películas y series, serán guardados en el almacenamiento interno, para visualizar con la App.</string>
-    <string name="downloading_desc">Descargando %1$d elementos</string>
-    <string name="downloaded">Descargado %1$s</string>
     <string name="skip_media_segment">Saltar</string>
     <string name="store_videos_in_internal_storage">Guardar contenido en almacenamiento interno</string>
     <string name="tv_show_desc">%1$s - T%2$dE%3$d</string>
@@ -146,34 +129,6 @@
     <string name="network_buffer_large_description">Un buffer mayor, puede ayudar en conexiones moderadas o variables</string>
     <string name="network_buffer_extra_large">Extra grande</string>
     <string name="network_buffer_extra_large_description">Tamaño máximo de buffer, destinado para conexiones lentas o satelitales</string>
-    <string name="downloads_empty">Sin descargas aún</string>
-    <string name="downloads_empty_description">Puedes descargar películas y programas de televisión para ver sin conexión. Mira el icono de descargas en la página de detalles.</string>
-    <string name="downloading_title">Descargando %1$s</string>
-    <string name="download_cancel">Cancelar</string>
-    <string name="download_completed">Descarga completa</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Mantener archivos locales</string>
-    <string name="download_incomplete">Descarga incompleta</string>
-    <string name="download_settings_dialog_title">Elija a ubicación de la descarga</string>
-    <string name="download_settings_dialog_message">Por favor elija donde deben guardarse los archivos descargados. Las descargas utilizan WiFi solo por omisión.</string>
-    <string name="select_folder">Elija la carpeta</string>
-    <string name="select_all">Seleccionar todo</string>
-    <string name="deselect_all">Deseleccionar todo</string>
-    <string name="selected_count">%1$d seleccionado</string>
-    <string name="download_location_not_set">No hay ubicación para las descargas</string>
-    <string name="download_location_not_set_description">Para descargar archivos, por favor, seleccione la carpeta donde deben ser guardados.</string>
-    <string name="download_location_inaccessible">No se puede acceder a la carpeta de descargas</string>
-    <string name="download_location_inaccessible_description">La ubicación de descargas no es acccesible. Por favor seleccione otra carpeta para continuar las descargas.</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Quitar la descarga</item>
-        <item quantity="many">Quitar las descargas</item>
-        <item quantity="other">Quitrar el resto</item>
-    </plurals>
-    <plurals name="download_remove_description">
-        <item quantity="one">Quiere quitar \"%2$s\" de sus descargas ?</item>
-        <item quantity="many">Quiere quitar \"%2$s\" de sus descargas ?</item>
-        <item quantity="other">Quiere quitar el resto de las descargas ?</item>
-    </plurals>
     <string name="pref_exoplayer_direct_play_ass_description">Usar representación de subtítulos experimental en el cliente, no siempre funciona</string>
     <string name="voice_search_unavailable">La búsqueda por voz no está disponible en este dispositivo</string>
     <string name="pref_match_frame_rate">Ajustar la frecuencia de la pantalla al video</string>

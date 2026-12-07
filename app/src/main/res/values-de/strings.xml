@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="battery_optimizations_message">Bitte deaktiviere die Akku-Optimierungen, damit Medien bei ausgeschaltetem Bildschirm abgespielt werden können.</string>
-    <string name="network_title">Erlaubte Verbindungsmöglichkeiten</string>
-    <string name="network_message">Möchtest du den Download über mobile Daten oder Roaming-Netzwerke erlauben? Möglicherweise fallen Gebühren von deinem Anbieter an. Du kannst diese Option später in den Einstellungen ändern.</string>
-    <string name="wifi_only">Nur WLAN</string>
-    <string name="mobile_data">Mobile Daten</string>
-    <string name="mobile_data_and_roaming">Mobile Daten &amp; Roaming</string>
-    <string name="downloading">Herunterladen</string>
     <string name="connect_button_text">Verbinden</string>
     <string name="host_input_hint">Adresse</string>
     <string name="connect_to_server_title">Serververbindung herstellen</string>
@@ -30,7 +24,6 @@
     <string name="notification_action_play">Abspielen</string>
     <string name="notification_action_rewind">Zurückspulen</string>
     <string name="notification_action_previous">Vorheriges</string>
-    <string name="download_no_storage_permission">Herunterladen von Dateien ohne Speicherberechtigung nicht möglich</string>
     <string name="external_player_invalid_play_method">Ungültige Abspielmethode.</string>
     <string name="external_player_unknown_error">Unbekannter Fehler in externem Player. Wiedergabe-Verfolgung deaktiviert.</string>
     <string name="external_player_invalid_player">Kein gültiger externer Player ausgewählt. Wiedergabe-Verfolgung deaktiviert.</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_albums">Alben</string>
     <string name="media_service_car_section_recents">Zuletzt abgespielt</string>
     <string name="media_service_item_not_found">Medieneintrag konnte nicht gefunden werden</string>
-    <string name="pref_download_location">Speicherort</string>
-    <string name="pref_category_downloads">Downloads</string>
     <string name="dialog_button_close_app">App beenden</string>
     <string name="dialog_button_check_for_updates">Nach Updates suchen</string>
     <string name="dialog_web_view_outdated_message">Die von deinem Gerät verwendete WebView-Implementierung ist veraltet.
@@ -105,26 +96,18 @@
     <string name="bluetooth_permission_continue">Weiter</string>
     <string name="bluetooth_permission_granted">Bluetooth-Berechtigung wurde erteilt</string>
     <string name="bluetooth_permission_message">Die App benötigt Bluetooth-Zugriff, um zu erkennen, wenn drahtlose Kopfsprecher oder Lautsprecher getrennt werden. In Android wird diese Berechtigung als Zugriff auf Geräte in der Nähe bezeichnet, und es wird gewarnt, dass Bluetooth-Geräte dazu verwendet werden können, den aktuellen Standort zu bestimmen. Allerdings wird die Cosmiral App diese Berechtigung nie dazu nutzen, deinen Standort zu bestimmen.</string>
-    <string name="wifi_only_summary">Medien werden nur über WLAN heruntergeladen.</string>
-    <string name="mobile_data_summary">Medien werden über WLAN und mobile Daten heruntergeladen.</string>
-    <string name="mobile_data_and_roaming_summary">Medien werden über WLAN, mobile Daten und Roaming-Netzwerke heruntergeladen.</string>
     <string name="external_player_mpvkt_description">Ein Media Player basierend auf mpv-android, der eine schönere Benutzeroberfläche als der Standardplayer bietet.</string>
-    <string name="view_downloads">Downloads anzeigen</string>
     <string name="failed_information">Laden der Media Informationen fehlgeschlagen</string>
     <string name="failed_thumbnail">Laden des Vorschaubildes fehlgeschlagen</string>
-    <string name="download_notifications_description">Download Benachrichtigungen</string>
     <string name="failed_network_method_check">Bitte überprüfe deine zugelassenen Optionen zum Herunterladen</string>
     <string name="store_videos_in_internal_storage">Videos im internen Speicher ablegen</string>
     <string name="stored_videos_in_internal_storage_desc">Videos wie Filme oder TV Shows werden im App internen Speicher abgelegt. Erlaube den Zugriff aus der App heraus.</string>
-    <string name="downloading_desc">Lade %1$d Titel herunter</string>
     <string name="external_player_mpvkt">mpvKt Player</string>
     <string name="no">Nein</string>
     <string name="yes">Ja</string>
     <string name="thumbnail_desc">Vorschaubild</string>
-    <string name="downloaded">%1$s heruntergeladen</string>
     <string name="pref_exoplayer_allow_press_speed_up">Halten zum Beschleunigen des Videos</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Berühre und halte den Bildschirm gedrückt, um die Wiedergabe kurzzeitig zu beschleunigen</string>
-    <string name="downloads">Downloads</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
     <string name="skip_media_segment">Überspringen</string>
     <string name="special_episode">Special</string>
@@ -142,33 +125,7 @@
     <string name="media_service_car_section_favorites">Favoriten</string>
     <string name="media_service_car_section_audiobooks">Audiobücher</string>
     <string name="media_service_car_section_playlists">Playlisten</string>
-    <string name="downloading_title">Downloade %1$s</string>
-    <string name="download_cancel">Abbrechen</string>
-    <string name="download_completed">Download abgeschlossen</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Lokale Datei(en) behalten</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Möchtest Du \"%2$s\" aus deinen Downloads entfernen?</item>
-        <item quantity="other">Möchtest Du diese %1$d Downloads entfernen?</item>
-    </plurals>
-    <string name="download_incomplete">Download unvollständig</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Horizontale Gesten</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Horizontale Gestensteuerung zur Videosuche erlauben</string>
-    <string name="downloads_empty">Noch keine Downloads</string>
-    <string name="downloads_empty_description">Du kannst Filme und Serien herunterladen um sie offline zu schauen. Achte auf das Downloadicon auf der Element-Detailseite.</string>
-    <string name="download_settings_dialog_title">Downloadort wählen</string>
-    <string name="download_settings_dialog_message">Bitte wähle, wohin heruntergeladene Medien gespeichert werden sollen. Downloads verwenden standardmäßig nur WLAN.</string>
-    <string name="select_folder">Ordner wählen</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Download entfernen</item>
-        <item quantity="other">Downloads entfernen</item>
-    </plurals>
-    <string name="select_all">Alle auswählen</string>
-    <string name="deselect_all">Alle abwählen</string>
-    <string name="selected_count">%1$d ausgewählt</string>
-    <string name="download_location_not_set">Kein Ort für Downloads</string>
-    <string name="download_location_not_set_description">Um Medien herunterzuladen, gebe bitte einen Ordner an, in den Dateien gespeichert werden sollen.</string>
-    <string name="download_location_inaccessible">Downloadort nicht zugänglich</string>
-    <string name="download_location_inaccessible_description">Der gewählte Ort für Downloads ist nicht mehr zugänglich. Bitte wähle einen anderen Ordner um Downloads fortzusetzen.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Nutze experimenteles Clienten- Seitiges Untertitel rendering, funktioniert nicht immer</string>
 </resources>

@@ -14,10 +14,8 @@
     <string name="toast_reopen_after_change">कृपया परिवर्तन करने के बाद ऐप को दोबारा खोलें</string>
     <string name="connection_error_cannot_connect">कनेक्शन स्थापित नहीं किया जा सका।
 \nकृपया होस्टनाम और अपना नेटवर्क कनेक्शन जांचें।</string>
-    <string name="mobile_data_and_roaming_summary">मीडिया को WiFi, मोबाइल और रोमिंग नेटवर्क पर डाउनलोड किया जाएगा।</string>
     <string name="pref_exoplayer_allow_background_audio_summary">केवल ऑडियो के साथ पृष्ठभूमि में वीडियो चलाने की अनुमति दें</string>
     <string name="bluetooth_permission_message">वायरलेस हेडफ़ोन या स्पीकर के डिस्कनेक्ट होने का पता लगाने के लिए, ऐप को ब्लूटूथ एक्सेस की आवश्यकता पड़ती है। एंड्रॉयड पर, इस अनुमति को एक्सेस टू Nearby Devices के रूप में वर्णित किया जाता है, और चेतावनी दी जाती है कि ब्लूटूथ डिवाइस का उपयोग वर्तमान स्थान का अनुमान लगाने के लिए किया जा सकता है। हालाँकि, जेलिफ़िन ऐप आपके स्थान का पता लगाने के लिए इस अनुमति का उपयोग कभी नहीं करेगा।</string>
-    <string name="network_message">क्या आप मोबाइल डेटा या रोमिंग नेटवर्क पर डाउनलोड करने की अनुमति देना चाहते हैं? आपके प्रोवाइडर द्वारा शुल्क लागू हो सकते हैं। आप बाद में सेटिंग से इस विकल्प को बदल सकते हैं।</string>
     <string name="pref_music_notification_always_dismissible_title">खारिज करने योग्य प्लेयर नोटिफिकेशन</string>
     <string name="external_player_not_supported_yet">चयनित बाहरी प्लेयर में प्लेबैक ट्रैकिंग अभी तक समर्थित नहीं है। इसका समर्थन जोड़ने का प्रयास करने के लिए डेवलपर्स से संपर्क करें।</string>
     <string name="video_player_web_description">Web UI से डिफ़ॉल्ट HTML वीडियो प्लेयर</string>
@@ -38,14 +36,6 @@
     <string name="bluetooth_permission_continue">जारी रखें</string>
     <string name="bluetooth_permission_granted">ब्लूटूथ की अनुमति दे दी गई</string>
     <string name="battery_optimizations_message">कृपया स्क्रीन बंद होने पर मीडिया प्लेबैक के लिए बैटरी खर्च अक्षम करें।</string>
-    <string name="network_title">स्वीकृत नेटवर्क प्रकार</string>
-    <string name="wifi_only">केवल WiFi</string>
-    <string name="mobile_data">मोबाइल डाटा</string>
-    <string name="mobile_data_and_roaming">मोबाइल डाटा और रोमिंग</string>
-    <string name="wifi_only_summary">मीडिया केवल WiFi के माध्यम से डाउनलोड किया जाएगा।</string>
-    <string name="mobile_data_summary">मीडिया को WiFi और मोबाइल नेटवर्क के माध्यम से डाउनलोड किया जाएगा।</string>
-    <string name="downloading">डाउनलोड हो रहा है</string>
-    <string name="download_no_storage_permission">स्टोरेज की अनुमति के बिना फ़ाइलें डाउनलोड नहीं की जा सकतीं</string>
     <string name="media_service_generic_error">कोई त्रुटि हुई</string>
     <string name="media_service_item_not_found">मीडिया आइटम नहीं मिला</string>
     <string name="media_service_car_section_recents">हाल ही में चलाया गया</string>
@@ -107,8 +97,6 @@
     <string name="external_player_system_default_description">प्लेयर के चयन का काम सिस्टम पर छोड़ दें, हो सकता है कि कुछ प्लेयर पूरी तरह से संगत न हों।</string>
     <string name="pref_subtitle_style">उपशीर्षक स्टाइल कस्टमाइज करें</string>
     <string name="pref_subtitle_style_summary">आप एंड्रॉयड सेटिंग में उपशीर्षक स्टाइल बदल सकते हैं</string>
-    <string name="pref_category_downloads">डाउनलोड</string>
-    <string name="pref_download_location">डाउनलोड स्थान</string>
     <string name="skip_media_segment">स्किप</string>
     <string name="media_service_unknown_page">अज्ञात पृष्ठ</string>
     <string name="media_service_no_items">कोई चीज़ नहीं मिली</string>
@@ -127,9 +115,6 @@
     <string name="network_buffer_extra_large_description">अधिकतम बफर, धीमे या सैटेलाइट कनेक्शन के लिए</string>
     <string name="external_player_mpvkt">mpvKt प्लेयर</string>
     <string name="external_player_mpvkt_description">mpv-android पर आधारित एक मीडिया प्लेयर जिसका लक्ष्य mpv-android की तुलना में बेहतर यूज़र इंटरफ़ेस देना है।</string>
-    <string name="view_downloads">डाउनलोड देखें</string>
-    <string name="downloads">डाउनलोड</string>
-    <string name="download_notifications_description">डाउनलोड सूचनाएं</string>
     <string name="failed_thumbnail">थंबनेल डाउनलोड करना विफल रहा</string>
     <string name="failed_information">मीडिया जानकारी पाना विफल रहा</string>
     <string name="failed_network_method_check">कृपया अपने अनुमत डाउनलोड के तरीके चेक करें</string>
@@ -139,8 +124,6 @@
     <string name="store_videos_in_internal_storage">इंटरनल स्टोरेज में वीडियो रखें</string>
     <string name="stored_videos_in_internal_storage_desc">मूवी और टीवी शो जैसे वीडियो ऐप की इंटरनल स्टोरेज में रखे जाएंगे, जिससे ऐप के अंदर एक्सेस मिलेगा।</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">%1$d के शीर्षक डाउनलोड किए जा रहे हैं</string>
-    <string name="downloaded">%1$s डाउनलोड किया गया</string>
     <string name="special_episode">विशेष</string>
     <string name="media_service_car_section_playlists">श्रवण सूची</string>
 </resources>

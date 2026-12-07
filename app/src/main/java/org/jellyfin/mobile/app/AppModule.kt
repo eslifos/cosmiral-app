@@ -29,11 +29,6 @@ import okhttp3.OkHttpClient
 import org.jellyfin.mobile.MainViewModel
 import org.jellyfin.mobile.bridge.MediaSegments
 import org.jellyfin.mobile.bridge.NativePlayer
-import org.jellyfin.mobile.downloads.DownloadManager
-import org.jellyfin.mobile.downloads.DownloadNotificationManager
-import org.jellyfin.mobile.downloads.DownloadQueue
-import org.jellyfin.mobile.downloads.DownloadsViewModel
-import org.jellyfin.mobile.downloads.FileDownloader
 import org.jellyfin.mobile.events.ActivityEventHandler
 import org.jellyfin.mobile.player.deviceprofile.DeviceProfileBuilder
 import org.jellyfin.mobile.player.interaction.PlayerEvent
@@ -84,7 +79,6 @@ val applicationModule = module {
 
     // ViewModels
     viewModel { MainViewModel(get(), get()) }
-    viewModel { DownloadsViewModel() }
 
     // Fragments
     fragment { WebViewFragment() }
@@ -181,9 +175,4 @@ val applicationModule = module {
         }
     }
 
-    single(createdAtStart = true) { StorageManager(get(), get()) }
-    single { DownloadManager(get(), get(), get(), get(), get()) }
-    single { DownloadNotificationManager(get()) }
-    single { DownloadQueue(get(), get(), get(), get(), get(), get()) }
-    single { FileDownloader(get()) }
 }

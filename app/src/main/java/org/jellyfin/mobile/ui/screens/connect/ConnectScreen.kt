@@ -17,21 +17,16 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.jellyfin.mobile.MainViewModel
 import org.jellyfin.mobile.R
-import org.jellyfin.mobile.events.ActivityEvent
-import org.jellyfin.mobile.events.ActivityEventHandler
 import org.jellyfin.mobile.ui.utils.CenterRow
 import org.jellyfin.mobile.utils.isTelevision
-import org.koin.compose.koinInject
 
 @Composable
 fun ConnectScreen(
     mainViewModel: MainViewModel,
     showExternalConnectionError: Boolean,
-    activityEventHandler: ActivityEventHandler = koinInject(),
 ) {
     // The TV: a screen for the remote (no downloads there)
     if (LocalContext.current.isTelevision()) {
@@ -54,10 +49,6 @@ fun ConnectScreen(
                 onConnected = { hostname ->
                     mainViewModel.switchServer(hostname)
                 },
-            )
-            StyledTextButton(
-                onClick = { activityEventHandler.emit(ActivityEvent.OpenDownloads) },
-                text = stringResource(R.string.view_downloads),
             )
         }
     }

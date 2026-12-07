@@ -14,13 +14,6 @@
     <string name="notification_action_pause">一時停止</string>
     <string name="notification_action_play">再生</string>
     <string name="notification_action_rewind">巻き戻し</string>
-    <string name="download_no_storage_permission">ストレージの権限がないためファイルをダウンロードできません</string>
-    <string name="downloading">ダウンロード中</string>
-    <string name="mobile_data_and_roaming">モバイルデータ通信 &amp; ローミング</string>
-    <string name="mobile_data">モバイルデータ通信</string>
-    <string name="wifi_only">WiFi のみ</string>
-    <string name="network_message">モバイルデータ通信やローミングネットワークでダウンロードすることを許可しますか？プロバイダから料金を請求される場合があります。この設定は後から変更できます。</string>
-    <string name="network_title">許可するネットワークの種類</string>
     <string name="battery_optimizations_message">ディスプレイをオフにした状態でメディアを再生するには電池の最適化を無効にしてください。</string>
     <string name="available_servers_title">利用可能なサーバー</string>
     <string name="choose_server_button_text">サーバーを選択</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">最近再生した項目</string>
     <string name="media_service_item_not_found">メディアの項目が見つかりませんでした</string>
     <string name="media_service_generic_error">エラーが発生しました</string>
-    <string name="pref_download_location">ダウンロード場所</string>
-    <string name="pref_category_downloads">ダウンロード</string>
     <string name="video_player_integrated">搭載プレイヤー</string>
     <string name="player_error_unsupported_content">このデバイスはメディア再生不可能です</string>
     <string name="player_error_network_failure">メディア情報がローディング不可能</string>
@@ -95,12 +86,9 @@
     <string name="button_use_different_server">他のサーバーを使う</string>
     <string name="bluetooth_permission_title">Bluetooth アクセスを許可しますか？</string>
     <string name="bluetooth_permission_granted">Bluetoothの権限が付与されています</string>
-    <string name="wifi_only_summary">メディアはWiFi経由でのみダウンロードされます。</string>
-    <string name="mobile_data_and_roaming_summary">メディアはWiFi、モバイル、およびローミングネットワーク経由でダウンロードされます。</string>
     <string name="player_error_unspecific_exception">プレーヤーに問題が発生しました</string>
     <string name="menu_item_auto">自動</string>
     <string name="menu_item_software_decoding">ソフトウェアデコード</string>
-    <string name="mobile_data_summary">メディアはWiFiおよびモバイルネットワーク経由でダウンロードされます。</string>
     <string name="menu_item_hardware_decoding">ハードウェアデコード</string>
     <string name="pref_subtitle_style">字幕スタイルのカスタマイズ</string>
     <string name="pref_subtitle_style_summary">Androidの設定で字幕のスタイルを変更できます</string>
@@ -109,7 +97,6 @@
     <string name="pref_exoplayer_start_landscape_video_in_landscape">ランドスケープモードの動画を横向きで再生する</string>
     <string name="bluetooth_permission_continue">続く</string>
     <string name="skip_media_segment">スキップ</string>
-    <string name="view_downloads">ダウンロードをみる</string>
     <string name="thumbnail_desc">サムネール</string>
     <string name="store_videos_in_internal_storage">内部ストレージに動画を保存</string>
     <string name="external_player_mpvkt">mpvKtプレーヤー</string>
@@ -121,12 +108,8 @@
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
     <string name="pref_exoplayer_allow_press_speed_up">押して高速化</string>
     <string name="external_player_mpvkt_description">オリジナルより良いユーザーインターフェースで補完する、mpv-androidをベースにしたメディアプレーヤー。</string>
-    <string name="downloads">ダウンロード</string>
-    <string name="download_notifications_description">ダウンロード通知</string>
     <string name="failed_information">メディア情報取得失敗</string>
     <string name="failed_thumbnail">サムネールダウンロード失敗</string>
-    <string name="downloading_desc">%1$d をダウンロード中</string>
-    <string name="downloaded">%1$sをダウンロード済み</string>
     <string name="special_episode">スペシャル</string>
     <string name="media_service_unknown_page">ページが見つかりません</string>
     <string name="media_service_no_items">アイテムが見つかりません</string>
@@ -145,28 +128,4 @@
     <string name="pref_exoplayer_allow_horizontal_gesture">横のジェスチャー</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">動画のシークに横のジェスチャーを許可する</string>
     <string name="pref_exoplayer_direct_play_ass_description">実験的なクライアント側での字幕レンダリングを利用。常に動作するとは限りません</string>
-    <string name="downloads_empty">ダウンロードはありません</string>
-    <string name="downloads_empty_description">映画とテレビ番組をオフライン視聴用にダウンロードできます。アイテムの詳細ページのダウンロードアイコンをご確認ください。</string>
-    <string name="downloading_title">%1$s をダウンロード中</string>
-    <string name="download_cancel">キャンセル</string>
-    <string name="download_completed">ダウンロード完了</string>
-    <string name="download_progress">%1$d%%</string>
-    <plurals name="download_remove_title">
-        <item quantity="other">ダウンロードしたものを削除</item>
-    </plurals>
-    <string name="download_remove_keep_local">ローカルファイルをキープ</string>
-    <plurals name="download_remove_description">
-        <item quantity="other">%1$d のダウンロードを削除しますか？</item>
-    </plurals>
-    <string name="download_incomplete">ダウンロードは完了していません</string>
-    <string name="download_settings_dialog_title">ダウンロード場所を選択</string>
-    <string name="download_settings_dialog_message">ダウンロードしたメディアの保存先を選択してください。デフォルトでは、ダウンロードにはWi-Fiのみを使用します。</string>
-    <string name="select_folder">フォルダーを選択してください</string>
-    <string name="select_all">すべて選択</string>
-    <string name="deselect_all">すべて選択解除</string>
-    <string name="selected_count">%1$d 件選択</string>
-    <string name="download_location_not_set">ダウンロード場所を指定していません</string>
-    <string name="download_location_not_set_description">メディアをダウンロードするには、ファイルを保存するフォルダーを選択してください。</string>
-    <string name="download_location_inaccessible">ダウンロード場所にアクセスできません</string>
-    <string name="download_location_inaccessible_description">選択したダウンロード場所はすでにアクセスできません。ダウンロードを再開するには、別のフォルダーを選んでください。</string>
 </resources>

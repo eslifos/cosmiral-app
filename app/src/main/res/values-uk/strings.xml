@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Завантаження</string>
-    <string name="mobile_data_and_roaming">Мобільні дані та роумінг</string>
-    <string name="mobile_data">Мобільні дані</string>
-    <string name="wifi_only">Лише WiFi</string>
-    <string name="network_message">Ви хочете дозволити завантаження через мобільні мережі передачі даних або в роумінгу? Ваш оператор може стягувати плату. Ви можете змінити цей параметр пізніше в налаштуваннях.</string>
-    <string name="network_title">Дозволені типи мереж</string>
     <string name="battery_optimizations_message">Відключіть оптимізацію акумулятора для відтворення медіа, коли екран вимкнено.</string>
     <string name="connect_button_text">Підключитись</string>
     <string name="host_input_hint">Сервер</string>
@@ -24,12 +18,9 @@
     <string name="media_service_car_section_songs">Пісні</string>
     <string name="media_service_car_section_albums">Альбоми</string>
     <string name="media_service_generic_error">Сталася помилка</string>
-    <string name="download_no_storage_permission">Неможливо завантажити файли без дозволу на зберігання</string>
     <string name="available_servers_title">Доступні сервера</string>
     <string name="choose_server_button_text">Виберіть сервер</string>
     <string name="connection_error_cannot_connect">Неможливо встановити з’єднання.\nПеревірте, будь ласка, ім’я сервера та ваше мережеве з’єднання.</string>
-    <string name="pref_download_location">Тека завантажень</string>
-    <string name="pref_category_downloads">Завантаження</string>
     <string name="external_player_system_default_description">Дозвольте системі обирати плеєр самостійно, оскільки деякі плеєри можуть бути не повністю сумісними.</string>
     <string name="external_player_system_default">За замовчуванням системи</string>
     <string name="external_player_vlc_player_description">Безкоштовний кросплатформний мультимедійний програвач з відкритим кодом, який відтворює більшість мультимедійних файлів.</string>
@@ -106,9 +97,6 @@
     <string name="bluetooth_permission_granted">Надано дозвіл на використання Bluetooth</string>
     <string name="bluetooth_permission_title">Дозволити доступ по Bluetooth\?</string>
     <string name="bluetooth_permission_message">Щоб виявити, коли бездротові навушники або динаміки від’єднані, програмі потрібен доступ до Bluetooth. На Android цей дозвіл описується як доступ до пристроїв, розташованих поблизу, і попереджає, що Bluetooth-пристрої можуть бути використані для визначення поточного місцезнаходження. Однак додаток Cosmiral ніколи не використовуватиме цей дозвіл для визначення вашого місцезнаходження.</string>
-    <string name="mobile_data_and_roaming_summary">Медіа будуть завантажуватися через WiFi, мобільні та роумінгові мережі.</string>
-    <string name="mobile_data_summary">Медіа будуть завантажуватися через WiFi та мобільні мережі.</string>
-    <string name="wifi_only_summary">Медіа будуть завантажуватися тільки через WiFi.</string>
     <string name="pref_exoplayer_allow_press_speed_up">Утримуйте, щоб пришвидшити</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Торкніться та утримуйте екран, щоб тимчасово пришвидшити відтворення</string>
     <string name="external_player_mpvkt">mpvKt Player</string>
@@ -119,14 +107,9 @@
     <string name="thumbnail_desc">Мініатюра</string>
     <string name="store_videos_in_internal_storage">Зберегти відео у внутрішній пам\'яті</string>
     <string name="stored_videos_in_internal_storage_desc">Такі відео, як фільми та телешоу, зберігатимуться у внутрішній пам’яті програми. Доступ до них буде надано безпосередньо з програми.</string>
-    <string name="view_downloads">Переглянути завантаження</string>
-    <string name="downloads">Завантаження</string>
-    <string name="download_notifications_description">Сповіщення про завантаження</string>
     <string name="failed_network_method_check">Будь ласка, перевірте дозволені способи завантаження</string>
     <string name="no">Ні</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
-    <string name="downloading_desc">Завантаження %1$d файлів</string>
-    <string name="downloaded">Завантажено %1$s</string>
     <string name="skip_media_segment">Пропустити</string>
     <string name="special_episode">Спецвипуски</string>
     <string name="pref_exoplayer_network_buffer">Обсяг буферизації</string>
@@ -143,37 +126,7 @@
     <string name="media_service_car_section_favorites">Улюблене</string>
     <string name="media_service_car_section_audiobooks">Аудіокниги</string>
     <string name="media_service_car_section_playlists">Плейлисти</string>
-    <string name="downloading_title">Завантаження %1$s</string>
-    <string name="download_cancel">Відміна</string>
-    <string name="download_completed">Завантаження завершено</string>
-    <string name="download_progress">%1$d%%</string>
-    <string name="download_remove_keep_local">Зберегти локальний файл(и)</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Ви бажаєте видалити \"%2$s\" із завантажень?</item>
-        <item quantity="few">Ви бажаєте видалити ці \"%1$d\"завантаження?</item>
-        <item quantity="many">Ви бажаєте видалити ці \"%1$d\" завантажень?</item>
-        <item quantity="other">Ви бажаєте видалити ці \"%1$d\" завантажень?</item>
-    </plurals>
-    <string name="download_incomplete">Завантаження не завершено</string>
     <string name="pref_exoplayer_allow_horizontal_gesture">Горизонтальні жести</string>
     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Дозволити горизонтальні жести для керування перемотуванням відео</string>
-    <string name="downloads_empty">Завантажень ще немає</string>
-    <string name="downloads_empty_description">Ви можете завантажувати фільми та телешоу, щоб дивитися їх офлайн. Шукайте іконку завантаження на сторінці з описом елемента.</string>
-    <string name="download_settings_dialog_title">Виберіть місце завантаження</string>
-    <string name="download_settings_dialog_message">Будь ласка, виберіть місце, куди потрібно зберігати завантажені медіафайли. За замовчуванням завантаження виконуються лише через Wi-Fi.</string>
-    <string name="select_folder">Виберіть папку</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Видалити завантаження</item>
-        <item quantity="few">Видалити завантаження</item>
-        <item quantity="many">Видалити завантажень</item>
-        <item quantity="other">Видалити завантажень</item>
-    </plurals>
-    <string name="select_all">Вибрати все</string>
-    <string name="deselect_all">Зняти вибір із усіх</string>
-    <string name="selected_count">%1$d вибрано</string>
-    <string name="download_location_not_set">Не вибрано місце збереження</string>
-    <string name="download_location_not_set_description">Щоб завантажити медіафайли, виберіть папку, у якій мають зберігатися файли.</string>
-    <string name="download_location_inaccessible">Місце для завантаження недоступне</string>
-    <string name="download_location_inaccessible_description">Вибране місце для завантаження більше недоступне. Будь ласка, виберіть іншу папку, щоб відновити завантаження.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Використовувати експериментальний клієнтський рендеринг субтитрів, може працювати не завжди</string>
 </resources>

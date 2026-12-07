@@ -2,8 +2,6 @@
 <resources>
     <string name="dialog_button_close_app">యాప్‌ను మూసివేయండి</string>
     <string name="connect_to_server_title">సర్వర్‌కి కనెక్ట్ చేయండి</string>
-    <string name="network_title">అనుమతించబడిన నెట్‌వర్క్ రకాలు</string>
-    <string name="downloading">డౌన్‌లోడ్ చేస్తోంది</string>
     <string name="media_service_car_section_recents">ఇటీవల చూసింది</string>
     <string name="media_service_car_item_no_title">టైటిల్ లేదు</string>
     <string name="notification_action_previous">మునుపటి</string>
@@ -15,7 +13,6 @@
     <string name="pref_exoplayer_remember_brightness">ప్రదర్శన ప్రకాశాన్ని గుర్తుంచుకోండి</string>
     <string name="external_player_app">బాహ్య ప్లేయర్ యాప్</string>
     <string name="external_player_mpv">MPV ప్లేయర్</string>
-    <string name="pref_download_location">స్థానాన్ని డౌన్‌లోడ్ చేయండి</string>
     <string name="dialog_web_view_not_supported">వెబ్‌వ్యూ మద్దతు లేదు</string>
     <string name="dialog_web_view_not_supported_message">వెబ్ వీక్షణలకు ఈ పరికరం మద్దతు లేదు.
 \nఅనుకూలమైన వెబ్‌వ్యూ అమలును ఇన్‌స్టాల్ చేయండి లేదా మద్దతు ఉన్న పరికరానికి మారండి.</string>
@@ -39,11 +36,6 @@
     <string name="choose_server_button_text">సర్వర్‌ని ఎంచుకోండి</string>
     <string name="available_servers_title">అందుబాటులో ఉన్న సర్వర్లు</string>
     <string name="battery_optimizations_message">దయచేసి స్క్రీన్ ఆఫ్‌లో ఉన్నప్పుడు మీడియా ప్లేబ్యాక్ కోసం బ్యాటరీ ఆప్టిమైజేషన్‌లను నిలిపివేయండి.</string>
-    <string name="network_message">మీరు డౌన్‌లోడ్‌ను మొబైల్ డేటా లేదా రోమింగ్ నెట్‌వర్క్‌లలో అమలు చేయడానికి అనుమతించాలనుకుంటున్నారా? మీ ప్రొవైడర్ నుండి ఛార్జీలు వర్తించవచ్చు. మీరు ఈ ఐఛ్చికాన్ని తరువాత అమరకల నుంచి మార్చవచ్చు.</string>
-    <string name="wifi_only">WiFi మాత్రమే</string>
-    <string name="mobile_data">మొబైల్ డేటా</string>
-    <string name="mobile_data_and_roaming">మొబైల్ డేటా &amp; రోమింగ్</string>
-    <string name="download_no_storage_permission">స్టోరేజ్ అనుమతులు లేకుండా ఫైల్‌లను డౌన్‌లోడ్ చేయడం సాధ్యం కాదు</string>
     <string name="media_service_generic_error">లోపం సంభవించింది</string>
     <string name="media_service_item_not_found">మీడియా అంశం కనుగొనబడలేదు</string>
     <string name="media_service_car_section_albums">ఆల్బమ్‌లు</string>
@@ -94,15 +86,11 @@
     <string name="external_player_vlc_player_description">చాలా మల్టీమీడియా ఫైల్‌లను ప్లే చేసే ఉచిత మరియు ఓపెన్ సోర్స్ క్రాస్-ప్లాట్‌ఫారమ్ మల్టీమీడియా ప్లేయర్.</string>
     <string name="external_player_system_default">సిస్టమ్ డిఫాల్ట్</string>
     <string name="external_player_system_default_description">సిస్టమ్ ప్లేయర్ ఎంపికను నిర్వహించనివ్వండి, కొంతమంది ప్లేయర్‌లు పూర్తిగా అనుకూలంగా ఉండకపోవచ్చు.</string>
-    <string name="pref_category_downloads">డౌన్‌లోడ్‌లు</string>
-    <string name="mobile_data_and_roaming_summary">మీడియా WiFi, మొబైల్ మరియు రోమింగ్ నెట్‌వర్క్‌ల ద్వారా డౌన్‌లోడ్ చేయబడుతుంది.</string>
     <string name="bluetooth_permission_continue">కొనసాగించు</string>
     <string name="bluetooth_permission_granted">బ్లూటూత్ అనుమతి మంజూరు చేయబడింది</string>
     <string name="bluetooth_permission_title">బ్లూటూత్ యాక్సెస్‌ని అనుమతించాలా?</string>
     <string name="bluetooth_permission_message">వైర్‌లెస్ హెడ్‌ఫోన్‌లు లేదా స్పీకర్‌లు డిస్‌కనెక్ట్ అయినప్పుడు గుర్తించడానికి, యాప్‌కి బ్లూటూత్ యాక్సెస్ అవసరం. ఆండ్రాయిడ్‌లో, ఈ అనుమతి సమీపంలోని పరికరాలకు యాక్సెస్‌గా వివరించబడింది మరియు ప్రస్తుత స్థానాన్ని ఊహించడానికి బ్లూటూత్ పరికరాలను ఉపయోగించవచ్చని హెచ్చరిస్తుంది. అయితే, మీ స్థానాన్ని గుర్తించడానికి జెల్లీఫిన్ యాప్ ఈ అనుమతిని ఎప్పటికీ ఉపయోగించదు.</string>
-    <string name="mobile_data_summary">మీడియా WiFi మరియు మొబైల్ నెట్‌వర్క్‌ల ద్వారా డౌన్‌లోడ్ చేయబడుతుంది.</string>
     <string name="button_use_different_server">వేరే సర్వర్‌ని ఉపయోగించండి</string>
-    <string name="wifi_only_summary">మీడియా WiFi ద్వారా మాత్రమే డౌన్‌లోడ్ చేయబడుతుంది.</string>
     <string name="player_error_unspecific_exception">ప్లేయర్ లో ఎదో తప్పు జరిగింది</string>
     <string name="media_service_unknown_page">తెలియని పేజీ</string>
     <string name="media_service_no_items">ఏ అంశాలు కనుగొనబడలేదు</string>

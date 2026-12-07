@@ -50,13 +50,6 @@
     <string name="media_service_car_section_recents">ਹਾਲ ਹੀ ਵਿੱਚ ਖੇਡੀ ਗਈ</string>
     <string name="media_service_item_not_found">ਮੀਡੀਆ ਆਈਟਮ ਨਹੀਂ ਲੱਭੀ</string>
     <string name="media_service_generic_error">ਇੱਕ ਗਲਤੀ ਆਈ ਹੈ</string>
-    <string name="download_no_storage_permission">ਸਟੋਰੇਜ ਅਨੁਮਤੀਆਂ ਤੋਂ ਬਿਨਾਂ ਫਾਈਲਾਂ ਡਾ downloadਨਲੋਡ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ</string>
-    <string name="downloading">ਡਾ .ਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
-    <string name="mobile_data_and_roaming">ਮੋਬਾਈਲ ਡਾਟਾ ਅਤੇ ਰੋਮਿੰਗ</string>
-    <string name="mobile_data">ਮੋਬਾਈਲ ਡਾਟਾ</string>
-    <string name="wifi_only">ਸਿਰਫ ਵਾਈਫਾਈ</string>
-    <string name="network_message">ਕੀ ਤੁਸੀਂ ਡਾਉਨਲੋਡ ਨੂੰ ਮੋਬਾਈਲ ਡਾਟਾ ਜਾਂ ਰੋਮਿੰਗ ਨੈਟਵਰਕਸ ਤੇ ਚੱਲਣ ਦੀ ਆਗਿਆ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡੇ ਪ੍ਰਦਾਤਾ ਤੋਂ ਖਰਚੇ ਲਾਗੂ ਹੋ ਸਕਦੇ ਹਨ.</string>
-    <string name="network_title">ਮਨਜੂਰ ਨੈਟਵਰਕ ਕਿਸਮ</string>
     <string name="battery_optimizations_message">ਜਦੋਂ ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਵੇ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਮੀਡੀਆ ਪਲੇਅਬੈਕ ਲਈ ਬੈਟਰੀ ਅਨੁਕੂਲਤਾ ਨੂੰ ਅਯੋਗ ਕਰੋ.</string>
     <string name="available_servers_title">ਉਪਲੱਬਧ ਸਰਵਰ</string>
     <string name="choose_server_button_text">ਸਰਵਰ ਚੁਣੋ</string>
@@ -65,8 +58,6 @@
 \nਕਿਰਪਾ ਕਰਕੇ ਹੋਸਟ-ਨਾਂ ਅਤੇ ਆਪਣੇ ਨੈਟਵਰਕ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ.</string>
     <string name="host_input_hint">ਹੋਸਟ</string>
     <string name="connect_to_server_title">ਸਰਵਰ ਨਾਲ ਜੁੜੋ</string>
-    <string name="pref_download_location">ਡਾਉਨਲੋਡ ਟਿਕਾਣਾ</string>
-    <string name="pref_category_downloads">ਡਾਉਨਲੋਡਸ</string>
     <string name="dialog_web_view_not_supported">ਵੈਬਵਿਯੂ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
     <string name="connection_error_unsupported_version_or_product">ਗ਼ਲਤ ਵਰਜਨ ਆ ਮਸ਼ੀਨ</string>
     <string name="connection_error_unable_to_reach_sever">ਸਰਵਰ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਰਿਹਾ</string>

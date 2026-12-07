@@ -34,16 +34,6 @@
     <string name="bluetooth_permission_continue">Үргэлжлүүлэх</string>
     <string name="bluetooth_permission_granted">Bluetooth-д нэвтрэх эрх олгогдсон</string>
     <string name="battery_optimizations_message">Дэлгэц унтраалттай байх үед медиа тоглуулахад зайны оновчлолыг идэвхгүй болгоно уу.</string>
-    <string name="network_title">Зөвшөөрөгдсөн сүлжээний төрлүүд</string>
-    <string name="network_message">Та таталтыг хөдөлгөөнт дата эсвэл роуминг сүлжээгээр ажиллуулахыг зөвшөөрөх үү? Танай үйлчилгээ үзүүлэгчийн төлбөр хэрэглэгдэх боломжтой. Энэ сонголтыг дараа нь тохиргооноос өөрчилж болно.</string>
-    <string name="wifi_only">Зөвхөн WiFi</string>
-    <string name="mobile_data">Дата ашиглах</string>
-    <string name="mobile_data_and_roaming">Хөдөлгөөнт дата ба роуминг</string>
-    <string name="wifi_only_summary">Медиа зөвхөн WiFi-ээр татагдана.</string>
-    <string name="mobile_data_summary">Медиа WiFi болон хөдөлгөөнт сүлжээгээр татагдана.</string>
-    <string name="mobile_data_and_roaming_summary">Медиа WiFi, хөдөлгөөнт болон роуминг сүлжээгээр татагдана.</string>
-    <string name="downloading">Татагдаж байна</string>
-    <string name="download_no_storage_permission">Хадгалах эрхгүйгээр файлуудыг татаж авах боломжгүй</string>
     <string name="media_service_generic_error">Алдаа гарлаа</string>
     <string name="media_service_item_not_found">Медиа зүйл олдсонгүй</string>
     <string name="media_service_car_section_recents">Саяхан тоглуулсан</string>
@@ -109,11 +99,6 @@
     <string name="external_player_system_default_description">Системд тоглуулагчийн сонголтыг даалгах, зарим тоглуулагч бүрэн нийцэхгүй байж магадгүй.</string>
     <string name="pref_subtitle_style">Хадмалын хэв маягийг тохируулах</string>
     <string name="pref_subtitle_style_summary">Хадмалын хэв маягийг Android-ийн тохиргооноос өөрчилж болно.</string>
-    <string name="pref_category_downloads">Таталт</string>
-    <string name="pref_download_location">Татах байршил</string>
-    <string name="view_downloads">Таталтыг харах</string>
-    <string name="downloads">Таталт</string>
-    <string name="download_notifications_description">Таталтын мэдэгдэл</string>
     <string name="failed_thumbnail">Thumbnail-ийг татаж чадсангүй</string>
     <string name="failed_information">Медиа мэдээллийг авч чадсангүй</string>
     <string name="failed_network_method_check">Зөвшөөрөгдсөн татах аргуудыг шалгана уу</string>
@@ -123,6 +108,4 @@
     <string name="store_videos_in_internal_storage">Видео файлыг дотоод санах ойд хадгалах</string>
     <string name="stored_videos_in_internal_storage_desc">Кино болон ТВ цуврал зэрэг видеонуудыг аппликейшний дотоод санах ойд хадгална. Апп дотроос хандах боломжийг зөвшөөрнө.</string>
     <string name="tv_show_desc">%1$s - У%2$dА%3$d</string>
-    <string name="downloading_desc">%1$d гарчгийг татаж байна</string>
-    <string name="downloaded">%1$s татагдсан</string>
 </resources>

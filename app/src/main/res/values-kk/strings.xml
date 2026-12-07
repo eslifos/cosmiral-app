@@ -36,11 +36,6 @@
     <string name="media_service_car_section_artists">Oryndauşylar</string>
     <string name="media_service_car_section_recents">Juyqta oinatylğan</string>
     <string name="media_service_generic_error">Qate paida boldy</string>
-    <string name="downloading">Jüktep alynuda</string>
-    <string name="mobile_data_and_roaming">Ūialy derekter men roumiñ</string>
-    <string name="mobile_data">Ūialy derekter</string>
-    <string name="wifi_only">Tek WiFi</string>
-    <string name="network_title">Rūqsat etılgen jelıler türlerı</string>
     <string name="available_servers_title">Qoljetımdı serverler</string>
     <string name="choose_server_button_text">Serverdı tañdau</string>
     <string name="host_input_hint">Tüiın</string>
@@ -53,7 +48,6 @@
     <string name="external_player_invalid_player">Jaramsyz syrtqy oinatqyş tañdalğan. Oinatudy qadağalau öşırılgen.</string>
     <string name="video_player_web_description">Ueb paidalanuşylyq interfeisındegı ädepkı HTML beine oinatqyş</string>
     <string name="pref_music_notification_always_dismissible_title">Oinatqyştyñ bosatylatyn habarlandyruy</string>
-    <string name="download_no_storage_permission">Jad rūqsattarysyz faildardy jüktep alu mümkın emes</string>
     <string name="pref_exoplayer_allow_brightness_volume_gesture">Jaryqtyq pen dybys deñgeilerıniñ qimyldary</string>
     <string name="pref_exoplayer_allow_background_audio">Öñdık dybys</string>
     <string name="external_player_system_default_description">Oinatqyşty tañdauğa jüiege mümkındık berılsın, keibır oinatqyştar tolyq syiysymdy bolmauy mümkın.</string>
@@ -63,10 +57,7 @@
     <string name="external_player_mpv_description">Qarapaiym, yqşam jäne qolaily tegın beine oinatqyş . Ol köptegen tasyğyş fail pışımderın qoldaidy.</string>
     <string name="video_player_native_description">ExoPlayer negіzіnde äzırlengen, beine pışımder men kodekterdı köbırek qoldaidy jäne OJ ışıne tyğyzdau bіrіktіrіlgen</string>
     <string name="external_player_not_supported_yet">Tañdağanyñyz syrtqy oinatqyşta älı de oinatudy qadağalau üşın qoldau körsetіlmegen. Ony qoldauğa äreket jasau üşın äzırleuşılerımen bailanysyñyz.</string>
-    <string name="network_message">Jüktep alu ūialy derekter nemese roumiñ jelіlerі arqyly oryndalsyn ba? Jetkızuşı üşın aqy alynuy mümkın.</string>
     <string name="battery_optimizations_message">Tasyğyşderekterdı oinatuğa arnalğan batareiany oñtailandyrudy ekran öşırulı bolğanda öşırіñız.</string>
-    <string name="pref_download_location">Jükteu orny</string>
-    <string name="pref_category_downloads">Jükteuler</string>
     <string name="dialog_button_close_app">Qoldanbany jabu</string>
     <string name="dialog_button_check_for_updates">Jañartulardy tekseru</string>
     <string name="dialog_web_view_outdated_message">Qūrylğyñyz paidalanatyn WebVıew engızuı eskırgen.

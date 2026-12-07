@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="downloading">Scaricamento</string>
-    <string name="mobile_data_and_roaming">Dati Mobili e Roaming</string>
-    <string name="mobile_data">Dati Mobili</string>
-    <string name="wifi_only">Solo WiFi</string>
-    <string name="network_message">Consentire il download dei media quando utilizzi i dati mobili o sei in roaming? Il tuo provider potrebbe addebitarti il costo se previsto. Puoi cambiare questa impostazione in futuro dalle opzioni.</string>
     <string name="battery_optimizations_message">Disabilita le ottimizzazioni della batteria per consentire la riproduzione in background quando lo schermo è spento.</string>
-    <string name="network_title">Tipi di Rete Consentiti</string>
     <string name="pref_category_video_player">Video player nativo</string>
     <string name="pref_music_notification_always_dismissible_title">Notifiche del player rimovibili</string>
     <string name="pref_category_music_player">Player Musicale</string>
@@ -31,7 +25,6 @@
     <string name="external_player_invalid_play_method">Metodo di riproduzione non valido.</string>
     <string name="notification_action_fast_forward">Avanza</string>
     <string name="notification_action_rewind">Riavvolgi</string>
-    <string name="download_no_storage_permission">Impossibile scaricare file senza i permessi di archiviazione</string>
     <string name="video_player_web">Web player</string>
     <string name="video_player_web_description">Il video player HTML di default nella Web UI</string>
     <string name="video_player_external_description">App video player esterne come MX Player e VLC</string>
@@ -65,8 +58,6 @@
     <string name="media_service_car_section_recents">Riprodotto recentemente</string>
     <string name="media_service_item_not_found">Impossibile trovare l\'elemento multimediale</string>
     <string name="media_service_generic_error">Si è verificato un errore</string>
-    <string name="pref_download_location">Posizione di download</string>
-    <string name="pref_category_downloads">Downloads</string>
     <string name="dialog_button_close_app">Chiudi l\'app</string>
     <string name="dialog_button_check_for_updates">Controlla gli aggiornamenti</string>
     <string name="dialog_web_view_outdated_message">L\'implementazione di WebView utilizzata dal tuo dispositivo è obsoleta. \nAggiornala ad una versione compatibile.</string>
@@ -105,27 +96,19 @@
     <string name="bluetooth_permission_title">Consentire accesso Bluetooth\?</string>
     <string name="bluetooth_permission_continue">Continua</string>
     <string name="bluetooth_permission_granted">Il permesso Bluetooth è stato concesso</string>
-    <string name="wifi_only_summary">I contenuti saranno scaricati solo tramite WiFi.</string>
-    <string name="mobile_data_summary">I contenuti saranno scaricati tramite WiFi e rete mobile.</string>
-    <string name="mobile_data_and_roaming_summary">I contenuti saranno scaricati tramite WiFi e rete mobile compreso roaming.</string>
     <string name="skip_media_segment">Salta</string>
     <string name="external_player_mpvkt_description">Un media player basato su mpv-android che mira a dare all\'utente un\'interfaccia migliore dell\'originale.</string>
     <string name="failed_information">Fallito scaricamento delle informazioni sui media</string>
     <string name="external_player_mpvkt">Lettore mpvKt</string>
-    <string name="view_downloads">Visualizza i download</string>
     <string name="failed_thumbnail">Scaricamento del thumbnail fallito</string>
     <string name="pref_exoplayer_allow_press_speed_up">Tieni premuto per velocizzare</string>
     <string name="pref_exoplayer_allow_press_speed_up_summary">Tocca e tieni premuto lo schermo per velocizzare temporaneamente la riproduzione</string>
-    <string name="downloads">Downloads</string>
-    <string name="download_notifications_description">Notifiche di download</string>
     <string name="failed_network_method_check">Verifica i tuoi metodi di download permessi</string>
     <string name="yes">Si</string>
     <string name="no">No</string>
     <string name="store_videos_in_internal_storage">Salva i video nella memoria interna</string>
     <string name="thumbnail_desc">Miniatura</string>
     <string name="stored_videos_in_internal_storage_desc">Video come i film e serie TV saranno salvati nello memoria interna dell\'applicazione. Permetti accesso da dentro l\'applicazione.</string>
-    <string name="downloading_desc">Scaricando%1$d titoli</string>
-    <string name="downloaded">Scaricato %1$s</string>
     <string name="tv_show_desc">%1$s - S%2$dE%3$d</string>
     <string name="special_episode">Speciale</string>
     <string name="media_service_unknown_page">Pagina sconosciuta</string>
@@ -144,33 +127,5 @@
     <string name="network_buffer_auto_description">Buffer di default, adatto per la maggior parte dei tipi di riproduzione</string>
     <string name="network_buffer_large_description">Buffer più grande, potrebbe aiutare su connessioni moderate o variabili</string>
     <string name="network_buffer_extra_large_description">Buffer massimo, inteso per connessioni lente o satellitari</string>
-    <string name="downloads_empty">Ancora nessun download</string>
-    <string name="downloads_empty_description">Puoi scaricare film e serie TV per guardarle offline. Cerca l\'icona del download sulla pagina dei dettagli di un oggetto.</string>
-    <string name="downloading_title">Scaricando %1$s</string>
-    <string name="download_cancel">Cancella</string>
-    <string name="download_completed">Download Completato</string>
-    <string name="download_progress">%1$d%%</string>
-    <plurals name="download_remove_title">
-        <item quantity="one">Rimuovi download</item>
-        <item quantity="many">Rimuovi downloads</item>
-        <item quantity="other">Rimuovi downloads</item>
-    </plurals>
-    <string name="download_remove_keep_local">Mantieni file locali</string>
-    <plurals name="download_remove_description">
-        <item quantity="one">Vuoi rimuovere \"%2$s\" dai tuoi download?</item>
-        <item quantity="many">Vuoi rimuovere queste %1$d dai tuoi downloads?</item>
-        <item quantity="other">Vuoi rimuovere queste %1$d dai tuoi downloads?</item>
-    </plurals>
-    <string name="download_incomplete">Download incompleto</string>
-    <string name="download_settings_dialog_title">Scegli il percorso del download</string>
-    <string name="download_settings_dialog_message">Scegli dove salvare i file multimediali. I download usano il WiFi di default.</string>
-    <string name="select_folder">Scegli una cartella</string>
-    <string name="select_all">Seleziona tutto</string>
-    <string name="deselect_all">Deseleziona tutto</string>
-    <string name="selected_count">%1$d selezionati</string>
-    <string name="download_location_not_set">Nessun percorso di download</string>
-    <string name="download_location_not_set_description">Per scariare dei file multimediali, scegli una cartella dove i file verrano conservati.</string>
-    <string name="download_location_inaccessible">Percorso di download innaccessibile</string>
-    <string name="download_location_inaccessible_description">Il percorso dei download non è più accessibile. Si prega di selezionare un percorso diverso per riprendere i downloads.</string>
     <string name="pref_exoplayer_direct_play_ass_description">Usa rendering sperimentale client-side dei sottotitoli, potrebbe non funzionare sempre</string>
 </resources>

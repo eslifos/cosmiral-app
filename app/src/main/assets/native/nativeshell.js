@@ -2,10 +2,8 @@ const features = [
     "castmenuhashchange",
     "clientsettings",
     "displaylanguage",
-    "downloadmanagement",
     "exit",
     "externallinks",
-    "filedownload",
     "fileinput",
     "htmlaudioautoplay",
     "htmlvideoautoplay",
@@ -57,18 +55,6 @@ window.NativeShell = {
 
     updateVolumeLevel(value) {
         window.NativeInterface.updateVolumeLevel(value);
-    },
-
-    downloadFile(downloadInfo) {
-        window.NativeInterface.downloadFiles(JSON.stringify([downloadInfo]));
-    },
-
-    downloadFiles(downloadInfo) {
-        window.NativeInterface.downloadFiles(JSON.stringify(downloadInfo));
-    },
-
-    openDownloadManager() {
-        window.NativeInterface.openDownloadManager();
     },
 
     openClientSettings() {

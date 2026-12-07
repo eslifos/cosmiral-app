@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
 import androidx.core.content.edit
-import org.jellyfin.mobile.downloads.DownloadMethod
 import org.jellyfin.mobile.player.mediasegments.MediaSegmentAction
 import org.jellyfin.mobile.player.mediasegments.toMediaSegmentActionsString
 import org.jellyfin.mobile.player.tv.SubtitleSize
@@ -60,26 +59,6 @@ class AppPreferences(context: Context) {
         set(value) {
             sharedPreferences.edit {
                 putBoolean(Constants.PREF_IGNORE_BLUETOOTH_PERMISSION, value)
-            }
-        }
-
-    var downloadMethod: DownloadMethod
-        get() = DownloadMethod.fromInt(sharedPreferences.getInt(Constants.PREF_DOWNLOAD_METHOD, -1)) ?: DownloadMethod.DEFAULT
-        set(value) {
-            sharedPreferences.edit {
-                putInt(Constants.PREF_DOWNLOAD_METHOD, value.intValue)
-            }
-        }
-
-    var storageLocation: String?
-        get() = sharedPreferences.getString(Constants.PREF_STORAGE_LOCATION, null)
-        set(value) {
-            sharedPreferences.edit {
-                if (value == null) {
-                    remove(Constants.PREF_STORAGE_LOCATION)
-                } else {
-                    putString(Constants.PREF_STORAGE_LOCATION, value)
-                }
             }
         }
 
