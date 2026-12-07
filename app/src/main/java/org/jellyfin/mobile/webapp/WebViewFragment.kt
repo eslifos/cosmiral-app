@@ -22,6 +22,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebViewAssetLoader.AssetsPathHandler
 import androidx.webkit.WebViewCompat
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jellyfin.mobile.MainViewModel
 import org.jellyfin.mobile.R
@@ -99,11 +100,14 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         }
 
         assetsPathHandler = AssetsPathHandler(requireContext())
+        // On the phone the web is kept, so the downloads open without connection (the TV has no downloads)
+        val webCache = if (requireContext().isTelevision()) null else WebCache(requireContext(), server.hostname)
         jellyfinWebViewClient = object : JellyfinWebViewClient(
             lifecycleScope,
             server,
             assetsPathHandler,
             mainViewModel,
+            webCache,
         ) {
             override fun onConnectedToWebapp() {
                 val webViewBinding = webViewBinding ?: return
@@ -117,6 +121,7 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
                     if (tvBoot) webView.postDelayed(revealRunnable, Constants.TV_WEB_READY_TIMEOUT)
                 }
                 requestNoBatteryOptimizations(webViewBinding.root)
+                if (webCache != null) lifecycleScope.launch(Dispatchers.IO) { webCache.keepShell() }
             }
 
             override fun onErrorReceived() {

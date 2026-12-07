@@ -16,8 +16,11 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.jellyfin.mobile.MainActivity
 import org.jellyfin.mobile.MainViewModel
 import org.jellyfin.mobile.data.entity.ServerEntity
+import org.jellyfin.mobile.notifications.NotificationsWorker
+import org.jellyfin.mobile.tvhome.TvHomeWorker
 import org.jellyfin.mobile.utils.Constants
 import org.jellyfin.mobile.utils.initLocale
 import org.jellyfin.mobile.utils.inject
@@ -28,9 +31,6 @@ import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
-import org.jellyfin.mobile.MainActivity
-import org.jellyfin.mobile.notifications.NotificationsWorker
-import org.jellyfin.mobile.tvhome.TvHomeWorker
 
 private const val PLAYBACK_STOPPED_PATH = "/sessions/playing/stopped"
 private const val LOGOUT_PATH = "/sessions/logout"
@@ -40,6 +40,8 @@ abstract class JellyfinWebViewClient(
     private val server: ServerEntity,
     private val assetsPathHandler: AssetsPathHandler,
     private val mainViewModel: MainViewModel,
+    /** The copy of the web kept on the phone, to open without connection (none on the TV). */
+    private val webCache: WebCache?,
 ) : WebViewClientCompat() {
 
     abstract fun onConnectedToWebapp()
@@ -105,7 +107,7 @@ abstract class JellyfinWebViewClient(
                 }
                 null
             }
-            else -> null
+            else -> webCache?.intercept(request)
         }
     }
 
