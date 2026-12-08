@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
  * downloads, which live in the IndexedDB of the server's origin): the web view of the app has no service worker.
  *  - files with a hash in their name never change: the kept copy first;
  *  - index.html and other files: the network first, the kept copy when the server is out of reach;
- *  - the start address of the server ("/", which sends to "web/"): out of reach, a page that goes to the kept copy;
+ *  - the start address of the server ("/", which the server sends to "web/"): a page that goes there itself;
  *  - the API is never kept (only GET requests for files of the web folder, without credentials).
  * Online, the app also keeps the files the web lists in shell-manifest.json (the start, the downloads page and its
  * player, the translations of the phone), so the downloads open even if their page was never visited.
@@ -73,20 +73,12 @@ class WebCache(context: Context, private val serverUrl: String) {
         }
     }
 
-    /** "/" is answered by the server with a redirect, which a web view cannot be given: online it goes on as usual. */
-    private fun startPage(): WebResourceResponse? {
-        if (!kept("$serverUri$WEB_FOLDER").exists()) return null
-        return try {
-            httpClient.newCall(Request.Builder().url(serverUri.toString()).head().build()).execute().use { response ->
-                // A proxy in front of a stopped server answers 502 or 503
-                if (response.code >= HTTP_SERVER_ERROR) throw IOException("HTTP ${response.code}")
-            }
-            null
-        } catch (e: IOException) {
-            Timber.i(e, "Server out of reach: opening the kept web client")
-            WebResourceResponse("text/html", "utf-8", ByteArrayInputStream(OFFLINE_START.toByteArray()))
-        }
-    }
+    /**
+     * "/" is answered by the server with a redirect to "web/", and the page a web view reaches through a redirect
+     * never goes through shouldInterceptRequest: it could not be kept. This page goes there itself, so "web/" is
+     * asked for as a page of its own (kept online, answered from the kept copy offline).
+     */
+    private fun startPage() = WebResourceResponse("text/html", "utf-8", ByteArrayInputStream(START_PAGE.toByteArray()))
 
     private fun webFile(request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.buildUpon().clearQuery().fragment(null).build().toString()
@@ -208,7 +200,7 @@ class WebCache(context: Context, private val serverUrl: String) {
         val CREDENTIAL_HEADERS = setOf("authorization", "x-emby-authorization", "x-emby-token", "x-mediabrowser-token")
 
         /** Keeps what follows the "#" (the page the app was asked to open). */
-        const val OFFLINE_START = "<!DOCTYPE html><meta charset=\"utf-8\">" +
+        const val START_PAGE = "<!DOCTYPE html><meta charset=\"utf-8\">" +
             "<script>location.replace('web/' + location.hash);</script>"
 
         fun hash(value: String): String = MessageDigest.getInstance("SHA-256")
