@@ -9,7 +9,7 @@ Guía para llenar Play Console con lo que ya está preparado en este repositorio
 | Ficha en en-US, es-419 y es-ES: título, descripción corta y larga, novedades | `fastlane/metadata/android/<idioma>/` |
 | Ícono 512×512, gráfico destacado 1024×500, banner de TV 1280×720 | `.../<idioma>/images/` |
 | 4 capturas de celular (1080×1920) y 3 de TV (1920×1080) por idioma | `.../images/phoneScreenshots`, `tvScreenshots` |
-| Paquete firmado (AAB) | `\\192.168.15.10\Respaldos\jellyfin\android\cosmiral-12.4.0-10.aab` |
+| Paquete firmado (AAB) | `\\192.168.15.10\Respaldos\jellyfin\android\cosmiral-12.4.0-12.aab` |
 | Política de privacidad | https://github.com/eslifos/cosmiral/blob/main/PRIVACIDAD.md |
 
 Para volver a hacer los gráficos o las capturas, desde `jellyfin-web`:
@@ -94,7 +94,7 @@ La app apunta a Android 16 (targetSdk 36): Play pide justificar cada tipo y un v
 
 La app solo declara **mediaPlayback**. Desde 12.4.0-11 ya no declara *dataSync*: las descargas son de la web, cifradas dentro de la app, y no usan un servicio en primer plano.
 
-- **mediaPlayback:** la música (y los audiolibros) siguen sonando con la pantalla apagada o con la app en segundo plano, con controles en la notificación. El video se pausa al salir de la app. Video para Play: `DocumentosCosmiralideos-playcosmiral-reproduccion.mp4` (30 s). Muestra cómo se abre el álbum del demo, se toca *Reproducir*, se sale al inicio y se usan los controles de la notificación. Hay que subirlo a YouTube como *no listado* y pegar el enlace.
+- **mediaPlayback:** la música (y los audiolibros) siguen sonando con la pantalla apagada o con la app en segundo plano, con controles en la notificación. El video se pausa al salir de la app. Video para Play: `Documentos\Cosmiral\videos-play\cosmiral-reproduccion.mp4` (30 s). Muestra cómo se abre el álbum del demo, se toca *Reproducir*, se sale al inicio y se usan los controles de la notificación. Hay que subirlo a YouTube como *no listado* y pegar el enlace.
 - Texto sugerido: *"Cosmiral plays music and audiobooks from the user's own media server. Playback keeps going when the user leaves the app or turns off the screen, with play/pause and skip controls in the media notification. The service starts only when the user taps Play and stops when playback stops."*
 
 ## 4. TV (Android TV y Google TV)
@@ -107,4 +107,4 @@ En *Configuración avanzada → Factores de forma*, agrega **Android TV** y sube
 2. **Prueba cerrada:** al menos 12 personas, con sus correos de Google en una lista y el enlace de suscripción. Deben quedar 14 días seguidos.
 3. **Producción:** después de esos 14 días, solicita el acceso a producción (Play pregunta cómo fue la prueba) y publica. Puedes empezar con un lanzamiento por fases.
 
-Notas de la versión: `fastlane/metadata/android/<idioma>/changelogs/<versionCode>.txt` (12.4.0-10 → `12040010.txt`).
+Notas de la versión: `fastlane/metadata/android/<idioma>/changelogs/<versionCode>.txt` (12.4.0-12 → `12040012.txt`).
