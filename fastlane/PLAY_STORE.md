@@ -9,7 +9,7 @@ Guía para llenar Play Console con lo que ya está preparado en este repositorio
 | Ficha en en-US, es-419 y es-ES: título, descripción corta y larga, novedades | `fastlane/metadata/android/<idioma>/` |
 | Ícono 512×512, gráfico destacado 1024×500, banner de TV 1280×720 | `.../<idioma>/images/` |
 | 4 capturas de celular (1080×1920) y 3 de TV (1920×1080) por idioma | `.../images/phoneScreenshots`, `tvScreenshots` |
-| Paquete firmado (AAB) | `\\192.168.15.10\Respaldos\jellyfin\android\cosmiral-12.4.0-12.aab` |
+| Paquete firmado (AAB) | `\\192.168.15.10\Respaldos\jellyfin\android\cosmiral-12.4.0-13.aab` |
 | Política de privacidad | https://github.com/eslifos/cosmiral/blob/main/PRIVACIDAD.md |
 
 Para volver a hacer los gráficos o las capturas, desde `jellyfin-web`:
@@ -107,4 +107,4 @@ En *Configuración avanzada → Factores de forma*, agrega **Android TV** y sube
 2. **Prueba cerrada:** al menos 12 personas, con sus correos de Google en una lista y el enlace de suscripción. Deben quedar 14 días seguidos.
 3. **Producción:** después de esos 14 días, solicita el acceso a producción (Play pregunta cómo fue la prueba) y publica. Puedes empezar con un lanzamiento por fases.
 
-Notas de la versión: `fastlane/metadata/android/<idioma>/changelogs/<versionCode>.txt` (12.4.0-12 → `12040012.txt`).
+Notas de la versión: `fastlane/metadata/android/<idioma>/changelogs/<versionCode>.txt` (12.4.0-13 → `12040013.txt`).
