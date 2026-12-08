@@ -94,7 +94,7 @@ La app apunta a Android 16 (targetSdk 36): Play pide justificar cada tipo y un v
 
 La app solo declara **mediaPlayback**. Desde 12.4.0-11 ya no declara *dataSync*: las descargas son de la web, cifradas dentro de la app, y no usan un servicio en primer plano.
 
-- **mediaPlayback:** la música (y los audiolibros) siguen sonando con la pantalla apagada o con la app en segundo plano, con controles en la notificación. El video se pausa al salir de la app. Video para Play: `Documentos\Cosmiral\videos-play\cosmiral-reproduccion.mp4` (30 s). Muestra cómo se abre el álbum del demo, se toca *Reproducir*, se sale al inicio y se usan los controles de la notificación. Hay que subirlo a YouTube como *no listado* y pegar el enlace.
+- **mediaPlayback:** la música (y los audiolibros) siguen sonando con la pantalla apagada o con la app en segundo plano, con controles en la notificación. El video se pausa al salir de la app. Video para Play: `Documentos\Cosmiral\videos-play\cosmiral-reproduccion.mp4` (30 s). Muestra cómo se abre el álbum del demo, se toca *Reproducir*, se sale al inicio y se usan los controles de la notificación. Está en YouTube como *no listado*: https://www.youtube.com/watch?v=mOI_-_u7KMg
 - Texto sugerido: *"Cosmiral plays music and audiobooks from the user's own media server. Playback keeps going when the user leaves the app or turns off the screen, with play/pause and skip controls in the media notification. The service starts only when the user taps Play and stops when playback stops."*
 
 ## 4. TV (Android TV y Google TV)
