@@ -21,6 +21,7 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Binder
 import android.os.IBinder
+import android.net.wifi.WifiManager
 import android.os.PowerManager
 import android.view.KeyEvent
 import androidx.annotation.StringRes
@@ -88,6 +89,9 @@ class RemotePlayerService : Service(), CoroutineScope {
     private val remoteVolumeProvider: RemoteVolumeProvider by inject()
     private lateinit var wakeLock: PowerManager.WakeLock
 
+    /** Keeps the Wi-Fi awake with the screen off, so the song that streams (and the next one) does not stall. */
+    private var wifiLock: WifiManager.WifiLock? = null
+
     private var mediaSession: MediaSession? = null
     private var mediaController: MediaController? = null
     private var largeItemIcon: Bitmap? = null
@@ -136,6 +140,10 @@ class RemotePlayerService : Service(), CoroutineScope {
         val powerManager: PowerManager = getSystemService(AppCompatActivity.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "jellyfin:WakeLock")
         wakeLock.setReferenceCounted(false)
+        @Suppress("DEPRECATION") // The low latency mode needs the screen on; this one works with it off
+        wifiLock = applicationContext.getSystemService<WifiManager>()
+            ?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "jellyfin:WifiLock")
+            ?.apply { setReferenceCounted(false) }
 
         // Add intent filter to watch for headphone state
         val filter = IntentFilter().apply {
@@ -172,10 +180,12 @@ class RemotePlayerService : Service(), CoroutineScope {
         if (!wakeLock.isHeld) {
             wakeLock.acquire(4.hours.inWholeMilliseconds)
         }
+        wifiLock?.takeUnless { it.isHeld }?.acquire()
     }
 
     private fun stopWakelock() {
         if (wakeLock.isHeld) wakeLock.release()
+        wifiLock?.takeIf { it.isHeld }?.release()
     }
 
     private fun handleIntent(intent: Intent?) {
@@ -212,6 +222,12 @@ class RemotePlayerService : Service(), CoroutineScope {
         if (handledIntent.getStringExtra(EXTRA_PLAYER_ACTION) == "playbackstop") {
             onStopped()
             return
+        }
+
+        // The web plays here (not a cast device): while it plays, the phone stays awake with the screen off, also
+        // between two songs, when nothing sounds and the next one is still being asked to the server
+        if (handledIntent.getBooleanExtra(EXTRA_IS_LOCAL_PLAYER, true)) {
+            if (handledIntent.getBooleanExtra(EXTRA_IS_PAUSED, false)) stopWakelock() else startWakelock()
         }
 
         launch(updates) {
@@ -508,6 +524,7 @@ class RemotePlayerService : Service(), CoroutineScope {
     }
 
     override fun onDestroy() {
+        stopWakelock()
         unregisterReceiver(receiver)
         job.cancel()
         mediaSession?.release()
