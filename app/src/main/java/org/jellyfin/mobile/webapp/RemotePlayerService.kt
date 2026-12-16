@@ -39,6 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jellyfin.mobile.MainActivity
 import org.jellyfin.mobile.R
@@ -73,6 +74,7 @@ import org.jellyfin.mobile.utils.setPlaybackState
 import org.koin.android.ext.android.inject
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 class RemotePlayerService : Service(), CoroutineScope {
 
@@ -91,6 +93,9 @@ class RemotePlayerService : Service(), CoroutineScope {
 
     /** Keeps the Wi-Fi awake with the screen off, so the song that streams (and the next one) does not stall. */
     private var wifiLock: WifiManager.WifiLock? = null
+
+    /** Lets the phone sleep a while after a pause: a song that ends pauses too, just before the next one */
+    private var releaseLater: Job? = null
 
     private var mediaSession: MediaSession? = null
     private var mediaController: MediaController? = null
@@ -177,6 +182,8 @@ class RemotePlayerService : Service(), CoroutineScope {
     }
 
     private fun startWakelock() {
+        releaseLater?.cancel()
+        releaseLater = null
         if (!wakeLock.isHeld) {
             wakeLock.acquire(4.hours.inWholeMilliseconds)
         }
@@ -184,8 +191,20 @@ class RemotePlayerService : Service(), CoroutineScope {
     }
 
     private fun stopWakelock() {
+        releaseLater?.cancel()
+        releaseLater = null
         if (wakeLock.isHeld) wakeLock.release()
         wifiLock?.takeIf { it.isHeld }?.release()
+    }
+
+    /** A pause lets the phone sleep only if nothing plays again within a minute. */
+    private fun stopWakelockLater() {
+        if (releaseLater?.isActive == true || !wakeLock.isHeld) return
+        releaseLater = launch {
+            delay(1.minutes)
+            releaseLater = null
+            stopWakelock()
+        }
     }
 
     private fun handleIntent(intent: Intent?) {
@@ -227,7 +246,7 @@ class RemotePlayerService : Service(), CoroutineScope {
         // The web plays here (not a cast device): while it plays, the phone stays awake with the screen off, also
         // between two songs, when nothing sounds and the next one is still being asked to the server
         if (handledIntent.getBooleanExtra(EXTRA_IS_LOCAL_PLAYER, true)) {
-            if (handledIntent.getBooleanExtra(EXTRA_IS_PAUSED, false)) stopWakelock() else startWakelock()
+            if (handledIntent.getBooleanExtra(EXTRA_IS_PAUSED, false)) stopWakelockLater() else startWakelock()
         }
 
         launch(updates) {
