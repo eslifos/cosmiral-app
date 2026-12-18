@@ -211,6 +211,11 @@ class WebViewFragment : Fragment(), BackPressInterceptor, JellyfinWebChromeClien
         super.onDestroyView()
         overlayVideo?.onDestroy()
         overlayVideo = null
+        // The app is closed (swiped away from the recent apps): without its screen the web would keep playing the
+        // music with no player and no way to stop it
+        if (activity?.isFinishing == true) {
+            webViewBinding?.webView?.destroy()
+        }
         webViewBinding = null
     }
 

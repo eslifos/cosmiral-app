@@ -317,6 +317,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         unbindService(serviceConnection)
+        // Closed for good: the music of the web ends with it, and so do its notification and lock screen controls
+        if (isFinishing) {
+            stopService(Intent(this, RemotePlayerService::class.java))
+        }
         chromecast.destroy()
         super.onDestroy()
     }
