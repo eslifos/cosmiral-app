@@ -136,8 +136,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // The Cosmiral sound, only when the app really opens (not when it is recreated, e.g. on rotation)
-        if (savedInstanceState == null && get<AppPreferences>().startupSound) StartupSound.play(this)
+        // The Cosmiral sound, only when the app really opens (not when it is recreated, e.g. on rotation). On a TV it
+        // waits for the first frame of the animated mark of the loading screen, so that both start together
+        if (savedInstanceState == null && get<AppPreferences>().startupSound) {
+            if (isTelevision()) StartupSound.arm() else StartupSound.play(this)
+        }
 
         // Check WebView support
         if (!isWebViewSupported()) {
@@ -221,6 +224,8 @@ class MainActivity : AppCompatActivity() {
                     // TODO add loading indicator
                 }
                 is ServerState.Unset -> {
+                    // No loading screen to wait for
+                    StartupSound.playIfArmed(this@MainActivity)
                     if (currentFragment !is ConnectFragment) {
                         replaceFragment<ConnectFragment>()
                     }

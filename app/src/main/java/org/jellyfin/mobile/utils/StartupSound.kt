@@ -16,6 +16,20 @@ object StartupSound {
     /** Held until it ends: a MediaPlayer nobody references is collected (and silenced) mid-sound. */
     private var current: MediaPlayer? = null
 
+    /** Set when the app opens on a TV: the sound waits for the animated mark (see [playIfArmed]). */
+    private var armed = false
+
+    fun arm() {
+        armed = true
+    }
+
+    /** Plays the sound if the app opened and it has not played yet (the first frame of the animated mark). */
+    fun playIfArmed(context: Context) {
+        if (!armed) return
+        armed = false
+        play(context)
+    }
+
     fun play(context: Context) {
         val audioManager = context.getSystemService<AudioManager>() ?: return
         if (!context.isTelevision() && audioManager.ringerMode != AudioManager.RINGER_MODE_NORMAL) return

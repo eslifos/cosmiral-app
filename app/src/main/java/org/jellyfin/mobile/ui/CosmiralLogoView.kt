@@ -13,6 +13,7 @@ import android.graphics.SweepGradient
 import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
+import org.jellyfin.mobile.utils.StartupSound
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
@@ -22,8 +23,9 @@ import kotlin.math.sin
  * The Cosmiral mark, Orbit, alive: a C made of an orbit, the play button inside and a golden moon in the opening.
  * Drawn as vectors on every frame at the real size of the screen (sharp on a 4K TV), only while it is on screen.
  *
- * It starts at the size of the icon of the system splash (no jump) and grows slowly while the moon goes once around
- * the orbit and comes back to its place; then a soft light runs along the orbit every few seconds.
+ * It starts at the size of the icon of the system splash (no jump), together with the sound of the app: it grows while
+ * the air of the sound rises and lands on its low hit; then the moon goes once around the orbit with the chord and
+ * comes back to its place, and a soft light runs along the orbit every few seconds.
  *
  * The geometry is the one of the logo (a 128 box): orbit centered at (62,64) with radius 44, open 50° to each side
  * of the right; play button 52..77; moon at (108,64) r8.5.
@@ -33,7 +35,8 @@ class CosmiralLogoView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
-    private val start = SystemClock.uptimeMillis()
+    /** Set on the first frame drawn, when the sound of the app starts too. */
+    private var start = 0L
     private var animating = false
 
     private val arc = Path().apply {
@@ -104,11 +107,17 @@ class CosmiralLogoView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val t = (SystemClock.uptimeMillis() - start) / 1000f
         val size = min(width, height).toFloat()
         if (size <= 0f) return
+        if (start == 0L) {
+            start = SystemClock.uptimeMillis()
+            // Next to this frame, not inside it: preparing the sound would hold it back
+            post { StartupSound.playIfArmed(context) }
+        }
+        val t = (SystemClock.uptimeMillis() - start) / 1000f
 
-        val enter = easeInOut((t / ENTER_SECONDS).coerceIn(0f, 1f))
+        // Grows while the air of the sound rises and lands with its low hit
+        val enter = easeOut((t / ENTER_SECONDS).coerceIn(0f, 1f))
         val scale = size / 128f * (ENTER_FROM + (1f - ENTER_FROM) * enter)
 
         canvas.save()
@@ -128,7 +137,8 @@ class CosmiralLogoView @JvmOverloads constructor(
     /** One pass during the entrance, then one every few seconds, always clockwise from the top. */
     private fun drawGlint(canvas: Canvas, t: Float) {
         val cycle = if (t < GLINT_FIRST) {
-            t / GLINT_FIRST
+            if (t < ENTER_SECONDS) return
+            (t - ENTER_SECONDS) / (GLINT_FIRST - ENTER_SECONDS)
         } else {
             // A pause first, then the pass
             val k = ((t - GLINT_FIRST) % GLINT_EVERY - (GLINT_EVERY - GLINT_SECONDS)) / GLINT_SECONDS
@@ -145,7 +155,8 @@ class CosmiralLogoView @JvmOverloads constructor(
 
     /** The moon goes once around the orbit while the mark grows, in front of it, and stays in the opening. */
     private fun drawMoon(canvas: Canvas, t: Float) {
-        val turn = easeInOut((t / MOON_SECONDS).coerceIn(0f, 1f))
+        // The turn starts with the hit and the chord, and ends with the arpeggio
+        val turn = easeInOut(((t - ENTER_SECONDS) / MOON_SECONDS).coerceIn(0f, 1f))
         val angle = 2f * PI.toFloat() * turn
         val x = CX + MOON_ORBIT * cos(angle)
         val y = CY + MOON_ORBIT * sin(angle)
@@ -160,6 +171,8 @@ class CosmiralLogoView @JvmOverloads constructor(
         canvas.drawCircle(x, y, MOON_R, moonPaint)
     }
 
+    private fun easeOut(x: Float) = 1f - (1f - x) * (1f - x) * (1f - x)
+
     private fun easeInOut(x: Float) = if (x < 0.5f) 4f * x * x * x else 1f - (-2f * x + 2f).let { it * it * it } / 2f
 
     private companion object {
@@ -171,9 +184,10 @@ class CosmiralLogoView @JvmOverloads constructor(
         const val MOON_R = 8.5f
 
         const val ENTER_FROM = 0.56f
-        const val ENTER_SECONDS = 1.6f
-        const val MOON_SECONDS = 2.2f
-        const val GLINT_FIRST = 2.2f
+        /** The low hit of the sound (cosmiral_inicio, see scripts/marca/sonido.cjs in the web). */
+        const val ENTER_SECONDS = 0.82f
+        const val MOON_SECONDS = 1.9f
+        const val GLINT_FIRST = 2.72f
         const val GLINT_EVERY = 4.5f
         const val GLINT_SECONDS = 1.4f
     }
