@@ -122,8 +122,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // The splash screen until it is known which screen comes (connect, or the web with its own loading screen)
-        installSplashScreen().setKeepOnScreenCondition { mainViewModel.serverState.value is ServerState.Pending }
+        // The splash screen until it is known which screen comes (connect, or the web with its own loading screen) and
+        // that screen is in place: without the second part a frame of empty background shows between the two
+        installSplashScreen().setKeepOnScreenCondition {
+            mainViewModel.serverState.value is ServerState.Pending ||
+                supportFragmentManager.findFragmentById(R.id.fragment_container)?.view == null
+        }
         setupKoinFragmentFactory()
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
