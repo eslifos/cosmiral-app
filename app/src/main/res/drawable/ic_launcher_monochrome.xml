@@ -7,13 +7,8 @@
     android:viewportWidth="128"
     android:viewportHeight="128">
     <group android:pivotX="64" android:pivotY="64" android:scaleX="0.72" android:scaleY="0.72">
-        <group android:pivotX="64" android:pivotY="68" android:rotation="-18">
-            <path android:pathData="M10,68a54,16 0 1,0 108,0a54,16 0 1,0 -108,0" android:strokeColor="#FFFFFFFF" android:strokeWidth="6.5" android:strokeAlpha="0.6" />
-        </group>
-        <path android:pathData="M31,62a33,33 0 1,0 66,0a33,33 0 1,0 -66,0Z M57,46L80,59.5L57,73Z" android:fillColor="#FFFFFFFF" android:fillType="evenOdd" />
-        <group android:pivotX="64" android:pivotY="68" android:rotation="-18">
-            <path android:pathData="M10,68A54,16 0 0,0 118,68" android:strokeColor="#FFFFFFFF" android:strokeWidth="6.5" android:strokeLineCap="round" />
-        </group>
-        <path android:pathData="M105,11Q106.76,20.24 116,22Q106.76,23.76 105,33Q103.24,23.76 94,22Q103.24,20.24 105,11Z" android:fillColor="#FFFFFFFF" />
+        <path android:pathData="M90.28,97.71A44,44 0 1,1 90.28,30.29" android:strokeColor="#FFFFFFFF" android:strokeWidth="13" android:strokeLineCap="round" />
+        <path android:pathData="M52,48L77,64L52,80Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineJoin="round" />
+        <path android:pathData="M99.5,64a8.5,8.5 0 1,0 17,0a8.5,8.5 0 1,0 -17,0Z" android:fillColor="#FFFFFFFF" />
     </group>
 </vector>
